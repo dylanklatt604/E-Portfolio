@@ -76,6 +76,10 @@
   .state-flood{background:#E8F3FA;color:#206A94}
   .state-card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;color:#374151;font-size:14.5px;line-height:1.55}
 
+  /* Mechanism Repeating Video Showcase */
+  .mech-media{background:#FFF;border:1px solid #E5E7EB;border-radius:18px;padding:18px;margin-top:24px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.03)}
+  .mech-media video{width:100%;max-height:440px;border-radius:12px;object-fit:contain;display:block;background:#F3F4F6}
+
   /* Fabrication & 3 Prototypes */
   .proto-list{display:flex;flex-direction:column;gap:28px;margin-top:24px}
   .proto-card{background:#FFF;border:1px solid #E5E7EB;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.03)}
@@ -112,11 +116,11 @@
   body.dark .nav-cta{background:#F9FAFB;color:#111827}
   body.dark .nav-cta:hover{background:#E5E7EB}
   body.dark .eyebrow,body.dark .hook-a,body.dark .proto-num,body.dark .cite-ref,body.dark .bib-list a{color:#5BA4CF}
-  body.dark .hero-assembly,body.dark .hook-callout,body.dark .spec-item,body.dark .state-card,body.dark .proto-card{background:#111827;border-color:#1F2937}
+  body.dark .hero-assembly,body.dark .hook-callout,body.dark .spec-item,body.dark .state-card,body.dark .mech-media,body.dark .proto-card{background:#111827;border-color:#1F2937}
   body.dark .hook-callout{border-left-color:#5BA4CF}
   body.dark .hook-q,body.dark .cs-p,body.dark .state-card ol,body.dark .proto-d{color:#D1D5DB}
   body.dark .bib-list,body.dark footer{color:#9CA3AF}
-  body.dark .proto-media{background:#161F30;border-top-color:#1F2937}
+  body.dark .mech-media video,body.dark .proto-media{background:#161F30;border-top-color:#1F2937}
   body.dark .proj-head,body.dark .cs-sec,body.dark footer{border-color:#1F2937}
   body.dark footer{background:#0B0F17}
   body.dark .visit-badge{background:rgba(17,24,39,0.92);border-color:#1F2937;color:#9CA3AF}
@@ -213,6 +217,9 @@
           <li>O-ring squeeze is established and a seal is created (automatically!).</li>
         </ol>
       </div>
+    </div>
+    <div class="mech-media">
+      <video src="./photos/mechanism.mov" autoplay loop muted playsinline aria-label="Autonomous float-check valve mechanism animation"></video>
     </div>
   </section>
 
