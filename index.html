@@ -82,4 +82,707 @@
 
   /* 3. Credentials Grid */
   .cred-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
-  .cred-card{
+  .cred-card{flex:0 1 calc(50% - 9px);min-width:320px;display:flex;align-items:center;gap:22px;background:#FFF;border:1px solid #E5E7EB;border-radius:16px;padding:24px 26px;transition:.2s}
+  .cred-card:hover{border-color:#111827;box-shadow:0 6px 18px rgba(0,0,0,.04)}
+  .cred-logo{flex:0 0 84px;width:84px;height:84px;display:flex;align-items:center;justify-content:center;background:#F9FAFB;border-radius:12px;border:1px solid #F3F4F6}
+  .cred-logo img,.cred-logo svg{max-width:68px;max-height:58px;object-fit:contain;border-radius:4px}
+  .cred-info{display:flex;flex-direction:column;align-items:flex-start}
+  .cred-t{font-size:17px;font-weight:700;color:#111827;line-height:1.3;margin-bottom:5px}
+  .cred-d{font-size:13.5px;color:#6B7280;line-height:1.45;margin-bottom:16px}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid #D1D5DB;border-radius:999px;font-size:13px;font-weight:600;color:#111827;text-decoration:none;background:#FFF;transition:.2s}
+  .btn:hover{border-color:#111827;background:#F9FAFB}
+
+  /* 4. Experience & Education */
+  .edu{display:flex;align-items:center;gap:20px;border:1px solid #E5E7EB;border-radius:16px;padding:22px 26px;background:#FFF;margin-bottom:24px}
+  .ub{width:56px;height:56px;border-radius:12px;background:#F9FAFB;border:1px solid #F3F4F6;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+  .ub img{width:42px;height:46px;object-fit:contain}
+  .et{font-size:20px;font-weight:700;margin:2px 0 4px}
+  .es{font-size:13.5px;color:#4B5563}
+  .row{display:flex;align-items:stretch;justify-content:space-between;gap:16px;padding:0 8px;border-top:1px solid #E5E7EB}
+  .row:last-child{border-bottom:1px solid #E5E7EB}
+  .dt{flex:0 0 140px;font-size:12.5px;color:#9CA3AF;padding:26px 0}
+  .tl{position:relative;width:12px;display:flex;justify-content:center;flex-shrink:0}
+  .tl:before{content:"";position:absolute;top:0;bottom:0;left:5.5px;width:1px;background:#E5E7EB}
+  .dot{position:relative;z-index:1;width:8px;height:8px;border-radius:50%;background:#111827;margin-top:30px}
+  .mid{flex:1;padding:24px 0}
+  .rt{font-size:16px;font-weight:700;margin-bottom:4px}
+  .co{font-size:13px;font-weight:600;color:#4B5563;margin-bottom:8px}
+  .ds{font-size:13.5px;color:#6B7280;line-height:1.55;max-width:560px}
+  .pill{align-self:flex-start;margin-top:24px;flex-shrink:0;font-size:12px;font-weight:600;color:#4B5563;border:1px solid #E5E7EB;border-radius:999px;padding:6px 14px;background:#FFF}
+  @media(max-width:640px){.row{flex-wrap:wrap}.dt{flex:0 0 100%;padding:20px 0 0}.tl{display:none}.mid{padding:8px 0 20px}.pill{margin-top:0;margin-bottom:20px}}
+
+  /* 5. Featured Project + Regular Projects Section */
+  .feat-card{display:grid;grid-template-columns:1.05fr 1.15fr;background:#FFF;border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.04);transition:.25s}
+  .feat-card:hover{border-color:#111827;box-shadow:0 12px 30px rgba(0,0,0,.07)}
+  @media(max-width:860px){.feat-card{grid-template-columns:1fr}}
+  .feat-media{position:relative;background:#F3F4F6;min-height:420px;display:flex;align-items:center;justify-content:center;border-right:1px solid #E5E7EB;overflow:hidden}
+  @media(max-width:860px){.feat-media{border-right:none;border-bottom:1px solid #E5E7EB;min-height:360px}}
+  .feat-media model-viewer{width:100%;height:100%;min-height:420px;background:transparent;--poster-color:transparent;cursor:grab}
+  .feat-media model-viewer:active{cursor:grabbing}
+  @media(max-width:860px){.feat-media model-viewer{min-height:360px}}
+  .cad-controls-bar{position:absolute;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:5}
+  .cad-hint{font-size:11px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(17,24,39,0.78);backdrop-filter:blur(6px);color:#FFF}
+  .cad-reset{pointer-events:auto;font-size:11px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:rgba(17,24,39,0.85);color:#FFF;cursor:pointer;transition:.15s}
+  .cad-reset:hover{background:#111827}
+
+  .feat-body{padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+  .feat-top-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .feat-badge{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#206A94;background:#E8F3FA;padding:4px 10px;border-radius:999px}
+  .feat-year{font-size:12px;font-weight:600;color:#9CA3AF}
+  .feat-t{font-size:22px;font-weight:700;color:#111827;margin:10px 0 14px;letter-spacing:-.01em}
+  .feat-t a{color:inherit;text-decoration:none;transition:color .2s}
+  .feat-t a:hover{color:#206A94}
+
+  /* Responsive 16:9 YouTube Embed Under Project Title */
+  .feat-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #E5E7EB;background:#0B0F17;margin-bottom:16px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .feat-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+  .feat-d{font-size:14.5px;color:#4B5563;line-height:1.6;margin:0}
+  .feat-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .feat-tag{font-size:11.5px;font-weight:600;color:#4B5563;background:#F9FAFB;border:1px solid #E5E7EB;padding:4px 11px;border-radius:999px}
+  .feat-footer{margin-top:18px;padding-top:16px;border-top:1px solid #EBECEF}
+  .feat-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:700;color:#FFF;background:#111827;text-decoration:none;box-shadow:0 4px 12px rgba(17,24,39,.18);transition:background .2s,transform .15s,box-shadow .2s}
+  .feat-cta:hover{background:#374151;transform:translateY(-2px);box-shadow:0 6px 18px rgba(17,24,39,.25)}
+  .feat-cta:active{transform:translateY(0)}
+  .feat-cta-sub{font-size:12px;font-weight:500;opacity:.85;white-space:nowrap}
+
+  /* Regular Projects Subsection */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media(max-width:760px){.proj-grid{grid-template-columns:1fr}}
+  .proj-card{display:flex;flex-direction:column;background:#FFF;border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.03);transition:.25s}
+  .proj-card:hover{border-color:#111827;transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.06)}
+  .proj-thumb{display:block;height:220px;background:#F3F4F6;border-bottom:1px solid #E5E7EB;overflow:hidden}
+  .proj-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+  .proj-card:hover .proj-thumb img{transform:scale(1.03)}
+  .proj-body{flex:1;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+  .proj-t{font-size:19px;font-weight:700;color:#111827;margin:8px 0 8px;letter-spacing:-.01em}
+  .proj-t a{color:inherit;text-decoration:none;transition:color .2s}
+  .proj-t a:hover{color:#206A94}
+  .proj-d{font-size:14px;color:#4B5563;line-height:1.6;margin:0}
+
+  /* 7. Contact / Connect Section */
+  .contact-lead{font-size:17px;line-height:1.65;color:#6B7280;max-width:560px;margin:-12px 0 32px}
+  .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:680px){.contact-grid{grid-template-columns:1fr}}
+  .contact-card{background:#FFF;border:1px solid #E5E7EB;border-radius:20px;padding:28px 30px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;cursor:pointer;text-decoration:none;color:inherit;font-family:inherit;transition:border-color .2s,transform .2s,box-shadow .2s}
+  .contact-card:hover{border-color:#111827;transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.05)}
+  .contact-ico{width:46px;height:46px;border-radius:12px;background:#F3F4F6;color:#111827;display:inline-flex;align-items:center;justify-content:center;margin-bottom:20px}
+  .contact-t{font-size:20px;font-weight:700;color:#111827;margin:0 0 8px}
+  .contact-d{font-size:14.5px;line-height:1.55;color:#6B7280;margin:0 0 22px}
+  .contact-val{font-size:15px;font-weight:700;color:#111827;margin:0 0 8px;word-break:break-all}
+  .contact-act{font-size:13.5px;font-weight:700;color:#111827;display:inline-flex;align-items:center;gap:5px}
+  .contact-act.copied{color:#059669}
+
+  /* Footer + All-Time Global Visit Counter */
+  footer{border-top:1px solid #E5E7EB;padding:36px 24px 44px;text-align:center;font-size:13px;color:#6B7280;background:#FFF;margin-top:40px}
+  footer a{color:#111827;font-weight:600;text-decoration:none}
+  .footer-visits{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 14px;border-radius:999px;background:#F9FAFB;border:1px solid #E5E7EB;font-size:12px;font-weight:600;color:#4B5563}
+  .visit-dot{width:7px;height:7px;border-radius:50%;background:#10B981;flex-shrink:0}
+  .footer-visits span#visit-count{color:#111827;font-variant-numeric:tabular-nums}
+
+  /* Dark Mode Theme */
+  body.dark{background:#0B0F17;color:#F3F4F6}
+  body.dark nav{background:rgba(11,15,23,0.9);border-bottom-color:#1F2937}
+  body.dark .brand,body.dark .sec-title,body.dark .sk-n,body.dark .cred-t,body.dark .et,body.dark .rt,body.dark .feat-t,body.dark .proj-t,body.dark .contact-t,body.dark .contact-val,body.dark .contact-act,body.dark footer a,body.dark .footer-visits span#visit-count{color:#F9FAFB}
+  body.dark .nav-links a{color:#9CA3AF}
+  body.dark .nav-links a:hover,body.dark .nav-links a.active{color:#F9FAFB}
+  body.dark .nav-links a.active::after{background:#F9FAFB}
+  body.dark .theme-btn,body.dark .tk-btn{background:#111827;border-color:#263042;color:#E5E7EB}
+  body.dark .theme-btn:hover,body.dark .tk-btn:hover{background:#1F2937;border-color:#4B5563}
+  body.dark .nav-cta{background:#F9FAFB;color:#111827}
+  body.dark .nav-cta:hover{background:#E5E7EB}
+  body.dark .headline,body.dark .feat-t a:hover,body.dark .proj-t a:hover{color:#5BA4CF}
+  body.dark .cursor{background:#5BA4CF}
+  body.dark .bio{color:#D1D5DB}
+  body.dark .collage img,body.dark .feat-video{border-color:#1F2937}
+  body.dark .sk-card,body.dark .cred-card,body.dark .edu,body.dark .pill,body.dark .btn,body.dark .feat-card,body.dark .proj-card,body.dark .contact-card{background:#111827;border-color:#1F2937;color:#F3F4F6}
+  body.dark .sk-card:hover,body.dark .cred-card:hover,body.dark .btn:hover,body.dark .feat-card:hover,body.dark .proj-card:hover,body.dark .contact-card:hover{border-color:#6B7280;background:#161F30}
+  body.dark .feat-media,body.dark .proj-thumb{background:#161F30;border-color:#1F2937}
+  body.dark .feat-badge{background:#16283D;color:#5BA4CF}
+  body.dark .feat-tag{background:#1A2234;border-color:#263042;color:#D1D5DB}
+  body.dark .feat-footer{border-top-color:#1F2937}
+  body.dark .feat-cta{background:#0B0F17;color:#F9FAFB;border:1px solid #374151;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  body.dark .feat-cta:hover{background:#1F2937;border-color:#6B7280}
+  body.dark .cred-logo,body.dark .ub,body.dark .contact-ico{background:#1A2234;border-color:#263042;color:#F9FAFB}
+  body.dark .cred-d,body.dark .ds,body.dark .feat-d,body.dark .proj-d,body.dark .contact-lead,body.dark .contact-d,body.dark footer{color:#9CA3AF}
+  body.dark .es,body.dark .co{color:#D1D5DB}
+  body.dark .row,body.dark .row:last-child,body.dark footer{border-color:#1F2937}
+  body.dark .tl:before{background:#1F2937}
+  body.dark .dot{background:#F9FAFB}
+  body.dark .contact-act.copied{color:#34D399}
+  body.dark footer{background:#0B0F17}
+  body.dark .footer-visits{background:#111827;border-color:#1F2937;color:#9CA3AF}
+</style>
+</head>
+<body>
+<script>if(localStorage.getItem("dk-theme")==="dark")document.body.classList.add("dark");</script>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="index.html">Dylan Klatt</a>
+    <div class="nav-links">
+      <a class="hide-m" href="#skills">Skills</a>
+      <a class="hide-m" href="#credentials">Credentials</a>
+      <a class="hide-m" href="#experience">Experience</a>
+      <a class="hide-m" href="about.html">About me</a>
+      <a class="hide-m" href="#featured">Featured</a>
+      <a class="hide-m" href="#projects">Projects</a>
+      <a class="hide-m" href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a class="nav-cta" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">LinkedIn &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <!-- 1. INTRO / HERO -->
+  <section class="hero">
+    <div>
+      <h1 class="headline"><span id="typed-headline"></span><span class="cursor" id="cursor-1">&nbsp;</span></h1>
+      <div class="bio">
+        <span class="bio-line">Mechanical engineering student @ UBC.</span>
+        <span class="bio-line">Having experienced flight, I walk with my eyes turned skyward, for there I have been, and there I long to return.</span>
+        <span class="bio-line">Currently interested in composites, aerostructures, and computational fluid dynamics.</span>
+      </div>
+    </div>
+    <div class="collage an">
+      <img class="tall" src="./photos/hero1.jpg" alt="Dylan Klatt with Cessna 152">
+      <img class="sq" src="./photos/hero2.jpg" alt="Composite rocket nose cone fabrication">
+      <img class="sq" src="./photos/hero3.jpg" alt="Golf driving range">
+    </div>
+  </section>
+
+  <!-- 2. SKILLS -->
+  <section id="skills" class="an">
+    <div class="tk-head">
+      <div><div class="eyebrow">&mdash; Toolkit</div><h2 class="sec-title" style="margin-bottom:0">Technical skills</h2></div>
+      <div class="tk-ctrls">
+        <button class="tk-btn" id="tk-prev" type="button" aria-label="Scroll left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="tk-btn" id="tk-next" type="button" aria-label="Scroll right">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="marquee" id="r">
+      <div class="sk-card"><div class="sk-box i"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++"></div><div class="sk-n">C / C++</div><div class="sk-g">PROGRAMMING</div></div>
+      <div class="sk-card"><div class="sk-box o"><img src="https://img.icons8.com/color/96/solidworks.png" alt="SolidWorks"></div><div class="sk-n">SolidWorks</div><div class="sk-g">3D CAD</div></div>
+      <div class="sk-card"><div class="sk-box p"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fusion/fusion-original.svg" alt="Fusion"></div><div class="sk-n">Fusion</div><div class="sk-g">CAD / CAM</div></div>
+      <div class="sk-card"><div class="sk-box o"><img src="https://img.icons8.com/color/96/autocad.png" alt="AutoCAD"></div><div class="sk-n">AutoCAD</div><div class="sk-g">2D DRAFTING</div></div>
+      <div class="sk-card"><div class="sk-box a"><img src="https://cdn.simpleicons.org/ansys/FFB71B" alt="ANSYS"></div><div class="sk-n">ANSYS</div><div class="sk-g">FEA &amp; CFD</div></div>
+      <div class="sk-card"><div class="sk-box d"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub"></div><div class="sk-n">GitHub</div><div class="sk-g">VERSION CONTROL</div></div>
+      <div class="sk-card"><div class="sk-box g"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/bambu-lab.svg" alt="Bambu Lab"></div><div class="sk-n">3D Printing</div><div class="sk-g">BAMBU LAB</div></div>
+      <div class="sk-card"><div class="sk-box a"><img src="https://img.icons8.com/color/96/cnc-machine.png" alt="CNC"></div><div class="sk-n">CNC Machining</div><div class="sk-g">FABRICATION</div></div>
+      <div class="sk-card"><div class="sk-box o"><img class="flag" src="https://flagcdn.com/w160/ca.png" alt="Transport Canada"></div><div class="sk-n">Flight Operations</div><div class="sk-g">PPL &middot; TRANSPORT CANADA</div></div>
+      <div class="sk-card"><div class="sk-box k">
+        <svg class="nav-badge" viewBox="0 0 88 88" aria-label="NAV CANADA">
+          <rect width="88" height="88" rx="18" fill="#FFFFFF"/>
+          <text x="44" y="38" text-anchor="middle" fill="#0066B2" font-family="'Inter',sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.03em">NAV</text>
+          <text x="44" y="53" text-anchor="middle" fill="#0066B2" font-family="'Inter',sans-serif" font-weight="600" font-size="11.5" letter-spacing="0.05em">CANADA</text>
+          <path d="M16 64 Q44 56 72 64 Q44 60 16 64 Z" fill="#0066B2"/>
+        </svg>
+      </div><div class="sk-n">ATC Radio</div><div class="sk-g">ROC-A &middot; NAV CANADA</div></div>
+      <div class="sk-card"><div class="sk-box i">
+        <svg class="ff-lockup" viewBox="0 0 260 76" aria-label="ForeFlight A Boeing Company">
+          <g transform="translate(38,38)">
+            <circle cx="0" cy="0" r="15" fill="none" stroke="#1F2937" stroke-width="2.4"/>
+            <path d="M0-29 L3.5-16 L-3.5-16 Z M0 29 L3.5 16 L-3.5 16 Z M-29 0 L-16 3.5 L-16-3.5 Z M29 0 L16 3.5 L16-3.5 Z M-20.5-20.5 L-9-13.5 L-13.5-9 Z M20.5-20.5 L13.5-9 L9-13.5 Z M-20.5 20.5 L-13.5 9 L-9 13.5 Z M20.5 20.5 L9 13.5 L13.5 9 Z M-11-26.5 L-3-15.5 L-8.5-14 Z M11-26.5 L8.5-14 L3-15.5 Z M-11 26.5 L-8.5 14 L-3 15.5 Z M11 26.5 L3 15.5 L8.5 14 Z M-26.5-11 L-14-8.5 L-15.5-3 Z M26.5-11 L15.5-3 L14-8.5 Z M-26.5 11 L-15.5 3 L-14 8.5 Z M26.5 11 L14 8.5 L15.5 3 Z" fill="#1F2937"/>
+            <path d="M0-11 L1.6-3 L10 1.5 L10 3.5 L1.6 1.5 L1.6 7.5 L4.5 9.5 L4.5 11 L0 9.8 L-4.5 11 L-4.5 9.5 L-1.6 7.5 L-1.6 1.5 L-10 3.5 L-10 1.5 L-1.6-3 Z" fill="#1F2937"/>
+          </g>
+          <text x="80" y="37" fill="#1F2937" font-family="'Inter',sans-serif" font-weight="700" font-size="29" letter-spacing="-0.02em">ForeFlight</text>
+          <text x="82" y="57" fill="#374151" font-family="'Inter',sans-serif" font-weight="400" font-size="13.5" letter-spacing="0.01em">A Boeing Company</text>
+        </svg>
+      </div><div class="sk-n">Flight Planning</div><div class="sk-g">VFR &middot; FOREFLIGHT</div></div>
+      <div class="sk-card"><div class="sk-box k">
+        <svg class="nav-badge" viewBox="0 0 88 88" aria-label="NAV CANADA CFPS">
+          <rect width="88" height="88" rx="18" fill="#FFFFFF"/>
+          <text x="44" y="38" text-anchor="middle" fill="#0066B2" font-family="'Inter',sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.03em">NAV</text>
+          <text x="44" y="53" text-anchor="middle" fill="#0066B2" font-family="'Inter',sans-serif" font-weight="600" font-size="11.5" letter-spacing="0.05em">CANADA</text>
+          <path d="M16 64 Q44 56 72 64 Q44 60 16 64 Z" fill="#0066B2"/>
+        </svg>
+      </div><div class="sk-n">Meteorology</div><div class="sk-g">METAR / TAF &middot; CFPS</div></div>
+    </div>
+  </section>
+
+  <!-- 3. CREDENTIALS -->
+  <section id="credentials">
+    <div class="an">
+      <div class="eyebrow">&mdash; Certifications</div>
+      <h2 class="sec-title">Licenses &amp; credentials</h2>
+    </div>
+    <div class="cred-grid">
+      <div class="cred-card an">
+        <div class="cred-logo"><img src="https://flagcdn.com/w160/ca.png" alt="Transport Canada"></div>
+        <div class="cred-info">
+          <div class="cred-t">Private Pilot License (PPL)</div>
+          <div class="cred-d">Transport Canada &middot; single-engine land VFR flight operations and navigation.</div>
+          <a class="btn" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">View credential &rarr;</a>
+        </div>
+      </div>
+      <div class="cred-card an">
+        <div class="cred-logo"><img src="https://flagcdn.com/w160/ca.png" alt="ISED Canada"></div>
+        <div class="cred-info">
+          <div class="cred-t">Restricted Operator Certificate &ndash; Aeronautical</div>
+          <div class="cred-d">ISED Canada &middot; ROC-A aeronautical radiotelephone and ATC communications.</div>
+          <a class="btn" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">View credential &rarr;</a>
+        </div>
+      </div>
+      <div class="cred-card an">
+        <div class="cred-logo">
+          <svg viewBox="0 0 64 64" width="52" height="52" aria-label="Canadian Red Cross">
+            <rect width="64" height="64" rx="10" fill="#FFF"/>
+            <path d="M26 12h12v14h14v12H38v14H26V38H12V26h14V12z" fill="#ED1C24"/>
+          </svg>
+        </div>
+        <div class="cred-info">
+          <div class="cred-t">Standard First Aid with CPR/AED Level C</div>
+          <div class="cred-d">Canadian Red Cross &middot; WorkSafeBC Intermediate / OFA Level 2 certified.</div>
+          <a class="btn" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">View credential &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EXPERIENCE -->
+  <section id="experience">
+    <div class="an">
+      <div class="eyebrow">&mdash; Experience</div>
+      <h2 class="sec-title">What I've been up to</h2>
+    </div>
+    <div class="edu an">
+      <div class="ub">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/University_of_British_Columbia_coat_of_arms.svg/240px-University_of_British_Columbia_coat_of_arms.svg.png" alt="University of British Columbia Crest" onerror="this.style.display='none';this.parentElement.style.background='#002145';this.parentElement.style.color='#FFF';this.parentElement.style.fontWeight='700';this.parentElement.style.fontSize='15px';this.parentElement.textContent='UBC';">
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:4px">&mdash; Education</div>
+        <div class="et">B.A.Sc. Mechanical Engineering</div>
+        <div class="es"><span id="year-standing">1st Year</span> &middot; Aerospace concentration &middot; <u>University of British Columbia</u></div>
+      </div>
+    </div>
+    <div class="row an">
+      <div class="dt">Oct 2026 &ndash; Present</div><div class="tl"><div class="dot"></div></div>
+      <div class="mid">
+        <div class="rt">Aerostructures &amp; Composites Team Member</div>
+        <div class="co">UBCO Aerospace &middot; Kelowna, BC</div>
+        <div class="ds">Member of the Aerostructures and Composites subteam designing and fabricating composite structures for UBCO's first SRAD liquid rocket.</div>
+      </div>
+      <div class="pill">Design team</div>
+    </div>
+    <div class="row an">
+      <div class="dt">May 2026 &ndash; Sep 2026</div><div class="tl"><div class="dot"></div></div>
+      <div class="mid">
+        <div class="rt">Assistant Lifeguard</div>
+        <div class="co">Harrison Watersports &middot; Agassiz, BC</div>
+        <div class="ds">Delivered rapid first aid response and waterfront safety supervision for high-volume crowds of up to 250 guests per session.</div>
+      </div>
+      <div class="pill">Seasonal</div>
+    </div>
+    <div class="row an">
+      <div class="dt">Mar 2024 &ndash; Aug 2024</div><div class="tl"><div class="dot"></div></div>
+      <div class="mid">
+        <div class="rt">Baseball Instructor</div>
+        <div class="co">Nicholson Baseball &middot; Langley, BC</div>
+        <div class="ds">Hired by former MLB player Kevin Nicholson to coach youth athletes, leveraging premier club and international tournament experience.</div>
+      </div>
+      <div class="pill">Coaching</div>
+    </div>
+  </section>
+
+  <!-- 5. FEATURED PROJECT -->
+  <section id="featured">
+    <div class="an">
+      <div class="eyebrow">&mdash; Featured Work</div>
+      <h2 class="sec-title">Featured project</h2>
+    </div>
+    <div class="feat-card an">
+      <div class="feat-media" id="cad-stage">
+        <model-viewer
+          id="wellhead-viewer"
+          src="./photos/wellhead.glb"
+          alt="Interactive 3D Floodproof Wellhead Extension Assembly"
+          camera-controls
+          min-camera-orbit="auto auto 0.05m"
+          max-camera-orbit="auto auto 50m"
+          min-field-of-view="5deg"
+          max-field-of-view="90deg"
+          orbit-sensitivity="1.2"
+          shadow-intensity="0.8"
+          exposure="1.05"
+          interaction-prompt="none">
+        </model-viewer>
+        <div class="cad-controls-bar">
+          <span class="cad-hint">Scroll to zoom &middot; Drag to orbit &middot; Right-click to pan</span>
+          <button class="cad-reset" id="cad-reset" type="button">Reset view</button>
+        </div>
+      </div>
+      <div class="feat-body">
+        <div>
+          <div class="feat-top-row">
+            <span class="feat-badge">Featured Project</span>
+            <span class="feat-year">2026 &middot; Sustainable Engineering &amp; Design</span>
+          </div>
+          <h3 class="feat-t"><a href="wellhead.html">Autonomous Floodproof Wellhead Extension</a></h3>
+          <div class="feat-video">
+            <iframe src="https://www.youtube.com/embed/Jl65cZNoGf8" title="Autonomous Floodproof Wellhead Extension Pitch Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <p class="feat-d">Low-cost polypropylene extension for standard 6.625&Prime; well caps that allows unrestricted atmospheric venting in dry conditions while autonomously sealing out floodwater contaminants using a float-ball O-ring valve.</p>
+          <div class="feat-tags">
+            <span class="feat-tag">SolidWorks CAD</span>
+            <span class="feat-tag">Onshape CAD</span>
+          </div>
+        </div>
+        <div class="feat-footer">
+          <a class="feat-cta" href="wellhead.html">
+            <span>Read Full Engineering Breakdown</span>
+            <span class="feat-cta-sub">What, How, Why &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. REGULAR PROJECTS -->
+  <section id="projects" style="padding-top:16px">
+    <div class="an">
+      <div class="eyebrow">&mdash; Archive</div>
+      <h2 class="sec-title">Projects</h2>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card an">
+        <a class="proj-thumb" href="abacus.html" aria-label="View Custom Firetruck Abacus case study">
+          <img src="./photos/abacus-hero.png" alt="Custom 30-counter firetruck abacus with wooden frame and storage case">
+        </a>
+        <div class="proj-body">
+          <div>
+            <div class="feat-top-row">
+              <span class="feat-year">2025 &middot; Human-Centered Product Design</span>
+            </div>
+            <h3 class="proj-t"><a href="abacus.html">Custom 30-Counter Firetruck Abacus</a></h3>
+            <p class="proj-d">Assistive tabletop math manipulative designed for a student with learning and fine motor disabilities&mdash;combining 30 clip-on 3D-printed ABS firetruck counters on an elevated copper rod, a dovetail laser-cut wooden base frame, and a hinged storage box.</p>
+            <div class="feat-tags">
+              <span class="feat-tag">CAD &amp; 3D Printing</span>
+              <span class="feat-tag">Laser Cutting</span>
+              <span class="feat-tag">Iterative Prototyping</span>
+            </div>
+          </div>
+          <div class="feat-footer">
+            <a class="feat-cta" href="abacus.html">
+              <span>Read Full Engineering Breakdown</span>
+              <span class="feat-cta-sub">What, How, Why &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT / CONNECT -->
+  <section id="contact" class="an">
+    <div class="eyebrow">&mdash; Contact</div>
+    <h2 class="sec-title" style="margin-bottom:14px">Let&rsquo;s build something</h2>
+    <p class="contact-lead">Want to talk about aerospace, composites, new engineering projects, or literally anything else? I&rsquo;m always up for it.</p>
+    <div class="contact-grid">
+      <button class="contact-card" id="copy-email-card" type="button" aria-label="Copy email address dylanklatt604@gmail.com">
+        <div class="contact-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </div>
+        <div class="contact-t">Email</div>
+        <p class="contact-d">Best for internships, co-op roles, sponsorships, or anything you want to build.</p>
+        <div class="contact-val">dylanklatt604@gmail.com</div>
+        <div class="contact-act" id="copy-email-status">Click to copy</div>
+      </button>
+
+      <a class="contact-card" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">
+        <div class="contact-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+        </div>
+        <div class="contact-t">LinkedIn</div>
+        <p class="contact-d">Best for staying connected and seeing what I&rsquo;m currently working on.</p>
+        <div class="contact-val">linkedin.com/in/dylan-klatt-499aa4345</div>
+        <div class="contact-act">Open profile &rarr;</div>
+      </a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div>Dylan Klatt &middot; <a href="about.html">About Me</a> &middot; <a href="mailto:dylanklatt604@gmail.com">dylanklatt604@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">LinkedIn</a></div>
+  <div class="footer-visits" title="All-time global visits across all visitors">
+    <span class="visit-dot"></span>
+    <span>All-time site visits: <span id="visit-count">...</span></span>
+  </div>
+</footer>
+
+<script>
+  // Free-Range 3D Panning + Reset for CAD Viewer
+  (function () {
+    const stage = document.getElementById("cad-stage");
+    const viewer = document.getElementById("wellhead-viewer");
+    const resetBtn = document.getElementById("cad-reset");
+    if (!stage || !viewer) return;
+
+    let isPanning = false;
+    let lastX = 0, lastY = 0;
+
+    stage.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.button === 2 || e.button === 1 || (e.button === 0 && e.shiftKey)) {
+        isPanning = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        stage.setPointerCapture(e.pointerId);
+        e.stopPropagation();
+      }
+    }, true);
+
+    stage.addEventListener("pointermove", (e) => {
+      if (!isPanning) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+
+      const orbit = viewer.getCameraOrbit();
+      const target = viewer.getCameraTarget();
+      const fov = viewer.getFieldOfView() * (Math.PI / 180);
+      const scale = (2 * orbit.radius * Math.tan(fov / 2)) / stage.clientHeight;
+
+      const sinT = Math.sin(orbit.theta);
+      const cosT = Math.cos(orbit.theta);
+      const sinP = Math.sin(orbit.phi);
+      const cosP = Math.cos(orbit.phi);
+
+      const rightX = cosT, rightY = 0, rightZ = -sinT;
+      const upX = -sinT * cosP, upY = sinP, upZ = -cosT * cosP;
+
+      const nx = target.x - dx * scale * rightX + dy * scale * upX;
+      const ny = target.y - dx * scale * rightY + dy * scale * upY;
+      const nz = target.z - dx * scale * rightZ + dy * scale * upZ;
+
+      viewer.cameraTarget = `${nx}m ${ny}m ${nz}m`;
+      e.stopPropagation();
+    }, true);
+
+    const endPan = (e) => {
+      if (isPanning) {
+        isPanning = false;
+        if (e.pointerId !== undefined && stage.hasPointerCapture(e.pointerId)) {
+          stage.releasePointerCapture(e.pointerId);
+        }
+      }
+    };
+    stage.addEventListener("pointerup", endPan, true);
+    stage.addEventListener("pointercancel", endPan, true);
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        viewer.cameraTarget = "auto auto auto";
+        viewer.cameraOrbit = "auto auto auto";
+        viewer.fieldOfView = "auto";
+      });
+    }
+  })();
+
+  // Click-to-Copy Email Card
+  (function () {
+    const card = document.getElementById("copy-email-card");
+    const status = document.getElementById("copy-email-status");
+    const email = "dylanklatt604@gmail.com";
+    let timer;
+    if (!card || !status) return;
+
+    card.addEventListener("click", () => {
+      navigator.clipboard.writeText(email).then(() => {
+        status.textContent = "Copied to clipboard ✓";
+        status.classList.add("copied");
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          status.textContent = "Click to copy";
+          status.classList.remove("copied");
+        }, 2200);
+      }).catch(() => {
+        window.location.href = "mailto:" + email;
+      });
+    });
+  })();
+
+  // Dynamic Academic Year Standing (advances each September starting Sept 2026)
+  (function () {
+    const now = new Date();
+    const yr = now.getFullYear() - 2026 + (now.getMonth() >= 8 ? 1 : 0);
+    const ordinals = ["1st", "2nd", "3rd", "4th", "5th"];
+    const standing = yr >= 5 ? "B.A.Sc. Graduate" : (ordinals[Math.max(0, yr - 1)] + " Year");
+    const el = document.getElementById("year-standing");
+    if (el) el.textContent = standing;
+  })();
+
+  // Dark Mode Toggle (persists & syncs across reloads & pages)
+  (function () {
+    const btn = document.getElementById("theme-toggle");
+    const icon = document.getElementById("theme-icon");
+    const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    const sunSVG = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark", isDark);
+      icon.innerHTML = isDark ? sunSVG : moonSVG;
+    }
+
+    applyTheme(localStorage.getItem("dk-theme") === "dark");
+
+    btn.addEventListener("click", () => {
+      const next = !document.body.classList.contains("dark");
+      applyTheme(next);
+      localStorage.setItem("dk-theme", next ? "dark" : "light");
+    });
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "dk-theme") applyTheme(e.newValue === "dark");
+    });
+  })();
+
+  // Active Section Nav Underline (Scroll-Spy — skips right over 'About me')
+  (function () {
+    const sectionIds = ["skills", "credentials", "experience", "featured", "projects", "contact"];
+    const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+    const navLinks = sectionIds.map(id => document.querySelector(`.nav-links a[href="#${id}"]`));
+
+    function updateActiveNav() {
+      const scrollPos = window.scrollY + 180;
+      let currentIdx = -1;
+
+      sections.forEach((sec, idx) => {
+        if (scrollPos >= sec.offsetTop) {
+          currentIdx = idx;
+        }
+      });
+
+      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 20) {
+        currentIdx = sections.length - 1;
+      }
+
+      navLinks.forEach((link, idx) => {
+        if (link) link.classList.toggle("active", idx === currentIdx);
+      });
+    }
+
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    updateActiveNav();
+  })();
+
+  // All-Time Global Website Visit Counter (counts unique sessions across all users globally)
+  (function () {
+    const countEl = document.getElementById("visit-count");
+    const countedThisSession = sessionStorage.getItem("dk-counted-session");
+    const endpoint = countedThisSession
+      ? "https://api.counterapi.dev/v1/dylanklatt-site/all-time-visits"
+      : "https://api.counterapi.dev/v1/dylanklatt-site/all-time-visits/up";
+
+    fetch(endpoint)
+      .then(res => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(data => {
+        if (data && typeof data.count === "number") {
+          sessionStorage.setItem("dk-counted-session", "1");
+          localStorage.setItem("dk-cached-visits", data.count);
+          countEl.textContent = data.count.toLocaleString();
+        } else {
+          throw new Error("Invalid response");
+        }
+      })
+      .catch(() => {
+        const cached = localStorage.getItem("dk-cached-visits");
+        countEl.textContent = cached ? parseInt(cached, 10).toLocaleString() : "1";
+      });
+  })();
+
+  // 1. Typewriter Headline Animation ("Hello" -> backspace -> "I'm Dylan")
+  window.addEventListener("DOMContentLoaded", function () {
+    const el = document.getElementById("typed-headline");
+    const firstWord = "Hello";
+    const secondWord = "I'm Dylan";
+    let i = 0;
+
+    function typeFirst() {
+      if (i < firstWord.length) {
+        el.textContent += firstWord.charAt(i++);
+        setTimeout(typeFirst, 75);
+      } else {
+        setTimeout(backspaceFirst, 650);
+      }
+    }
+
+    function backspaceFirst() {
+      if (el.textContent.length > 0) {
+        el.textContent = el.textContent.slice(0, -1);
+        setTimeout(backspaceFirst, 50);
+      } else {
+        i = 0;
+        setTimeout(typeSecond, 220);
+      }
+    }
+
+    function typeSecond() {
+      if (i < secondWord.length) {
+        el.textContent += secondWord.charAt(i++);
+        setTimeout(typeSecond, 65);
+      }
+    }
+
+    typeFirst();
+  });
+
+  // 2. Infinite Auto-Scroll Marquee + Left/Right Arrow Buttons
+  const r = document.getElementById("r");
+  r.innerHTML += r.innerHTML;
+  let paused = false, pos = 0, resumeTimer;
+  r.onmouseenter = r.ontouchstart = () => paused = true;
+  r.onmouseleave = r.ontouchend = () => { paused = false; pos = r.scrollLeft; };
+  r.onscroll = () => {
+    const half = r.scrollWidth / 2;
+    if (r.scrollLeft >= half) { r.scrollLeft -= half; pos = r.scrollLeft; }
+    else if (r.scrollLeft <= 0) { r.scrollLeft += half; pos = r.scrollLeft; }
+  };
+
+  function stepScroll(dir) {
+    paused = true;
+    clearTimeout(resumeTimer);
+    const half = r.scrollWidth / 2;
+    if (dir < 0 && r.scrollLeft < 220) {
+      r.scrollLeft += half;
+    }
+    r.scrollBy({ left: dir * 206, behavior: "smooth" });
+    resumeTimer = setTimeout(() => {
+      pos = r.scrollLeft;
+      paused = false;
+    }, 1200);
+  }
+  document.getElementById("tk-prev").onclick = () => stepScroll(-1);
+  document.getElementById("tk-next").onclick = () => stepScroll(1);
+
+  (function loop() {
+    if (!paused) { pos += 0.6; r.scrollLeft = pos; }
+    requestAnimationFrame(loop);
+  })();
+
+  // 3. Full-Page Scroll Reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add("v");
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".an").forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 0.08 + "s";
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
