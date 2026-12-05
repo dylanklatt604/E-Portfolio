@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dylan Klatt · Mechanical & Aerospace Engineering</title>
+<meta name="description" content="Dylan Klatt — Mechanical Engineering student at UBC Okanagan (Aerospace concentration), Private Pilot (PPL), and UBCO Aerospace composites team member.">
+<meta property="og:title" content="Dylan Klatt · Mechanical & Aerospace Engineering">
+<meta property="og:description" content="Mechanical Engineering student at UBC Okanagan, Private Pilot (PPL), and UBCO Aerospace composites team member.">
+<meta property="og:url" content="https://dylanklatt.com/">
+<link rel="icon" type="image/png" href="./photos/favicon.png">
+<link rel="apple-touch-icon" href="./photos/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
@@ -104,6 +110,32 @@
   .pill{align-self:flex-start;margin-top:24px;flex-shrink:0;font-size:12px;font-weight:600;color:#4B5563;border:1px solid #E5E7EB;border-radius:999px;padding:6px 14px;background:#FFF}
   @media(max-width:640px){.row{flex-wrap:wrap}.dt{flex:0 0 100%;padding:20px 0 0}.tl{display:none}.mid{padding:8px 0 20px}.pill{margin-top:0;margin-bottom:20px}}
 
+  /* 5. Featured Projects Section */
+  .feat-card{display:grid;grid-template-columns:1.05fr 1.15fr;background:#FFF;border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.04);transition:.25s}
+  .feat-card:hover{border-color:#111827;box-shadow:0 12px 30px rgba(0,0,0,.07)}
+  @media(max-width:860px){.feat-card{grid-template-columns:1fr}}
+  .feat-media{background:#F3F4F6;min-height:260px;display:flex;align-items:center;justify-content:center;padding:20px;border-right:1px solid #E5E7EB;overflow:hidden}
+  @media(max-width:860px){.feat-media{border-right:none;border-bottom:1px solid #E5E7EB;min-height:220px}}
+  .feat-media img{width:100%;height:100%;max-height:320px;object-fit:contain;border-radius:12px;transition:transform .35s ease}
+  .feat-card:hover .feat-media img{transform:scale(1.03)}
+  .feat-body{padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+  .feat-top-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .feat-badge{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#206A94;background:#E8F3FA;padding:4px 10px;border-radius:999px}
+  .feat-year{font-size:12px;font-weight:600;color:#9CA3AF}
+  .feat-t{font-size:22px;font-weight:700;color:#111827;margin:10px 0 14px;letter-spacing:-.01em}
+  .feat-t a{color:inherit;text-decoration:none;transition:color .2s}
+  .feat-t a:hover{color:#206A94}
+
+  /* Responsive 16:9 YouTube Embed Under Project Title */
+  .feat-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #E5E7EB;background:#0B0F17;margin-bottom:16px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .feat-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+  .feat-d{font-size:14.5px;color:#4B5563;line-height:1.6;margin:0}
+  .feat-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .feat-tag{font-size:11.5px;font-weight:600;color:#4B5563;background:#F9FAFB;border:1px solid #E5E7EB;padding:4px 11px;border-radius:999px}
+  .feat-cta{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#206A94;text-decoration:none;margin-top:4px;transition:transform .2s}
+  .feat-cta:hover{transform:translateX(3px)}
+
   /* Bottom-Right Visit Counter Badge */
   .visit-badge{position:fixed;bottom:20px;right:20px;z-index:45;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border:1px solid #E5E7EB;box-shadow:0 4px 16px rgba(0,0,0,.06);font-size:12px;font-weight:600;color:#4B5563;transition:background .25s ease,border-color .25s ease,color .25s ease}
   .visit-dot{width:7px;height:7px;border-radius:50%;background:#10B981;flex-shrink:0}
@@ -113,10 +145,10 @@
   footer{border-top:1px solid #E5E7EB;padding:36px 24px;text-align:center;font-size:13px;color:#6B7280;background:#FFF;margin-top:40px}
   footer a{color:#111827;font-weight:600;text-decoration:none}
 
-  /* Dark Mode Theme (Synced with about.html via localStorage 'dk-theme') */
+  /* Dark Mode Theme (Synced with about.html & wellhead.html via localStorage 'dk-theme') */
   body.dark{background:#0B0F17;color:#F3F4F6}
   body.dark nav{background:rgba(11,15,23,0.9);border-bottom-color:#1F2937}
-  body.dark .brand,body.dark .sec-title,body.dark .sk-n,body.dark .cred-t,body.dark .et,body.dark .rt,body.dark footer a,body.dark .visit-badge span#visit-count{color:#F9FAFB}
+  body.dark .brand,body.dark .sec-title,body.dark .sk-n,body.dark .cred-t,body.dark .et,body.dark .rt,body.dark .feat-t,body.dark footer a,body.dark .visit-badge span#visit-count{color:#F9FAFB}
   body.dark .nav-links a{color:#9CA3AF}
   body.dark .nav-links a:hover,body.dark .nav-links a.active{color:#F9FAFB}
   body.dark .nav-links a.active::after{background:#F9FAFB}
@@ -124,14 +156,17 @@
   body.dark .theme-btn:hover,body.dark .tk-btn:hover{background:#1F2937;border-color:#4B5563}
   body.dark .nav-cta{background:#F9FAFB;color:#111827}
   body.dark .nav-cta:hover{background:#E5E7EB}
-  body.dark .headline{color:#5BA4CF}
+  body.dark .headline,body.dark .feat-cta,body.dark .feat-t a:hover{color:#5BA4CF}
   body.dark .cursor{background:#5BA4CF}
   body.dark .bio{color:#D1D5DB}
-  body.dark .collage img{border-color:#1F2937}
-  body.dark .sk-card,body.dark .cred-card,body.dark .edu,body.dark .pill,body.dark .btn{background:#111827;border-color:#1F2937;color:#F3F4F6}
-  body.dark .sk-card:hover,body.dark .cred-card:hover,body.dark .btn:hover{border-color:#6B7280;background:#161F30}
+  body.dark .collage img,body.dark .feat-video{border-color:#1F2937}
+  body.dark .sk-card,body.dark .cred-card,body.dark .edu,body.dark .pill,body.dark .btn,body.dark .feat-card{background:#111827;border-color:#1F2937;color:#F3F4F6}
+  body.dark .sk-card:hover,body.dark .cred-card:hover,body.dark .btn:hover,body.dark .feat-card:hover{border-color:#6B7280;background:#161F30}
+  body.dark .feat-media{background:#161F30;border-color:#1F2937}
+  body.dark .feat-badge{background:#16283D;color:#5BA4CF}
+  body.dark .feat-tag{background:#1A2234;border-color:#263042;color:#D1D5DB}
   body.dark .cred-logo,body.dark .ub{background:#1A2234;border-color:#263042}
-  body.dark .cred-d,body.dark .ds,body.dark footer{color:#9CA3AF}
+  body.dark .cred-d,body.dark .ds,body.dark .feat-d,body.dark footer{color:#9CA3AF}
   body.dark .es,body.dark .co{color:#D1D5DB}
   body.dark .row,body.dark .row:last-child,body.dark footer{border-color:#1F2937}
   body.dark .tl:before{background:#1F2937}
@@ -150,6 +185,7 @@
       <a class="hide-m" href="#skills">Skills</a>
       <a class="hide-m" href="#credentials">Credentials</a>
       <a class="hide-m" href="#experience">Experience</a>
+      <a class="hide-m" href="#work">Projects</a>
       <a class="hide-m" href="about.html">About me</a>
     </div>
     <div class="nav-actions">
@@ -315,6 +351,39 @@
       <div class="pill">Coaching</div>
     </div>
   </section>
+
+  <!-- 5. FEATURED PROJECTS -->
+  <section id="work">
+    <div class="an">
+      <div class="eyebrow">&mdash; Featured Work</div>
+      <h2 class="sec-title">Projects</h2>
+    </div>
+    <div class="feat-card an">
+      <a class="feat-media" href="wellhead.html" aria-label="View Autonomous Floodproof Wellhead Extension case study">
+        <img src="./photos/proto3.png" alt="Autonomous Floodproof Wellhead Extension CAD and CFD assembly">
+      </a>
+      <div class="feat-body">
+        <div>
+          <div class="feat-top-row">
+            <span class="feat-badge">Featured Project</span>
+            <span class="feat-year">2026 &middot; Engineering Design</span>
+          </div>
+          <h3 class="feat-t"><a href="wellhead.html">Autonomous Floodproof Wellhead Extension</a></h3>
+          <div class="feat-video">
+            <iframe src="https://www.youtube.com/embed/Jl65cZNoGf8" title="Autonomous Floodproof Wellhead Extension Pitch Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <p class="feat-d">Low-cost polypropylene extension for standard 6.625&Prime; well caps that allows unrestricted atmospheric venting in dry conditions while autonomously sealing out floodwater contaminants using a float-ball O-ring valve.</p>
+          <div class="feat-tags">
+            <span class="feat-tag">SolidWorks CAD</span>
+            <span class="feat-tag">Flow Simulation CFD</span>
+            <span class="feat-tag">O-Ring Seal Design</span>
+            <span class="feat-tag">0 m/s Ingress</span>
+          </div>
+        </div>
+        <a class="feat-cta" href="wellhead.html">Read full project breakdown &rarr;</a>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- Bottom-Right Live Visit Counter -->
@@ -365,7 +434,7 @@
 
   // Active Section Nav Underline (Scroll-Spy)
   (function () {
-    const sectionIds = ["skills", "credentials", "experience"];
+    const sectionIds = ["skills", "credentials", "experience", "work"];
     const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
     const navLinks = sectionIds.map(id => document.querySelector(`.nav-links a[href="#${id}"]`));
 
