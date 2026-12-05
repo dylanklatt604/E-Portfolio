@@ -11,6 +11,7 @@
 <link rel="icon" type="image/png" href="./photos/favicon.png">
 <link rel="apple-touch-icon" href="./photos/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 <style>
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -110,14 +111,19 @@
   .pill{align-self:flex-start;margin-top:24px;flex-shrink:0;font-size:12px;font-weight:600;color:#4B5563;border:1px solid #E5E7EB;border-radius:999px;padding:6px 14px;background:#FFF}
   @media(max-width:640px){.row{flex-wrap:wrap}.dt{flex:0 0 100%;padding:20px 0 0}.tl{display:none}.mid{padding:8px 0 20px}.pill{margin-top:0;margin-bottom:20px}}
 
-  /* 5. Featured Projects Section */
+  /* 5. Featured Projects Section with Interactive 3D CAD Viewer */
   .feat-card{display:grid;grid-template-columns:1.05fr 1.15fr;background:#FFF;border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.04);transition:.25s}
   .feat-card:hover{border-color:#111827;box-shadow:0 12px 30px rgba(0,0,0,.07)}
   @media(max-width:860px){.feat-card{grid-template-columns:1fr}}
-  .feat-media{background:#F3F4F6;min-height:260px;display:flex;align-items:center;justify-content:center;padding:20px;border-right:1px solid #E5E7EB;overflow:hidden}
-  @media(max-width:860px){.feat-media{border-right:none;border-bottom:1px solid #E5E7EB;min-height:220px}}
-  .feat-media img{width:100%;height:100%;max-height:320px;object-fit:contain;border-radius:12px;transition:transform .35s ease}
-  .feat-card:hover .feat-media img{transform:scale(1.03)}
+  .feat-media{position:relative;background:#F3F4F6;min-height:420px;display:flex;align-items:center;justify-content:center;border-right:1px solid #E5E7EB;overflow:hidden}
+  @media(max-width:860px){.feat-media{border-right:none;border-bottom:1px solid #E5E7EB;min-height:360px}}
+  .feat-media model-viewer{width:100%;height:100%;min-height:420px;background:transparent;--poster-color:transparent}
+  @media(max-width:860px){.feat-media model-viewer{min-height:360px}}
+  .cad-controls-bar{position:absolute;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:5}
+  .cad-hint{font-size:11px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(17,24,39,0.78);backdrop-filter:blur(6px);color:#FFF}
+  .cad-reset{pointer-events:auto;font-size:11px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:rgba(17,24,39,0.85);color:#FFF;cursor:pointer;transition:.15s}
+  .cad-reset:hover{background:#111827}
+
   .feat-body{padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
   .feat-top-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .feat-badge{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#206A94;background:#E8F3FA;padding:4px 10px;border-radius:999px}
@@ -359,9 +365,22 @@
       <h2 class="sec-title">Projects</h2>
     </div>
     <div class="feat-card an">
-      <a class="feat-media" href="wellhead.html" aria-label="View Autonomous Floodproof Wellhead Extension case study">
-        <img src="./photos/proto3.png" alt="Autonomous Floodproof Wellhead Extension CAD and CFD assembly">
-      </a>
+      <div class="feat-media">
+        <model-viewer
+          id="wellhead-viewer"
+          src="./photos/wellhead.glb"
+          alt="Interactive 3D Floodproof Wellhead Extension Assembly"
+          camera-controls
+          enable-pan
+          shadow-intensity="0.8"
+          exposure="1.05"
+          interaction-prompt="none">
+        </model-viewer>
+        <div class="cad-controls-bar">
+          <span class="cad-hint">Scroll to zoom &middot; Drag to orbit &middot; Right-click to pan</span>
+          <button class="cad-reset" id="cad-reset" type="button">Reset view</button>
+        </div>
+      </div>
       <div class="feat-body">
         <div>
           <div class="feat-top-row">
@@ -374,7 +393,7 @@
           </div>
           <p class="feat-d">Low-cost polypropylene extension for standard 6.625&Prime; well caps that allows unrestricted atmospheric venting in dry conditions while autonomously sealing out floodwater contaminants using a float-ball O-ring valve.</p>
           <div class="feat-tags">
-            <span class="feat-tag">SolidWorks CAD</span>
+            <span class="feat-tag">Onshape CAD</span>
             <span class="feat-tag">Flow Simulation CFD</span>
             <span class="feat-tag">O-Ring Seal Design</span>
             <span class="feat-tag">0 m/s Ingress</span>
@@ -397,6 +416,19 @@
 </footer>
 
 <script>
+  // Reset 3D CAD Viewer Camera & Pan Target
+  (function () {
+    const viewer = document.getElementById("wellhead-viewer");
+    const resetBtn = document.getElementById("cad-reset");
+    if (viewer && resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        viewer.cameraTarget = "auto auto auto";
+        viewer.cameraOrbit = "auto auto auto";
+        viewer.fieldOfView = "auto";
+      });
+    }
+  })();
+
   // Dynamic Academic Year Standing (advances each September starting Sept 2026)
   (function () {
     const now = new Date();
