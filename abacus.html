@@ -13,11 +13,11 @@
   html{scroll-behavior:smooth}
   body{margin:0;background:#FAFAFA;color:#111827;font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
 
-  /* Sticky Top Nav (matches index.html, about.html & wellhead.html) */
+  /* Sticky Top Nav (synced across all pages) */
   nav{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #EBECEF;transition:background .25s ease,border-color .25s ease}
   .nav-in{max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
   .brand{font-weight:700;font-size:17px;color:#111827;text-decoration:none;letter-spacing:-0.02em}
-  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links{display:flex;gap:24px;align-items:center}
   .nav-links a{position:relative;font-size:14px;font-weight:500;color:#6B7280;text-decoration:none;padding:8px 0;transition:.2s}
   .nav-links a:hover{color:#111827}
   .nav-links a.active{color:#111827;font-weight:600}
@@ -28,7 +28,7 @@
   .theme-btn:active{transform:scale(.94)}
   .nav-cta{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:999px;font-size:13.5px;font-weight:600;color:#FFF;background:#111827;text-decoration:none;transition:.2s}
   .nav-cta:hover{background:#374151;transform:translateY(-1px)}
-  @media(max-width:780px){.nav-links a.hide-m{display:none}}
+  @media(max-width:840px){.nav-links a.hide-m{display:none}}
 
   /* Layout & Typography */
   .wrap{max-width:860px;margin:0 auto;padding:0 24px}
@@ -87,19 +87,17 @@
   /* Outcome Checklist */
   .outcome-list{margin:16px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:15.5px;line-height:1.65;color:#374151}
 
-  /* Bottom-Right Visit Counter Badge */
-  .visit-badge{position:fixed;bottom:20px;right:20px;z-index:45;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border:1px solid #E5E7EB;box-shadow:0 4px 16px rgba(0,0,0,.06);font-size:12px;font-weight:600;color:#4B5563}
-  .visit-dot{width:7px;height:7px;border-radius:50%;background:#10B981;flex-shrink:0}
-  .visit-badge span#visit-count{color:#111827;font-variant-numeric:tabular-nums}
-
-  /* Footer */
-  footer{border-top:1px solid #E5E7EB;padding:36px 24px;text-align:center;font-size:13px;color:#6B7280;background:#FFF;margin-top:40px}
+  /* Footer + All-Time Global Visit Counter */
+  footer{border-top:1px solid #E5E7EB;padding:36px 24px 44px;text-align:center;font-size:13px;color:#6B7280;background:#FFF;margin-top:40px}
   footer a{color:#111827;font-weight:600;text-decoration:none}
+  .footer-visits{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 14px;border-radius:999px;background:#F9FAFB;border:1px solid #E5E7EB;font-size:12px;font-weight:600;color:#4B5563}
+  .visit-dot{width:7px;height:7px;border-radius:50%;background:#10B981;flex-shrink:0}
+  .footer-visits span#visit-count{color:#111827;font-variant-numeric:tabular-nums}
 
   /* Dark Mode Theme */
   body.dark{background:#0B0F17;color:#F3F4F6}
   body.dark nav{background:rgba(11,15,23,0.9);border-bottom-color:#1F2937}
-  body.dark .brand,body.dark .proj-title,body.dark .cs-h2,body.dark .spec-v,body.dark .proto-t,body.dark footer a,body.dark .visit-badge span#visit-count{color:#F9FAFB}
+  body.dark .brand,body.dark .proj-title,body.dark .cs-h2,body.dark .spec-v,body.dark .proto-t,body.dark footer a,body.dark .footer-visits span#visit-count{color:#F9FAFB}
   body.dark .nav-links a,body.dark .back-link{color:#9CA3AF}
   body.dark .nav-links a:hover,body.dark .nav-links a.active,body.dark .back-link:hover{color:#F9FAFB}
   body.dark .nav-links a.active::after{background:#F9FAFB}
@@ -114,7 +112,7 @@
   body.dark footer{color:#9CA3AF;background:#0B0F17}
   body.dark .proto-media{background:#161F30;border-top-color:#1F2937}
   body.dark .proj-head,body.dark .cs-sec,body.dark footer{border-color:#1F2937}
-  body.dark .visit-badge{background:rgba(17,24,39,0.92);border-color:#1F2937;color:#9CA3AF}
+  body.dark .footer-visits{background:#111827;border-color:#1F2937;color:#9CA3AF}
 </style>
 </head>
 <body>
@@ -127,9 +125,10 @@
       <a class="hide-m" href="index.html#skills">Skills</a>
       <a class="hide-m" href="index.html#credentials">Credentials</a>
       <a class="hide-m" href="index.html#experience">Experience</a>
+      <a class="hide-m" href="about.html">About me</a>
       <a class="hide-m" href="index.html#featured">Featured</a>
       <a class="active hide-m" href="index.html#projects">Projects</a>
-      <a class="hide-m" href="about.html">About me</a>
+      <a class="hide-m" href="index.html#contact">Contact</a>
     </div>
     <div class="nav-actions">
       <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -266,13 +265,12 @@
   </section>
 </div>
 
-<div class="visit-badge" title="Total site visits">
-  <span class="visit-dot"></span>
-  <span>Visits: <span id="visit-count">...</span></span>
-</div>
-
 <footer>
-  Dylan Klatt &middot; <a href="index.html">Home</a> &middot; <a href="about.html">About Me</a> &middot; <a href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">Connect on LinkedIn</a>
+  <div>Dylan Klatt &middot; <a href="index.html">Home</a> &middot; <a href="about.html">About Me</a> &middot; <a href="mailto:dylanklatt604@gmail.com">dylanklatt604@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">LinkedIn</a></div>
+  <div class="footer-visits" title="All-time global visits across all visitors">
+    <span class="visit-dot"></span>
+    <span>All-time site visits: <span id="visit-count">...</span></span>
+  </div>
 </footer>
 
 <script>
@@ -302,14 +300,23 @@
 
   (function () {
     const countEl = document.getElementById("visit-count");
-    fetch("https://api.counterapi.dev/v1/dylanklatt-portfolio/visits")
+    const countedThisSession = sessionStorage.getItem("dk-counted-session");
+    const endpoint = countedThisSession
+      ? "https://api.counterapi.dev/v1/dylanklatt.com/all-time-visits"
+      : "https://api.counterapi.dev/v1/dylanklatt.com/all-time-visits/up";
+
+    fetch(endpoint)
       .then(res => res.json())
       .then(data => {
-        if (data && typeof data.count === "number") countEl.textContent = data.count.toLocaleString();
-        else throw new Error("Invalid response");
+        if (data && typeof data.count === "number") {
+          sessionStorage.setItem("dk-counted-session", "1");
+          countEl.textContent = data.count.toLocaleString();
+        } else {
+          throw new Error("Invalid response");
+        }
       })
       .catch(() => {
-        countEl.textContent = parseInt(localStorage.getItem("dk-local-visits") || "1", 10).toLocaleString();
+        countEl.textContent = "—";
       });
   })();
 
