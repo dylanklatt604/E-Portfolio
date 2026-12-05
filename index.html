@@ -117,7 +117,8 @@
   @media(max-width:860px){.feat-card{grid-template-columns:1fr}}
   .feat-media{position:relative;background:#F3F4F6;min-height:420px;display:flex;align-items:center;justify-content:center;border-right:1px solid #E5E7EB;overflow:hidden}
   @media(max-width:860px){.feat-media{border-right:none;border-bottom:1px solid #E5E7EB;min-height:360px}}
-  .feat-media model-viewer{width:100%;height:100%;min-height:420px;background:transparent;--poster-color:transparent}
+  .feat-media model-viewer{width:100%;height:100%;min-height:420px;background:transparent;--poster-color:transparent;cursor:grab}
+  .feat-media model-viewer:active{cursor:grabbing}
   @media(max-width:860px){.feat-media model-viewer{min-height:360px}}
   .cad-controls-bar{position:absolute;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:5}
   .cad-hint{font-size:11px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(17,24,39,0.78);backdrop-filter:blur(6px);color:#FFF}
@@ -365,13 +366,17 @@
       <h2 class="sec-title">Projects</h2>
     </div>
     <div class="feat-card an">
-      <div class="feat-media">
+      <div class="feat-media" id="cad-stage">
         <model-viewer
           id="wellhead-viewer"
           src="./photos/wellhead.glb"
           alt="Interactive 3D Floodproof Wellhead Extension Assembly"
           camera-controls
-          enable-pan
+          min-camera-orbit="auto auto 0.05m"
+          max-camera-orbit="auto auto 50m"
+          min-field-of-view="5deg"
+          max-field-of-view="90deg"
+          orbit-sensitivity="1.2"
           shadow-intensity="0.8"
           exposure="1.05"
           interaction-prompt="none">
@@ -385,7 +390,7 @@
         <div>
           <div class="feat-top-row">
             <span class="feat-badge">Featured Project</span>
-            <span class="feat-year">2026 &middot; Engineering Design</span>
+            <span class="feat-year">2026 &middot; Sustainable Engineering &amp; Design</span>
           </div>
           <h3 class="feat-t"><a href="wellhead.html">Autonomous Floodproof Wellhead Extension</a></h3>
           <div class="feat-video">
@@ -393,10 +398,8 @@
           </div>
           <p class="feat-d">Low-cost polypropylene extension for standard 6.625&Prime; well caps that allows unrestricted atmospheric venting in dry conditions while autonomously sealing out floodwater contaminants using a float-ball O-ring valve.</p>
           <div class="feat-tags">
+            <span class="feat-tag">SolidWorks CAD</span>
             <span class="feat-tag">Onshape CAD</span>
-            <span class="feat-tag">Flow Simulation CFD</span>
-            <span class="feat-tag">O-Ring Seal Design</span>
-            <span class="feat-tag">0 m/s Ingress</span>
           </div>
         </div>
         <a class="feat-cta" href="wellhead.html">Read full project breakdown &rarr;</a>
@@ -416,11 +419,69 @@
 </footer>
 
 <script>
-  // Reset 3D CAD Viewer Camera & Pan Target
+  // Free-Range 3D Panning + Reset for CAD Viewer
   (function () {
+    const stage = document.getElementById("cad-stage");
     const viewer = document.getElementById("wellhead-viewer");
     const resetBtn = document.getElementById("cad-reset");
-    if (viewer && resetBtn) {
+    if (!stage || !viewer) return;
+
+    let isPanning = false;
+    let lastX = 0, lastY = 0;
+
+    stage.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.button === 2 || e.button === 1 || (e.button === 0 && e.shiftKey)) {
+        isPanning = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        stage.setPointerCapture(e.pointerId);
+        e.stopPropagation();
+      }
+    }, true);
+
+    stage.addEventListener("pointermove", (e) => {
+      if (!isPanning) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+
+      const orbit = viewer.getCameraOrbit();
+      const target = viewer.getCameraTarget();
+      const fov = viewer.getFieldOfView() * (Math.PI / 180);
+      const scale = (2 * orbit.radius * Math.tan(fov / 2)) / stage.clientHeight;
+
+      const sinT = Math.sin(orbit.theta);
+      const cosT = Math.cos(orbit.theta);
+      const sinP = Math.sin(orbit.phi);
+      const cosP = Math.cos(orbit.phi);
+
+      // Screen-right and screen-up unit vectors in world space
+      const rightX = cosT, rightY = 0, rightZ = -sinT;
+      const upX = -sinT * cosP, upY = sinP, upZ = -cosT * cosP;
+
+      const nx = target.x - dx * scale * rightX + dy * scale * upX;
+      const ny = target.y - dx * scale * rightY + dy * scale * upY;
+      const nz = target.z - dx * scale * rightZ + dy * scale * upZ;
+
+      viewer.cameraTarget = `${nx}m ${ny}m ${nz}m`;
+      e.stopPropagation();
+    }, true);
+
+    const endPan = (e) => {
+      if (isPanning) {
+        isPanning = false;
+        if (e.pointerId !== undefined && stage.hasPointerCapture(e.pointerId)) {
+          stage.releasePointerCapture(e.pointerId);
+        }
+      }
+    };
+    stage.addEventListener("pointerup", endPan, true);
+    stage.addEventListener("pointercancel", endPan, true);
+
+    if (resetBtn) {
       resetBtn.addEventListener("click", () => {
         viewer.cameraTarget = "auto auto auto";
         viewer.cameraOrbit = "auto auto auto";
