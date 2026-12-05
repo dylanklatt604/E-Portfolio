@@ -1,1 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floodproof Wellhead Extension · Dylan Klatt</title>
+<meta name="description" content="Autonomous polypropylene-based flood-proof wellhead extension designed for standard 6.625-inch well caps, validated with SolidWorks Flow Simulation CFD.">
+<link rel="icon" type="image/png" href="./photos/favicon.png">
+<link rel="apple-touch-icon" href="./photos/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#FAFAFA;color:#111827;font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
 
+  /* Sticky Top Nav (matches index.html & about.html) */
+  nav{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #EBECEF;transition:background .25s ease,border-color .25s ease}
+  .nav-in{max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+  .brand{font-weight:700;font-size:17px;color:#111827;text-decoration:none;letter-spacing:-0.02em}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{position:relative;font-size:14px;font-weight:500;color:#6B7280;text-decoration:none;padding:8px 0;transition:.2s}
+  .nav-links a:hover{color:#111827}
+  .nav-links a.active{color:#111827;font-weight:600}
+  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;border-radius:999px;background:#111827}
+  .nav-actions{display:flex;align-items:center;gap:12px}
+  .theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid #E5E7EB;background:#FFF;color:#4B5563;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s;padding:0}
+  .theme-btn:hover{background:#F3F4F6;border-color:#9CA3AF;color:#111827}
+  .theme-btn:active{transform:scale(.94)}
+  .nav-cta{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:999px;font-size:13.5px;font-weight:600;color:#FFF;background:#111827;text-decoration:none;transition:.2s}
+  .nav-cta:hover{background:#374151;transform:translateY(-1px)}
+  @media(max-width:720px){.nav-links a.hide-m{display:none}}
+
+  /* Layout & Typography */
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  .an{opacity:0;transform:translateY(20px);transition:opacity .6s ease-out,transform .6s ease-out}
+  .an.v{opacity:1;transform:none}
+
+  .back-link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#6B7280;text-decoration:none;margin-top:36px;transition:.2s}
+  .back-link:hover{color:#111827;transform:translateX(-2px)}
+
+  /* Project Header */
+  .proj-head{padding:28px 0 40px;border-bottom:1px solid #E5E7EB}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;color:#206A94;margin-bottom:10px;text-transform:uppercase}
+  .proj-title{font-family:'Lato',sans-serif;font-size:clamp(34px,5vw,50px);font-weight:700;color:#111827;margin:0 0 18px;letter-spacing:-0.02em;line-height:1.15}
+  .hook-callout{background:#FFF;border:1px solid #E5E7EB;border-left:4px solid #206A94;border-radius:14px;padding:18px 22px;margin:20px 0 24px;box-shadow:0 4px 16px rgba(0,0,0,.03)}
+  .hook-q{font-size:14.5px;font-weight:600;color:#4B5563;margin:0 0 4px}
+  .hook-a{font-size:16px;font-weight:700;color:#206A94;margin:0}
+
+  /* Quick Spec Strip (lairdscabar-style engineering metadata) */
+  .spec-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+  @media(max-width:680px){.spec-bar{grid-template-columns:repeat(2,1fr)}}
+  .spec-item{background:#FFF;border:1px solid #E5E7EB;border-radius:12px;padding:14px 16px}
+  .spec-k{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#9CA3AF;text-transform:uppercase;margin-bottom:4px}
+  .spec-v{font-size:14px;font-weight:700;color:#111827}
+
+  /* Case Study Sections */
+  .cs-sec{padding:48px 0;border-bottom:1px solid #E5E7EB}
+  .cs-sec:last-of-type{border-bottom:none}
+  .cs-h2{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0 0 16px;color:#111827}
+  .cs-p{font-size:16px;line-height:1.75;color:#374151;margin:0 0 16px}
+  .cs-p:last-child{margin-bottom:0}
+  .cite-ref{color:#206A94;text-decoration:none;font-weight:600}
+  .cite-ref:hover{text-decoration:underline}
+
+  /* Two-Column Operating States */
+  .states-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+  @media(max-width:680px){.states-grid{grid-template-columns:1fr}}
+  .state-card{background:#FFF;border:1px solid #E5E7EB;border-radius:16px;padding:24px;box-shadow:0 4px 16px rgba(0,0,0,.02)}
+  .state-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+  .state-dry{background:#E7F5EC;color:#166534}
+  .state-flood{background:#E8F3FA;color:#206A94}
+  .state-card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;color:#374151;font-size:14.5px;line-height:1.55}
+
+  /* Fabrication & 3 Prototypes */
+  .proto-list{display:flex;flex-direction:column;gap:28px;margin-top:24px}
+  .proto-card{background:#FFF;border:1px solid #E5E7EB;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.03)}
+  .proto-body{padding:24px 28px}
+  .proto-num{font-size:11px;font-weight:700;letter-spacing:.12em;color:#206A94;text-transform:uppercase;margin-bottom:6px}
+  .proto-t{font-size:19px;font-weight:700;color:#111827;margin:0 0 10px}
+  .proto-d{font-size:15px;line-height:1.65;color:#374151;margin:0}
+  .proto-media{background:#F3F4F6;border-top:1px solid #E5E7EB;padding:18px;display:flex;align-items:center;justify-content:center}
+  .proto-media img{max-width:100%;max-height:420px;border-radius:12px;object-fit:contain;display:block}
+
+  /* Bibliography */
+  .bib-list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:13.5px;line-height:1.6;color:#4B5563}
+  .bib-list a{color:#206A94;word-break:break-all;text-decoration:none}
+  .bib-list a:hover{text-decoration:underline}
+
+  /* Bottom-Right Visit Counter Badge */
+  .visit-badge{position:fixed;bottom:20px;right:20px;z-index:45;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border:1px solid #E5E7EB;box-shadow:0 4px 16px rgba(0,0,0,.06);font-size:12px;font-weight:600;color:#4B5563}
+  .visit-dot{width:7px;height:7px;border-radius:50%;background:#10B981;flex-shrink:0}
+  .visit-badge span#visit-count{color:#111827;font-variant-numeric:tabular-nums}
+
+  /* Footer */
+  footer{border-top:1px solid #E5E7EB;padding:36px 24px;text-align:center;font-size:13px;color:#6B7280;background:#FFF;margin-top:40px}
+  footer a{color:#111827;font-weight:600;text-decoration:none}
+
+  /* Dark Mode Theme */
+  body.dark{background:#0B0F17;color:#F3F4F6}
+  body.dark nav{background:rgba(11,15,23,0.9);border-bottom-color:#1F2937}
+  body.dark .brand,body.dark .proj-title,body.dark .cs-h2,body.dark .spec-v,body.dark .proto-t,body.dark footer a,body.dark .visit-badge span#visit-count{color:#F9FAFB}
+  body.dark .nav-links a,body.dark .back-link{color:#9CA3AF}
+  body.dark .nav-links a:hover,body.dark .nav-links a.active,body.dark .back-link:hover{color:#F9FAFB}
+  body.dark .nav-links a.active::after{background:#F9FAFB}
+  body.dark .theme-btn{background:#111827;border-color:#263042;color:#E5E7EB}
+  body.dark .theme-btn:hover{background:#1F2937;border-color:#4B5563}
+  body.dark .nav-cta{background:#F9FAFB;color:#111827}
+  body.dark .nav-cta:hover{background:#E5E7EB}
+  body.dark .eyebrow,body.dark .hook-a,body.dark .proto-num,body.dark .cite-ref,body.dark .bib-list a{color:#5BA4CF}
+  body.dark .hook-callout,body.dark .spec-item,body.dark .state-card,body.dark .proto-card{background:#111827;border-color:#1F2937}
+  body.dark .hook-callout{border-left-color:#5BA4CF}
+  body.dark .hook-q,body.dark .cs-p,body.dark .state-card ol,body.dark .proto-d{color:#D1D5DB}
+  body.dark .bib-list,body.dark footer{color:#9CA3AF}
+  body.dark .proto-media{background:#161F30;border-top-color:#1F2937}
+  body.dark .proj-head,body.dark .cs-sec,body.dark footer{border-color:#1F2937}
+  body.dark footer{background:#0B0F17}
+  body.dark .visit-badge{background:rgba(17,24,39,0.92);border-color:#1F2937;color:#9CA3AF}
+</style>
+</head>
+<body>
+<script>if(localStorage.getItem("dk-theme")==="dark")document.body.classList.add("dark");</script>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="index.html">Dylan Klatt</a>
+    <div class="nav-links">
+      <a class="hide-m" href="index.html#skills">Skills</a>
+      <a class="hide-m" href="index.html#credentials">Credentials</a>
+      <a class="hide-m" href="index.html#experience">Experience</a>
+      <a class="active hide-m" href="index.html#work">Projects</a>
+      <a class="hide-m" href="about.html">About me</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a class="nav-cta" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">LinkedIn &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <a class="back-link" href="index.html#work">&larr; Back to Featured Projects</a>
+
+  <header class="proj-head an">
+    <div class="eyebrow">&mdash; Engineering Design &amp; CFD Case Study</div>
+    <h1 class="proj-title">Autonomous Floodproof Wellhead Extension</h1>
+
+    <div class="hook-callout">
+      <p class="hook-q">What did the floodproof wellcap say to the flood?</p>
+      <p class="hook-a">&ldquo;Water you trying to do? I am well sealed!&rdquo;</p>
+    </div>
+
+    <div class="spec-bar">
+      <div class="spec-item">
+        <div class="spec-k">Target Casing</div>
+        <div class="spec-v">6.625&Prime; Standard Well Cap</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-k">Material</div>
+        <div class="spec-v">Polypropylene + O-Ring</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-k">Seal Performance</div>
+        <div class="spec-v">0 m/s Ingress (45&deg; Seat)</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-k">Tools Used</div>
+        <div class="spec-v">SolidWorks CAD &amp; CFD</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEXT -->
+  <section class="cs-sec an">
+    <h2 class="cs-h2">Context</h2>
+    <p class="cs-p">Up to 50% of the world&rsquo;s population relies on groundwater for drinking consumption <a class="cite-ref" href="#ref-1">[1]</a>. However, nearly a quarter of the world&rsquo;s population lives in areas exposed to flood risk <a class="cite-ref" href="#ref-2">[2]</a>. Therefore, communities that both rely on groundwater and are exposed to floods risk drinking water contamination due to vulnerabilities in the ventilation systems of their wells.</p>
+    <p class="cs-p">Specifically, a well needs to achieve pressure equalization with the atmosphere in order to prevent its casing from collapsing under vacuum pressures. However, a major limitation of current standard wellheads is that their ventilation system consists of a simple mesh screen that provides a direct pathway for floodwater contaminants to enter the groundwater system.</p>
+    <p class="cs-p">While temporary fixes like wrapping wellheads in plastic bags exist, they are impractical during flash floods or sudden evacuations.</p>
+  </section>
+
+  <!-- WHAT IT IS -->
+  <section class="cs-sec an">
+    <h2 class="cs-h2">What It Is</h2>
+    <p class="cs-p">This solution mitigates groundwater contamination by utilizing a low-cost, polypropylene-based flood-proof wellhead extension designed for standard 6.625&Prime; well caps. Its intended function is to allow a well to vent freely into the atmosphere under normal dry conditions while autonomously sealing out contaminant ingress upon flood onset.</p>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="cs-sec an">
+    <h2 class="cs-h2">How It Works</h2>
+    <div class="states-grid">
+      <div class="state-card">
+        <span class="state-badge state-dry">Dry Conditions</span>
+        <ol>
+          <li>A commercial float ball sits at the bottom of a slotted cage system.</li>
+          <li>The well system maintains unrestricted two-way airflow.</li>
+          <li>Vertical slots house mesh screens that filter out macro debris ingress.</li>
+        </ol>
+      </div>
+      <div class="state-card">
+        <span class="state-badge state-flood">Flood Conditions</span>
+        <ol>
+          <li>The commercial float ball rises into an upper rubber O-ring gasket as floodwater depth increases.</li>
+          <li>Hydrostatic pressure from rising flood depths further presses the float ball into the gasket.</li>
+          <li>O-ring squeeze is established and a watertight seal is created automatically.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- FABRICATION -->
+  <section class="cs-sec an">
+    <h2 class="cs-h2">Fabrication &amp; Prototyping</h2>
+    <p class="cs-p">Throughout the solution&rsquo;s development, three CAD and simulation prototypes were created: two focused subsystem models and one comprehensive assembly.</p>
+
+    <div class="proto-list">
+      <div class="proto-card">
+        <div class="proto-body">
+          <div class="proto-num">Prototype 01 &middot; Focused</div>
+          <h3 class="proto-t">O-Ring Gland &amp; Compression Evaluation</h3>
+          <p class="proto-d">Evaluated gland dimensions, compression lip geometry, and O-ring squeeze (~21.4%) under a simulated hydrostatic head of 0.3&nbsp;m.</p>
+        </div>
+        <div class="proto-media">
+          <img src="./photos/proto1.png" alt="Prototype 1: O-ring gland and compression CAD model">
+        </div>
+      </div>
+
+      <div class="proto-card">
+        <div class="proto-body">
+          <div class="proto-num">Prototype 02 &middot; Focused</div>
+          <h3 class="proto-t">Virtual Float Ball Housing &amp; Cage Model</h3>
+          <p class="proto-d">Modeled the interior guide cage and vertical ventilation slots to ensure a geometry that maintained unobstructed two-way airflow while preventing float ball tilt or binding.</p>
+        </div>
+        <div class="proto-media">
+          <img src="./photos/proto2.png" alt="Prototype 2: Virtual float ball housing and slotted cage CAD model">
+        </div>
+      </div>
+
+      <div class="proto-card">
+        <div class="proto-body">
+          <div class="proto-num">Prototype 03 &middot; Comprehensive</div>
+          <h3 class="proto-t">Full-Assembly CFD Validation</h3>
+          <p class="proto-d">Simulated fluid dynamics across multiple iterations in SolidWorks Flow Simulation, refining the valve seating to a flared 45&deg; chamfer that successfully reduced floodwater ingress velocity to 0&nbsp;m/s.</p>
+        </div>
+        <div class="proto-media">
+          <img src="./photos/proto3.png" alt="Prototype 3: Comprehensive wellhead assembly CFD simulation">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXT STEPS -->
+  <section class="cs-sec an">
+    <h2 class="cs-h2">Next Steps</h2>
+    <p class="cs-p">Given the digital and analytical nature of each of the prototypes above, a comprehensive physical prototype and submersion test still need to be conducted to validate that the product performs reliably not only under ideal lab conditions, but under rigorous real-world flood circumstances.</p>
+  </section>
+
+  <!-- BIBLIOGRAPHY -->
+  <section class="cs-sec an">
+    <h2 class="cs-h2">Bibliography</h2>
+    <ol class="bib-list">
+      <li id="ref-1">The Groundwater Project, &ldquo;The Importance of Groundwater,&rdquo; <em>The Groundwater Project</em>. Accessed: Dec. 05, 2026. [Online]. Available: <a href="https://gw-project.org/the-importance-of-groundwater/" target="_blank" rel="noopener">https://gw-project.org/the-importance-of-groundwater/</a></li>
+      <li id="ref-2">Climate ChangePost, &ldquo;Vast Majority of People Exposed to Flooding Are Too Poor to Protect Themselves,&rdquo; <em>Climatechangepost.com</em>. Accessed: Dec. 05, 2026. [Online]. Available: <a href="https://www.climatechangepost.com/news/vast-majority-of-people-exposed-to-flooding-are-too-poor-to-protect-themselves/" target="_blank" rel="noopener">https://www.climatechangepost.com/news/vast-majority-of-people-exposed-to-flooding-are-too-poor-to-protect-themselves/</a></li>
+    </ol>
+  </section>
+</div>
+
+<div class="visit-badge" title="Total site visits">
+  <span class="visit-dot"></span>
+  <span>Visits: <span id="visit-count">...</span></span>
+</div>
+
+<footer>
+  Dylan Klatt &middot; <a href="index.html">Home</a> &middot; <a href="about.html">About Me</a> &middot; <a href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">Connect on LinkedIn</a>
+</footer>
+
+<script>
+  (function () {
+    const btn = document.getElementById("theme-toggle");
+    const icon = document.getElementById("theme-icon");
+    const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    const sunSVG = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark", isDark);
+      icon.innerHTML = isDark ? sunSVG : moonSVG;
+    }
+
+    applyTheme(localStorage.getItem("dk-theme") === "dark");
+
+    btn.addEventListener("click", () => {
+      const next = !document.body.classList.contains("dark");
+      applyTheme(next);
+      localStorage.setItem("dk-theme", next ? "dark" : "light");
+    });
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "dk-theme") applyTheme(e.newValue === "dark");
+    });
+  })();
+
+  (function () {
+    const countEl = document.getElementById("visit-count");
+    fetch("https://api.counterapi.dev/v1/dylanklatt-portfolio/visits")
+      .then(res => res.json())
+      .then(data => {
+        if (data && typeof data.count === "number") countEl.textContent = data.count.toLocaleString();
+        else throw new Error("Invalid response");
+      })
+      .catch(() => {
+        countEl.textContent = parseInt(localStorage.getItem("dk-local-visits") || "1", 10).toLocaleString();
+      });
+  })();
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add("v");
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll(".an").forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 0.07 + "s";
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
