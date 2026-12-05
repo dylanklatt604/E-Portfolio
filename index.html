@@ -32,13 +32,14 @@
   .theme-btn:active{transform:scale(.94)}
   .nav-cta{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:999px;font-size:13.5px;font-weight:600;color:#FFF;background:#111827;text-decoration:none;transition:.2s}
   .nav-cta:hover{background:#374151;transform:translateY(-1px)}
-  @media(max-width:720px){.nav-links a.hide-m{display:none}}
+  @media(max-width:760px){.nav-links a.hide-m{display:none}}
 
   /* Layout Container */
   .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
   section{padding:72px 0}
   .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;color:#9CA3AF;margin-bottom:8px;text-transform:uppercase}
   .sec-title{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:0 0 28px;color:#111827}
+  .sec-sub{font-size:15.5px;color:#6B7280;line-height:1.6;max-width:600px;margin:-16px 0 28px}
 
   /* Scroll Reveal Animation */
   .an{opacity:0;transform:translateY(22px);transition:opacity .65s ease-out,transform .65s ease-out}
@@ -111,7 +112,7 @@
   .pill{align-self:flex-start;margin-top:24px;flex-shrink:0;font-size:12px;font-weight:600;color:#4B5563;border:1px solid #E5E7EB;border-radius:999px;padding:6px 14px;background:#FFF}
   @media(max-width:640px){.row{flex-wrap:wrap}.dt{flex:0 0 100%;padding:20px 0 0}.tl{display:none}.mid{padding:8px 0 20px}.pill{margin-top:0;margin-bottom:20px}}
 
-  /* 5. Featured Project + Regular Projects Section (lairdscabar-inspired hierarchy) */
+  /* 5. Featured Project Section (lairdscabar.com style) */
   .feat-card{display:grid;grid-template-columns:1.05fr 1.15fr;background:#FFF;border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.04);transition:.25s}
   .feat-card:hover{border-color:#111827;box-shadow:0 12px 30px rgba(0,0,0,.07)}
   @media(max-width:860px){.feat-card{grid-template-columns:1fr}}
@@ -146,20 +147,24 @@
   .feat-cta:active{transform:translateY(0)}
   .feat-cta-sub{font-size:12px;font-weight:500;opacity:.85;white-space:nowrap}
 
-  /* Regular Projects Subsection (below Featured Project) */
-  .proj-subhead{margin-top:56px;margin-bottom:22px}
-  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  /* 6. "Things I've built" Projects Grid (lairdscabar.com style) */
+  #projects{border-top:1px solid #E5E7EB}
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
   @media(max-width:760px){.proj-grid{grid-template-columns:1fr}}
-  .proj-card{display:flex;flex-direction:column;background:#FFF;border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.03);transition:.25s}
+  .proj-card{display:flex;flex-direction:column;background:#FFF;border:1px solid #E5E7EB;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.03);transition:.25s}
   .proj-card:hover{border-color:#111827;transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.06)}
-  .proj-thumb{display:block;height:220px;background:#F3F4F6;border-bottom:1px solid #E5E7EB;overflow:hidden}
+  .proj-thumb{display:block;height:230px;background:#F9FAFB;border-bottom:1px solid #E5E7EB;overflow:hidden;position:relative}
   .proj-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+  .proj-thumb img.contain-cad{object-fit:contain;padding:16px;clip-path:inset(12px 0 0 0);margin-top:-6px}
   .proj-card:hover .proj-thumb img{transform:scale(1.03)}
-  .proj-body{flex:1;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
-  .proj-t{font-size:19px;font-weight:700;color:#111827;margin:8px 0 8px;letter-spacing:-.01em}
+  .proj-body{flex:1;padding:24px 26px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+  .proj-cat{font-size:11px;font-weight:700;letter-spacing:.12em;color:#9CA3AF;text-transform:uppercase;margin-bottom:6px}
+  .proj-t{font-size:20px;font-weight:700;color:#111827;margin:0 0 8px;letter-spacing:-.01em}
   .proj-t a{color:inherit;text-decoration:none;transition:color .2s}
   .proj-t a:hover{color:#206A94}
   .proj-d{font-size:14px;color:#4B5563;line-height:1.6;margin:0}
+  .proj-view-btn{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:9px 18px;border:1px solid #D1D5DB;border-radius:999px;font-size:13px;font-weight:600;color:#111827;text-decoration:none;background:#FFF;transition:.2s}
+  .proj-view-btn:hover{border-color:#111827;background:#F9FAFB;transform:translateX(2px)}
 
   /* Bottom-Right Visit Counter Badge */
   .visit-badge{position:fixed;bottom:20px;right:20px;z-index:45;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border:1px solid #E5E7EB;box-shadow:0 4px 16px rgba(0,0,0,.06);font-size:12px;font-weight:600;color:#4B5563;transition:background .25s ease,border-color .25s ease,color .25s ease}
@@ -185,8 +190,8 @@
   body.dark .cursor{background:#5BA4CF}
   body.dark .bio{color:#D1D5DB}
   body.dark .collage img,body.dark .feat-video{border-color:#1F2937}
-  body.dark .sk-card,body.dark .cred-card,body.dark .edu,body.dark .pill,body.dark .btn,body.dark .feat-card,body.dark .proj-card{background:#111827;border-color:#1F2937;color:#F3F4F6}
-  body.dark .sk-card:hover,body.dark .cred-card:hover,body.dark .btn:hover,body.dark .feat-card:hover,body.dark .proj-card:hover{border-color:#6B7280;background:#161F30}
+  body.dark .sk-card,body.dark .cred-card,body.dark .edu,body.dark .pill,body.dark .btn,body.dark .feat-card,body.dark .proj-card,body.dark .proj-view-btn{background:#111827;border-color:#1F2937;color:#F3F4F6}
+  body.dark .sk-card:hover,body.dark .cred-card:hover,body.dark .btn:hover,body.dark .feat-card:hover,body.dark .proj-card:hover,body.dark .proj-view-btn:hover{border-color:#6B7280;background:#161F30}
   body.dark .feat-media,body.dark .proj-thumb{background:#161F30;border-color:#1F2937}
   body.dark .feat-badge{background:#16283D;color:#5BA4CF}
   body.dark .feat-tag{background:#1A2234;border-color:#263042;color:#D1D5DB}
@@ -194,9 +199,9 @@
   body.dark .feat-cta{background:#0B0F17;color:#F9FAFB;border:1px solid #374151;box-shadow:0 4px 14px rgba(0,0,0,.4)}
   body.dark .feat-cta:hover{background:#1F2937;border-color:#6B7280}
   body.dark .cred-logo,body.dark .ub{background:#1A2234;border-color:#263042}
-  body.dark .cred-d,body.dark .ds,body.dark .feat-d,body.dark .proj-d,body.dark footer{color:#9CA3AF}
+  body.dark .cred-d,body.dark .ds,body.dark .feat-d,body.dark .proj-d,body.dark .sec-sub,body.dark footer{color:#9CA3AF}
   body.dark .es,body.dark .co{color:#D1D5DB}
-  body.dark .row,body.dark .row:last-child,body.dark footer{border-color:#1F2937}
+  body.dark .row,body.dark .row:last-child,body.dark #projects,body.dark footer{border-color:#1F2937}
   body.dark .tl:before{background:#1F2937}
   body.dark .dot{background:#F9FAFB}
   body.dark footer{background:#0B0F17}
@@ -213,7 +218,8 @@
       <a class="hide-m" href="#skills">Skills</a>
       <a class="hide-m" href="#credentials">Credentials</a>
       <a class="hide-m" href="#experience">Experience</a>
-      <a class="hide-m" href="#work">Projects</a>
+      <a class="hide-m" href="#featured">Featured</a>
+      <a class="hide-m" href="#projects">Projects</a>
       <a class="hide-m" href="about.html">About me</a>
     </div>
     <div class="nav-actions">
@@ -380,10 +386,10 @@
     </div>
   </section>
 
-  <!-- 5. FEATURED PROJECT + PROJECTS -->
-  <section id="work">
+  <!-- 5. FEATURED PROJECT -->
+  <section id="featured">
     <div class="an">
-      <div class="eyebrow">&mdash; Featured Work</div>
+      <div class="eyebrow">&mdash; Featured Project</div>
       <h2 class="sec-title">Featured project</h2>
     </div>
     <div class="feat-card an">
@@ -431,285 +437,44 @@
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- REGULAR PROJECTS -->
-    <div class="proj-subhead an">
-      <div class="eyebrow">&mdash; Archive</div>
-      <h2 class="sec-title" style="margin-bottom:0">Projects</h2>
+  <!-- 6. ALL PROJECTS ("Things I've built") -->
+  <section id="projects">
+    <div class="an">
+      <div class="eyebrow">&mdash; Projects</div>
+      <h2 class="sec-title">Things I&rsquo;ve built</h2>
+      <p class="sec-sub">Each project has its own dedicated page with CAD renders, prototypes, and a full engineering breakdown.</p>
     </div>
+
     <div class="proj-grid">
+      <!-- Project 1: Featured Wellhead Extension -->
       <div class="proj-card an">
-        <a class="proj-thumb" href="abacus.html" aria-label="View Custom Firetruck Abacus case study">
+        <a class="proj-thumb" href="wellhead.html" aria-label="View Autonomous Floodproof Wellhead Extension case study">
+          <img class="contain-cad" src="./photos/wellhead-full.png" alt="Autonomous Floodproof Wellhead Extension CAD Assembly">
+        </a>
+        <div class="proj-body">
+          <div>
+            <div class="proj-cat">Sustainable Engineering &amp; Design</div>
+            <h3 class="proj-t"><a href="wellhead.html">Autonomous Floodproof Wellhead Extension</a></h3>
+            <p class="proj-d">Polypropylene float-check valve extension for 6.625&Prime; well caps that vents freely in dry weather and autonomously seals to 0&nbsp;m/s ingress under flood conditions.</p>
+            <div class="feat-tags">
+              <span class="feat-tag">SolidWorks CFD</span>
+              <span class="feat-tag">Onshape CAD</span>
+              <span class="feat-tag">O-Ring Seal</span>
+            </div>
+          </div>
+          <a class="proj-view-btn" href="wellhead.html">View project &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Project 2: Custom Firetruck Abacus -->
+      <div class="proj-card an">
+        <a class="proj-thumb" href="abacus.html" aria-label="View Custom 30-Counter Firetruck Abacus case study">
           <img src="./photos/abacus-hero.png" alt="Custom 30-counter firetruck abacus with wooden frame and storage case">
         </a>
         <div class="proj-body">
           <div>
-            <div class="feat-top-row">
-              <span class="feat-year">2025 &middot; Human-Centered Product Design</span>
-            </div>
+            <div class="proj-cat">Human-Centered Product Design</div>
             <h3 class="proj-t"><a href="abacus.html">Custom 30-Counter Firetruck Abacus</a></h3>
-            <p class="proj-d">Iterative, human-centered assistive math manipulative featuring 30 removable ABS firetruck counters on a 3.25&nbsp;mm welding rod, a dovetail laser-cut wooden frame, and a hinged storage box tailored to a student&rsquo;s IEP goals.</p>
-            <div class="feat-tags">
-              <span class="feat-tag">CAD &amp; 3D Printing</span>
-              <span class="feat-tag">Laser Cutting</span>
-              <span class="feat-tag">Iterative Prototyping</span>
-            </div>
-          </div>
-          <div class="feat-footer">
-            <a class="feat-cta" href="abacus.html">
-              <span>Read Full Engineering Breakdown</span>
-              <span class="feat-cta-sub">What, How, Why &rarr;</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- Bottom-Right Live Visit Counter -->
-<div class="visit-badge" title="Total site visits">
-  <span class="visit-dot"></span>
-  <span>Visits: <span id="visit-count">...</span></span>
-</div>
-
-<footer>
-  Dylan Klatt &middot; <a href="about.html">About Me</a> &middot; <a href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">Connect on LinkedIn</a>
-</footer>
-
-<script>
-  // Free-Range 3D Panning + Reset for CAD Viewer
-  (function () {
-    const stage = document.getElementById("cad-stage");
-    const viewer = document.getElementById("wellhead-viewer");
-    const resetBtn = document.getElementById("cad-reset");
-    if (!stage || !viewer) return;
-
-    let isPanning = false;
-    let lastX = 0, lastY = 0;
-
-    stage.addEventListener("contextmenu", (e) => e.preventDefault());
-
-    stage.addEventListener("pointerdown", (e) => {
-      if (e.button === 2 || e.button === 1 || (e.button === 0 && e.shiftKey)) {
-        isPanning = true;
-        lastX = e.clientX;
-        lastY = e.clientY;
-        stage.setPointerCapture(e.pointerId);
-        e.stopPropagation();
-      }
-    }, true);
-
-    stage.addEventListener("pointermove", (e) => {
-      if (!isPanning) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      lastX = e.clientX;
-      lastY = e.clientY;
-
-      const orbit = viewer.getCameraOrbit();
-      const target = viewer.getCameraTarget();
-      const fov = viewer.getFieldOfView() * (Math.PI / 180);
-      const scale = (2 * orbit.radius * Math.tan(fov / 2)) / stage.clientHeight;
-
-      const sinT = Math.sin(orbit.theta);
-      const cosT = Math.cos(orbit.theta);
-      const sinP = Math.sin(orbit.phi);
-      const cosP = Math.cos(orbit.phi);
-
-      const rightX = cosT, rightY = 0, rightZ = -sinT;
-      const upX = -sinT * cosP, upY = sinP, upZ = -cosT * cosP;
-
-      const nx = target.x - dx * scale * rightX + dy * scale * upX;
-      const ny = target.y - dx * scale * rightY + dy * scale * upY;
-      const nz = target.z - dx * scale * rightZ + dy * scale * upZ;
-
-      viewer.cameraTarget = `${nx}m ${ny}m ${nz}m`;
-      e.stopPropagation();
-    }, true);
-
-    const endPan = (e) => {
-      if (isPanning) {
-        isPanning = false;
-        if (e.pointerId !== undefined && stage.hasPointerCapture(e.pointerId)) {
-          stage.releasePointerCapture(e.pointerId);
-        }
-      }
-    };
-    stage.addEventListener("pointerup", endPan, true);
-    stage.addEventListener("pointercancel", endPan, true);
-
-    if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        viewer.cameraTarget = "auto auto auto";
-        viewer.cameraOrbit = "auto auto auto";
-        viewer.fieldOfView = "auto";
-      });
-    }
-  })();
-
-  // Dynamic Academic Year Standing (advances each September starting Sept 2026)
-  (function () {
-    const now = new Date();
-    const yr = now.getFullYear() - 2026 + (now.getMonth() >= 8 ? 1 : 0);
-    const ordinals = ["1st", "2nd", "3rd", "4th", "5th"];
-    const standing = yr >= 5 ? "B.A.Sc. Graduate" : (ordinals[Math.max(0, yr - 1)] + " Year");
-    const el = document.getElementById("year-standing");
-    if (el) el.textContent = standing;
-  })();
-
-  // Dark Mode Toggle (persists & syncs across reloads & pages)
-  (function () {
-    const btn = document.getElementById("theme-toggle");
-    const icon = document.getElementById("theme-icon");
-    const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-    const sunSVG = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
-
-    function applyTheme(isDark) {
-      document.body.classList.toggle("dark", isDark);
-      icon.innerHTML = isDark ? sunSVG : moonSVG;
-    }
-
-    applyTheme(localStorage.getItem("dk-theme") === "dark");
-
-    btn.addEventListener("click", () => {
-      const next = !document.body.classList.contains("dark");
-      applyTheme(next);
-      localStorage.setItem("dk-theme", next ? "dark" : "light");
-    });
-
-    window.addEventListener("storage", (e) => {
-      if (e.key === "dk-theme") applyTheme(e.newValue === "dark");
-    });
-  })();
-
-  // Active Section Nav Underline (Scroll-Spy)
-  (function () {
-    const sectionIds = ["skills", "credentials", "experience", "work"];
-    const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
-    const navLinks = sectionIds.map(id => document.querySelector(`.nav-links a[href="#${id}"]`));
-
-    function updateActiveNav() {
-      const scrollPos = window.scrollY + 180;
-      let currentIdx = -1;
-
-      sections.forEach((sec, idx) => {
-        if (scrollPos >= sec.offsetTop) {
-          currentIdx = idx;
-        }
-      });
-
-      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 20) {
-        currentIdx = sections.length - 1;
-      }
-
-      navLinks.forEach((link, idx) => {
-        if (link) link.classList.toggle("active", idx === currentIdx);
-      });
-    }
-
-    window.addEventListener("scroll", updateActiveNav, { passive: true });
-    updateActiveNav();
-  })();
-
-  // Live Global Website Visit Counter
-  (function () {
-    const countEl = document.getElementById("visit-count");
-    fetch("https://api.counterapi.dev/v1/dylanklatt-portfolio/visits/up")
-      .then(res => res.json())
-      .then(data => {
-        if (data && typeof data.count === "number") {
-          countEl.textContent = data.count.toLocaleString();
-        } else {
-          throw new Error("Invalid response");
-        }
-      })
-      .catch(() => {
-        const local = (parseInt(localStorage.getItem("dk-local-visits") || "0", 10) + 1);
-        localStorage.setItem("dk-local-visits", local);
-        countEl.textContent = local.toLocaleString();
-      });
-  })();
-
-  // 1. Typewriter Headline Animation ("Hello" -> backspace -> "I'm Dylan")
-  window.addEventListener("DOMContentLoaded", function () {
-    const el = document.getElementById("typed-headline");
-    const firstWord = "Hello";
-    const secondWord = "I'm Dylan";
-    let i = 0;
-
-    function typeFirst() {
-      if (i < firstWord.length) {
-        el.textContent += firstWord.charAt(i++);
-        setTimeout(typeFirst, 75);
-      } else {
-        setTimeout(backspaceFirst, 650);
-      }
-    }
-
-    function backspaceFirst() {
-      if (el.textContent.length > 0) {
-        el.textContent = el.textContent.slice(0, -1);
-        setTimeout(backspaceFirst, 50);
-      } else {
-        i = 0;
-        setTimeout(typeSecond, 220);
-      }
-    }
-
-    function typeSecond() {
-      if (i < secondWord.length) {
-        el.textContent += secondWord.charAt(i++);
-        setTimeout(typeSecond, 65);
-      }
-    }
-
-    typeFirst();
-  });
-
-  // 2. Infinite Auto-Scroll Marquee + Left/Right Arrow Buttons
-  const r = document.getElementById("r");
-  r.innerHTML += r.innerHTML;
-  let paused = false, pos = 0, resumeTimer;
-  r.onmouseenter = r.ontouchstart = () => paused = true;
-  r.onmouseleave = r.ontouchend = () => { paused = false; pos = r.scrollLeft; };
-  r.onscroll = () => {
-    const half = r.scrollWidth / 2;
-    if (r.scrollLeft >= half) { r.scrollLeft -= half; pos = r.scrollLeft; }
-    else if (r.scrollLeft <= 0) { r.scrollLeft += half; pos = r.scrollLeft; }
-  };
-
-  function stepScroll(dir) {
-    paused = true;
-    clearTimeout(resumeTimer);
-    const half = r.scrollWidth / 2;
-    if (dir < 0 && r.scrollLeft < 220) {
-      r.scrollLeft += half;
-    }
-    r.scrollBy({ left: dir * 206, behavior: "smooth" });
-    resumeTimer = setTimeout(() => {
-      pos = r.scrollLeft;
-      paused = false;
-    }, 1200);
-  }
-  document.getElementById("tk-prev").onclick = () => stepScroll(-1);
-  document.getElementById("tk-next").onclick = () => stepScroll(1);
-
-  (function loop() {
-    if (!paused) { pos += 0.6; r.scrollLeft = pos; }
-    requestAnimationFrame(loop);
-  })();
-
-  // 3. Full-Page Scroll Reveal
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add("v");
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".an").forEach((el, i) => {
-    el.style.transitionDelay = (i % 4) * 0.08 + "s";
-    obs.observe(el);
-  });
-</script>
-</body>
-</html>
+            <p class="proj-d">Assistive math manipulative with 30 clip-on ABS firetruck counters on a 3.25&nbsp;mm welding rod, a dovetail laser-cut wooden frame, and a hinged storage box tailored to IEP goals.</p>
