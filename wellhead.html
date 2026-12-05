@@ -326,21 +326,26 @@
     const countEl = document.getElementById("visit-count");
     const countedThisSession = sessionStorage.getItem("dk-counted-session");
     const endpoint = countedThisSession
-      ? "https://api.counterapi.dev/v1/dylanklatt.com/all-time-visits"
-      : "https://api.counterapi.dev/v1/dylanklatt.com/all-time-visits/up";
+      ? "https://api.counterapi.dev/v1/dylanklatt-site/all-time-visits"
+      : "https://api.counterapi.dev/v1/dylanklatt-site/all-time-visits/up";
 
     fetch(endpoint)
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
       .then(data => {
         if (data && typeof data.count === "number") {
           sessionStorage.setItem("dk-counted-session", "1");
+          localStorage.setItem("dk-cached-visits", data.count);
           countEl.textContent = data.count.toLocaleString();
         } else {
           throw new Error("Invalid response");
         }
       })
       .catch(() => {
-        countEl.textContent = "—";
+        const cached = localStorage.getItem("dk-cached-visits");
+        countEl.textContent = cached ? parseInt(cached, 10).toLocaleString() : "1";
       });
   })();
 
