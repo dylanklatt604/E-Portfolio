@@ -140,8 +140,11 @@
   .feat-d{font-size:14.5px;color:#4B5563;line-height:1.6;margin:0}
   .feat-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .feat-tag{font-size:11.5px;font-weight:600;color:#4B5563;background:#F9FAFB;border:1px solid #E5E7EB;padding:4px 11px;border-radius:999px}
-  .feat-cta{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#206A94;text-decoration:none;margin-top:4px;transition:transform .2s}
-  .feat-cta:hover{transform:translateX(3px)}
+  .feat-footer{margin-top:18px;padding-top:16px;border-top:1px solid #EBECEF}
+  .feat-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 20px;border-radius:12px;font-size:14px;font-weight:700;color:#FFF;background:#206A94;text-decoration:none;box-shadow:0 4px 12px rgba(32,106,148,.22);transition:background .2s,transform .15s,box-shadow .2s}
+  .feat-cta:hover{background:#185273;transform:translateY(-2px);box-shadow:0 6px 18px rgba(32,106,148,.3)}
+  .feat-cta:active{transform:translateY(0)}
+  .feat-cta-sub{font-size:12px;font-weight:500;opacity:.88;white-space:nowrap}
 
   /* Bottom-Right Visit Counter Badge */
   .visit-badge{position:fixed;bottom:20px;right:20px;z-index:45;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border:1px solid #E5E7EB;box-shadow:0 4px 16px rgba(0,0,0,.06);font-size:12px;font-weight:600;color:#4B5563;transition:background .25s ease,border-color .25s ease,color .25s ease}
@@ -163,7 +166,7 @@
   body.dark .theme-btn:hover,body.dark .tk-btn:hover{background:#1F2937;border-color:#4B5563}
   body.dark .nav-cta{background:#F9FAFB;color:#111827}
   body.dark .nav-cta:hover{background:#E5E7EB}
-  body.dark .headline,body.dark .feat-cta,body.dark .feat-t a:hover{color:#5BA4CF}
+  body.dark .headline,body.dark .feat-t a:hover{color:#5BA4CF}
   body.dark .cursor{background:#5BA4CF}
   body.dark .bio{color:#D1D5DB}
   body.dark .collage img,body.dark .feat-video{border-color:#1F2937}
@@ -172,6 +175,9 @@
   body.dark .feat-media{background:#161F30;border-color:#1F2937}
   body.dark .feat-badge{background:#16283D;color:#5BA4CF}
   body.dark .feat-tag{background:#1A2234;border-color:#263042;color:#D1D5DB}
+  body.dark .feat-footer{border-top-color:#1F2937}
+  body.dark .feat-cta{background:#2B7DAB;color:#FFF;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  body.dark .feat-cta:hover{background:#3891C4}
   body.dark .cred-logo,body.dark .ub{background:#1A2234;border-color:#263042}
   body.dark .cred-d,body.dark .ds,body.dark .feat-d,body.dark footer{color:#9CA3AF}
   body.dark .es,body.dark .co{color:#D1D5DB}
@@ -402,7 +408,12 @@
             <span class="feat-tag">Onshape CAD</span>
           </div>
         </div>
-        <a class="feat-cta" href="wellhead.html">Read full project breakdown &rarr;</a>
+        <div class="feat-footer">
+          <a class="feat-cta" href="wellhead.html">
+            <span>Read Full Engineering Breakdown</span>
+            <span class="feat-cta-sub">CAD, CFD &amp; Prototypes &rarr;</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -458,7 +469,6 @@
       const sinP = Math.sin(orbit.phi);
       const cosP = Math.cos(orbit.phi);
 
-      // Screen-right and screen-up unit vectors in world space
       const rightX = cosT, rightY = 0, rightZ = -sinT;
       const upX = -sinT * cosP, upY = sinP, upZ = -cosT * cosP;
 
