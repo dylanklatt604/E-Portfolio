@@ -13,7 +13,7 @@
   html{scroll-behavior:smooth}
   body{margin:0;background:#FAFAFA;color:#111827;font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
 
-  /* Sticky Top Nav (matches index.html & about.html) */
+  /* Sticky Top Nav (matches index.html, about.html & abacus.html) */
   nav{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #EBECEF;transition:background .25s ease,border-color .25s ease}
   .nav-in{max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
   .brand{font-weight:700;font-size:17px;color:#111827;text-decoration:none;letter-spacing:-0.02em}
@@ -28,7 +28,7 @@
   .theme-btn:active{transform:scale(.94)}
   .nav-cta{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:999px;font-size:13.5px;font-weight:600;color:#FFF;background:#111827;text-decoration:none;transition:.2s}
   .nav-cta:hover{background:#374151;transform:translateY(-1px)}
-  @media(max-width:720px){.nav-links a.hide-m{display:none}}
+  @media(max-width:780px){.nav-links a.hide-m{display:none}}
 
   /* Layout & Typography */
   .wrap{max-width:860px;margin:0 auto;padding:0 24px}
@@ -90,6 +90,9 @@
   .proto-media{background:#F3F4F6;border-top:1px solid #E5E7EB;padding:18px;display:flex;align-items:center;justify-content:center}
   .proto-media img{max-width:100%;max-height:420px;border-radius:12px;object-fit:contain;display:block}
 
+  /* Outcome & Role Checklist */
+  .outcome-list{margin:16px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:15.5px;line-height:1.65;color:#374151}
+
   /* Bibliography */
   .bib-list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:13.5px;line-height:1.6;color:#4B5563}
   .bib-list a{color:#206A94;word-break:break-all;text-decoration:none}
@@ -118,7 +121,7 @@
   body.dark .eyebrow,body.dark .hook-a,body.dark .proto-num,body.dark .cite-ref,body.dark .bib-list a{color:#5BA4CF}
   body.dark .hero-assembly,body.dark .hook-callout,body.dark .spec-item,body.dark .state-card,body.dark .mech-media,body.dark .proto-card{background:#111827;border-color:#1F2937}
   body.dark .hook-callout{border-left-color:#5BA4CF}
-  body.dark .hook-q,body.dark .cs-p,body.dark .state-card ol,body.dark .proto-d{color:#D1D5DB}
+  body.dark .hook-q,body.dark .cs-p,body.dark .state-card ol,body.dark .proto-d,body.dark .outcome-list{color:#D1D5DB}
   body.dark .bib-list,body.dark footer{color:#9CA3AF}
   body.dark .mech-media video,body.dark .proto-media{background:#161F30;border-top-color:#1F2937}
   body.dark .proj-head,body.dark .cs-sec,body.dark footer{border-color:#1F2937}
@@ -136,7 +139,8 @@
       <a class="hide-m" href="index.html#skills">Skills</a>
       <a class="hide-m" href="index.html#credentials">Credentials</a>
       <a class="hide-m" href="index.html#experience">Experience</a>
-      <a class="active hide-m" href="index.html#work">Projects</a>
+      <a class="active hide-m" href="index.html#featured">Featured</a>
+      <a class="hide-m" href="index.html#projects">Projects</a>
       <a class="hide-m" href="about.html">About me</a>
     </div>
     <div class="nav-actions">
@@ -149,7 +153,7 @@
 </nav>
 
 <div class="wrap">
-  <a class="back-link" href="index.html#work">&larr; Back to Featured Projects</a>
+  <a class="back-link" href="index.html#featured">&larr; Back to Featured Project</a>
 
   <header class="proj-head an">
     <div class="eyebrow">&mdash; UBCO APSC169 Design Project</div>
@@ -264,10 +268,16 @@
     </div>
   </section>
 
-  <!-- NEXT STEPS -->
+  <!-- OUTCOME & MY ROLE -->
   <section class="cs-sec an">
-    <h2 class="cs-h2">Next Steps</h2>
-    <p class="cs-p">Given the experimental nature of each of the above prototypes, a comprehensive physical test still needs to be conducted to ensure that our product doesn&rsquo;t just thrive under ideal lab conditions but also under the most rigorous of real world circumstances.</p>
+    <h2 class="cs-h2">Outcome &amp; My Role</h2>
+    <p class="cs-p">Our digital prototypes and SolidWorks Flow Simulation studies confirmed that a flared 45&deg; O-ring valve seat paired with an internal slotted guide cage prevents float-ball binding while reducing floodwater ingress velocity to 0&nbsp;m/s. As next steps, a physical prototype and full submersion test rig still need to be built and tested to validate seal reliability beyond ideal analytical conditions under turbulent, debris-laden real-world flood scenarios.</p>
+    <ul class="outcome-list">
+      <li><strong>CAD Prototyping &amp; CFD Simulation (Prototypes 2 &amp; 3):</strong> Modeled the slotted float-ball guide cage geometry to ensure unrestricted two-way airflow without float binding, then built the full assembly model and ran iterative SolidWorks Flow Simulation CFD studies to optimize the 45&deg; chamfer valve seat.</li>
+      <li><strong>Team Organization &amp; Work Distribution:</strong> Scheduled and facilitated team meetings, delegated engineering and deliverable tasks across group members, and kept prototyping milestones on track ahead of report and pitch deadlines.</li>
+      <li><strong>External Communications Lead:</strong> Served as the primary point of contact for external stakeholders, coordinating outreach and feedback with technical advisors and subject-matter contacts.</li>
+      <li><strong>Documentation &amp; Meeting Minutes:</strong> Recorded structured meeting minutes, tracked action items and design decisions across iterations, and maintained clear team alignment throughout the project lifecycle.</li>
+    </ul>
   </section>
 
   <!-- BIBLIOGRAPHY -->
