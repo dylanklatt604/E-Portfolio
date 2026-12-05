@@ -41,17 +41,22 @@
   /* Project Header */
   .proj-head{padding:28px 0 40px;border-bottom:1px solid #E5E7EB}
   .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;color:#206A94;margin-bottom:10px;text-transform:uppercase}
-  .proj-title{font-family:'Lato',sans-serif;font-size:clamp(34px,5vw,50px);font-weight:700;color:#111827;margin:0 0 18px;letter-spacing:-0.02em;line-height:1.15}
+  .proj-title{font-family:'Lato',sans-serif;font-size:clamp(34px,5vw,50px);font-weight:700;color:#111827;margin:0 0 22px;letter-spacing:-0.02em;line-height:1.15}
+
+  /* Hero Full Assembly Showcase */
+  .hero-assembly{background:#FFF;border:1px solid #E5E7EB;border-radius:18px;padding:20px;margin:0 0 22px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.03)}
+  .hero-assembly img{max-width:100%;max-height:440px;border-radius:12px;object-fit:contain;display:block}
+
   .hook-callout{background:#FFF;border:1px solid #E5E7EB;border-left:4px solid #206A94;border-radius:14px;padding:18px 22px;margin:20px 0 24px;box-shadow:0 4px 16px rgba(0,0,0,.03)}
   .hook-q{font-size:14.5px;font-weight:600;color:#4B5563;margin:0 0 4px}
   .hook-a{font-size:16px;font-weight:700;color:#206A94;margin:0}
 
-  /* Quick Spec Strip (lairdscabar-style engineering metadata) */
+  /* Quick Spec Strip */
   .spec-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
   @media(max-width:680px){.spec-bar{grid-template-columns:repeat(2,1fr)}}
   .spec-item{background:#FFF;border:1px solid #E5E7EB;border-radius:12px;padding:14px 16px}
   .spec-k{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#9CA3AF;text-transform:uppercase;margin-bottom:4px}
-  .spec-v{font-size:14px;font-weight:700;color:#111827}
+  .spec-v{font-size:14px;font-weight:700;color:#111827;line-height:1.35}
 
   /* Case Study Sections */
   .cs-sec{padding:48px 0;border-bottom:1px solid #E5E7EB}
@@ -107,7 +112,7 @@
   body.dark .nav-cta{background:#F9FAFB;color:#111827}
   body.dark .nav-cta:hover{background:#E5E7EB}
   body.dark .eyebrow,body.dark .hook-a,body.dark .proto-num,body.dark .cite-ref,body.dark .bib-list a{color:#5BA4CF}
-  body.dark .hook-callout,body.dark .spec-item,body.dark .state-card,body.dark .proto-card{background:#111827;border-color:#1F2937}
+  body.dark .hero-assembly,body.dark .hook-callout,body.dark .spec-item,body.dark .state-card,body.dark .proto-card{background:#111827;border-color:#1F2937}
   body.dark .hook-callout{border-left-color:#5BA4CF}
   body.dark .hook-q,body.dark .cs-p,body.dark .state-card ol,body.dark .proto-d{color:#D1D5DB}
   body.dark .bib-list,body.dark footer{color:#9CA3AF}
@@ -143,8 +148,12 @@
   <a class="back-link" href="index.html#work">&larr; Back to Featured Projects</a>
 
   <header class="proj-head an">
-    <div class="eyebrow">&mdash; UBCO APSC169 Design Project &amp; Sustainable Engineering &amp design</div>
-    <h1 class="proj-title">Autonomous Floodproof Wellhead Extension</h1>
+    <div class="eyebrow">&mdash; UBCO APSC169 Design Project </div>
+    <h1 class="proj-title">Floodproof Wellhead Extension</h1>
+
+    <div class="hero-assembly">
+      <img src="./photos/wellhead-full.png" alt="Full Floodproof Wellhead Extension CAD Assembly">
+    </div>
 
     <div class="hook-callout">
       <p class="hook-q">What did the floodproof wellcap say to the flood?</p>
@@ -157,12 +166,12 @@
         <div class="spec-v">6.625&Prime; Standard Well Cap</div>
       </div>
       <div class="spec-item">
-        <div class="spec-k">Material</div>
-        <div class="spec-v">Polypropylene + O-Ring</div>
+        <div class="spec-k">Materials</div>
+        <div class="spec-v">Polypropylene<br>O-Ring</div>
       </div>
       <div class="spec-item">
         <div class="spec-k">Seal Performance</div>
-        <div class="spec-v">0 m/s Ingress </div>
+        <div class="spec-v">0 m/s Ingress</div>
       </div>
       <div class="spec-item">
         <div class="spec-k">Tools Used</div>
@@ -174,15 +183,14 @@
   <!-- CONTEXT -->
   <section class="cs-sec an">
     <h2 class="cs-h2">Context</h2>
-    <p class="cs-p">Up to 50% of the world&rsquo;s population relies on groundwater for drinking consumption <a class="cite-ref" href="#ref-1">[1]</a>. However, nearly a quarter of the world&rsquo;s population lives in areas exposed to flood risk <a class="cite-ref" href="#ref-2">[2]</a>. Therefore, communities that both rely on groundwater and are exposed to floods risk drinking water contamination due to vulnerabilities in the ventilation systems of their wells.</p>
-    <p class="cs-p">Specifically, a well needs to achieve pressure equalization with the atmosphere in order to prevent its casing from collapsing under vacuum pressures. However, a major limitation of current standard wellheads is that their ventilation system consists of a simple mesh screen that provides a direct pathway for floodwater contaminants to enter the groundwater system.</p>
-    <p class="cs-p">While temporary fixes like wrapping wellheads in plastic bags exist, they are impractical during flash floods or sudden evacuations.</p>
+    <p class="cs-p">A well needs to be able to achieve pressure equalization with the atmosphere in order to prevent its casing from collapsing to vacuum pressures. However, a huge limitation within current standard wellheads is that their ventilation systems consist of a simple mesh screen that provides a direct pathway for floodwater contaminants to enter the groundwater system. While temporary fixes like wrapping wellheads in plastic bags exist, they are impractical during flash floods or sudden evacuations.</p>
+    <p class="cs-p">This problem is made significant when 50% of the world&rsquo;s population relies on groundwater for drinking consumption <a class="cite-ref" href="#ref-1">[1]</a> with nearly a quarter of them living in areas exposed to flood risk <a class="cite-ref" href="#ref-2">[2]</a>.</p>
   </section>
 
   <!-- WHAT IT IS -->
   <section class="cs-sec an">
     <h2 class="cs-h2">What It Is</h2>
-    <p class="cs-p">This solution mitigates groundwater contamination by utilizing a low-cost, polypropylene-based flood-proof wellhead extension designed for standard 6.625&Prime; well caps. Its intended function is to allow a well to vent freely into the atmosphere under normal dry conditions while autonomously sealing out contaminant ingress upon flood onset.</p>
+    <p class="cs-p">The following solution aims to mitigate the preceding problem by utilizing a cheap polypropylene-based flood-proof wellhead extension designed for standard 6.625&Prime; well caps. Its intended function is to allow a well to vent into the atmosphere under normal dry conditions while autonomously protecting it from contaminant ingress upon flood onset.</p>
   </section>
 
   <!-- HOW IT WORKS -->
@@ -200,9 +208,9 @@
       <div class="state-card">
         <span class="state-badge state-flood">Flood Conditions</span>
         <ol>
-          <li>The commercial float ball rises into an upper rubber O-ring gasket as floodwater depth increases.</li>
-          <li>Hydrostatic pressure from rising flood depths further presses the float ball into the gasket.</li>
-          <li>O-ring squeeze is established and a watertight seal is created automatically.</li>
+          <li>The commercial float ball floats up into an above rubber O-ring gasket with floodwater depths.</li>
+          <li>Hydrostatic pressures of flood depths further press the float ball into the gasket.</li>
+          <li>O-ring squeeze is established and a seal is created (automatically!).</li>
         </ol>
       </div>
     </div>
@@ -210,40 +218,40 @@
 
   <!-- FABRICATION -->
   <section class="cs-sec an">
-    <h2 class="cs-h2">Fabrication &amp; Prototyping</h2>
-    <p class="cs-p">Throughout the solution&rsquo;s development, three CAD and simulation prototypes were created: two focused subsystem models and one comprehensive assembly.</p>
+    <h2 class="cs-h2">Fabrication</h2>
+    <p class="cs-p">Throughout the solution&rsquo;s fabrication, 3 prototypes were made: 2 focused; 1 comprehensive.</p>
 
     <div class="proto-list">
       <div class="proto-card">
         <div class="proto-body">
           <div class="proto-num">Prototype 01 &middot; Focused</div>
-          <h3 class="proto-t">O-Ring Gland &amp; Compression Evaluation</h3>
-          <p class="proto-d">Evaluated gland dimensions, compression lip geometry, and O-ring squeeze (~21.4%) under a simulated hydrostatic head of 0.3&nbsp;m.</p>
+          <h3 class="proto-t">O-ring compression test</h3>
+          <p class="proto-d">Evaluated gland dimensions, compression lip design, and O-ring squeeze (~21.4%) under a simulated hydrostatic head of 0.3&nbsp;m.</p>
         </div>
         <div class="proto-media">
-          <img src="./photos/proto1.png" alt="Prototype 1: O-ring gland and compression CAD model">
+          <img src="./photos/proto1.png" alt="Prototype 1: O-ring compression test CAD model">
         </div>
       </div>
 
       <div class="proto-card">
         <div class="proto-body">
           <div class="proto-num">Prototype 02 &middot; Focused</div>
-          <h3 class="proto-t">Virtual Float Ball Housing &amp; Cage Model</h3>
-          <p class="proto-d">Modeled the interior guide cage and vertical ventilation slots to ensure a geometry that maintained unobstructed two-way airflow while preventing float ball tilt or binding.</p>
+          <h3 class="proto-t">Virtual float ball housing model</h3>
+          <p class="proto-d">Modeled the interior guide cage and vertical slot to ensure a possible geometry that allowed for two-way airflow while preventing float ball tilt or binding.</p>
         </div>
         <div class="proto-media">
-          <img src="./photos/proto2.png" alt="Prototype 2: Virtual float ball housing and slotted cage CAD model">
+          <img src="./photos/proto2.png" alt="Prototype 2: Virtual float ball housing CAD model">
         </div>
       </div>
 
       <div class="proto-card">
         <div class="proto-body">
           <div class="proto-num">Prototype 03 &middot; Comprehensive</div>
-          <h3 class="proto-t">Full-Assembly CFD Validation</h3>
-          <p class="proto-d">Simulated fluid dynamics across multiple iterations in SolidWorks Flow Simulation, refining the valve seating to a flared 45&deg; chamfer that successfully reduced floodwater ingress velocity to 0&nbsp;m/s.</p>
+          <h3 class="proto-t">CFD of the full product&rsquo;s assembly</h3>
+          <p class="proto-d">Simulated fluid dynamics across multiple iterations, refining the seating to a flared 45&deg; chamfer that successfully reduced floodwater ingress to 0&nbsp;m/s.</p>
         </div>
         <div class="proto-media">
-          <img src="./photos/proto3.png" alt="Prototype 3: Comprehensive wellhead assembly CFD simulation">
+          <img src="./photos/proto3.png" alt="Prototype 3: CFD simulation of the full wellhead assembly">
         </div>
       </div>
     </div>
@@ -252,14 +260,14 @@
   <!-- NEXT STEPS -->
   <section class="cs-sec an">
     <h2 class="cs-h2">Next Steps</h2>
-    <p class="cs-p">Given the digital and analytical nature of each of the prototypes above, a comprehensive physical prototype and submersion test still need to be conducted to validate that the product performs reliably not only under ideal lab conditions, but under rigorous real-world flood circumstances.</p>
+    <p class="cs-p">Given the experimental nature of each of the above prototypes, a comprehensive physical test still needs to be conducted to ensure that our product doesn&rsquo;t just thrive under ideal lab conditions but under the most rigorous of real world circumstances.</p>
   </section>
 
   <!-- BIBLIOGRAPHY -->
   <section class="cs-sec an">
     <h2 class="cs-h2">Bibliography</h2>
     <ol class="bib-list">
-      <li id="ref-1">The Groundwater Project, &ldquo;The Importance of Groundwater,&rdquo; <em>The Groundwater Project</em>. Accessed: Dec. 05, 2026. [Online]. Available: <a href="https://gw-project.org/the-importance-of-groundwater/" target="_blank" rel="noopener">https://gw-project.org/the-importance-of-groundwater/</a></li>
+      <li id="ref-1">The groundwater project, &ldquo;The Importance of Groundwater,&rdquo; <em>The Groundwater Project</em>. Accessed: Dec. 05, 2026. [Online]. Available: <a href="https://gw-project.org/the-importance-of-groundwater/" target="_blank" rel="noopener">https://gw-project.org/the-importance-of-groundwater/</a></li>
       <li id="ref-2">Climate ChangePost, &ldquo;Vast Majority of People Exposed to Flooding Are Too Poor to Protect Themselves,&rdquo; <em>Climatechangepost.com</em>. Accessed: Dec. 05, 2026. [Online]. Available: <a href="https://www.climatechangepost.com/news/vast-majority-of-people-exposed-to-flooding-are-too-poor-to-protect-themselves/" target="_blank" rel="noopener">https://www.climatechangepost.com/news/vast-majority-of-people-exposed-to-flooding-are-too-poor-to-protect-themselves/</a></li>
     </ol>
   </section>
