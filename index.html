@@ -21,8 +21,8 @@
   nav{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #EBECEF;transition:background .25s ease,border-color .25s ease}
   .nav-in{max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
   .brand{font-weight:700;font-size:17px;color:#111827;text-decoration:none;letter-spacing:-0.02em}
-  .nav-links{display:flex;gap:24px;align-items:center}
-  .nav-links a{position:relative;font-size:14px;font-weight:500;color:#6B7280;text-decoration:none;padding:8px 0;transition:.2s}
+  .nav-links{display:flex;gap:22px;align-items:center}
+  .nav-links a{position:relative;font-size:14px;font-weight:500;color:#6B7280;text-decoration:none;padding:8px 0;transition:.2s;white-space:nowrap}
   .nav-links a:hover{color:#111827}
   .nav-links a.active{color:#111827;font-weight:600}
   .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;border-radius:999px;background:#111827}
@@ -32,7 +32,7 @@
   .theme-btn:active{transform:scale(.94)}
   .nav-cta{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:999px;font-size:13.5px;font-weight:600;color:#FFF;background:#111827;text-decoration:none;transition:.2s}
   .nav-cta:hover{background:#374151;transform:translateY(-1px)}
-  @media(max-width:840px){.nav-links a.hide-m{display:none}}
+  @media(max-width:880px){.nav-links a.hide-m{display:none}}
 
   /* Layout Container */
   .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
@@ -111,7 +111,7 @@
   .pill{align-self:flex-start;margin-top:24px;flex-shrink:0;font-size:12px;font-weight:600;color:#4B5563;border:1px solid #E5E7EB;border-radius:999px;padding:6px 14px;background:#FFF}
   @media(max-width:640px){.row{flex-wrap:wrap}.dt{flex:0 0 100%;padding:20px 0 0}.tl{display:none}.mid{padding:8px 0 20px}.pill{margin-top:0;margin-bottom:20px}}
 
-  /* 5. Featured Project + Regular Projects Section */
+  /* 5. APSC169 Featured Design Project Section */
   .feat-card{display:grid;grid-template-columns:1.05fr 1.15fr;background:#FFF;border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.04);transition:.25s}
   .feat-card:hover{border-color:#111827;box-shadow:0 12px 30px rgba(0,0,0,.07)}
   @media(max-width:860px){.feat-card{grid-template-columns:1fr}}
@@ -146,19 +146,14 @@
   .feat-cta:active{transform:translateY(0)}
   .feat-cta-sub{font-size:12px;font-weight:500;opacity:.85;white-space:nowrap}
 
-  /* Regular Projects Subsection */
-  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-  @media(max-width:760px){.proj-grid{grid-template-columns:1fr}}
-  .proj-card{display:flex;flex-direction:column;background:#FFF;border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.03);transition:.25s}
-  .proj-card:hover{border-color:#111827;transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.06)}
-  .proj-thumb{display:block;height:220px;background:#F3F4F6;border-bottom:1px solid #E5E7EB;overflow:hidden}
-  .proj-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
-  .proj-card:hover .proj-thumb img{transform:scale(1.03)}
-  .proj-body{flex:1;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
-  .proj-t{font-size:19px;font-weight:700;color:#111827;margin:8px 0 8px;letter-spacing:-.01em}
-  .proj-t a{color:inherit;text-decoration:none;transition:color .2s}
-  .proj-t a:hover{color:#206A94}
-  .proj-d{font-size:14px;color:#4B5563;line-height:1.6;margin:0}
+  /* 6. Reflection Video Section */
+  .refl-card{background:#FFF;border:1px solid #E5E7EB;border-radius:20px;padding:28px 30px;box-shadow:0 6px 24px rgba(0,0,0,.04);transition:.25s}
+  .refl-card:hover{border-color:#111827;box-shadow:0 12px 30px rgba(0,0,0,.07)}
+  .refl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .refl-t{font-size:20px;font-weight:700;color:#111827;margin:6px 0 0;letter-spacing:-.01em}
+  .refl-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid #E5E7EB;background:#0B0F17;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+  .refl-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .refl-d{font-size:14.5px;color:#4B5563;line-height:1.65;margin:18px 0 0}
 
   /* 7. Contact / Connect Section */
   .contact-lead{font-size:17px;line-height:1.65;color:#6B7280;max-width:560px;margin:-12px 0 32px}
@@ -183,7 +178,7 @@
   /* Dark Mode Theme */
   body.dark{background:#0B0F17;color:#F3F4F6}
   body.dark nav{background:rgba(11,15,23,0.9);border-bottom-color:#1F2937}
-  body.dark .brand,body.dark .sec-title,body.dark .sk-n,body.dark .cred-t,body.dark .et,body.dark .rt,body.dark .feat-t,body.dark .proj-t,body.dark .contact-t,body.dark .contact-val,body.dark .contact-act,body.dark footer a,body.dark .footer-visits span#visit-count{color:#F9FAFB}
+  body.dark .brand,body.dark .sec-title,body.dark .sk-n,body.dark .cred-t,body.dark .et,body.dark .rt,body.dark .feat-t,body.dark .refl-t,body.dark .contact-t,body.dark .contact-val,body.dark .contact-act,body.dark footer a,body.dark .footer-visits span#visit-count{color:#F9FAFB}
   body.dark .nav-links a{color:#9CA3AF}
   body.dark .nav-links a:hover,body.dark .nav-links a.active{color:#F9FAFB}
   body.dark .nav-links a.active::after{background:#F9FAFB}
@@ -191,20 +186,20 @@
   body.dark .theme-btn:hover,body.dark .tk-btn:hover{background:#1F2937;border-color:#4B5563}
   body.dark .nav-cta{background:#F9FAFB;color:#111827}
   body.dark .nav-cta:hover{background:#E5E7EB}
-  body.dark .headline,body.dark .feat-t a:hover,body.dark .proj-t a:hover{color:#5BA4CF}
+  body.dark .headline,body.dark .feat-t a:hover{color:#5BA4CF}
   body.dark .cursor{background:#5BA4CF}
   body.dark .bio{color:#D1D5DB}
-  body.dark .collage img,body.dark .feat-video{border-color:#1F2937}
-  body.dark .sk-card,body.dark .cred-card,body.dark .edu,body.dark .pill,body.dark .btn,body.dark .feat-card,body.dark .proj-card,body.dark .contact-card{background:#111827;border-color:#1F2937;color:#F3F4F6}
-  body.dark .sk-card:hover,body.dark .cred-card:hover,body.dark .btn:hover,body.dark .feat-card:hover,body.dark .proj-card:hover,body.dark .contact-card:hover{border-color:#6B7280;background:#161F30}
-  body.dark .feat-media,body.dark .proj-thumb{background:#161F30;border-color:#1F2937}
+  body.dark .collage img,body.dark .feat-video,body.dark .refl-video{border-color:#1F2937}
+  body.dark .sk-card,body.dark .cred-card,body.dark .edu,body.dark .pill,body.dark .btn,body.dark .feat-card,body.dark .refl-card,body.dark .contact-card{background:#111827;border-color:#1F2937;color:#F3F4F6}
+  body.dark .sk-card:hover,body.dark .cred-card:hover,body.dark .btn:hover,body.dark .feat-card:hover,body.dark .refl-card:hover,body.dark .contact-card:hover{border-color:#6B7280;background:#161F30}
+  body.dark .feat-media{background:#161F30;border-color:#1F2937}
   body.dark .feat-badge{background:#16283D;color:#5BA4CF}
   body.dark .feat-tag{background:#1A2234;border-color:#263042;color:#D1D5DB}
   body.dark .feat-footer{border-top-color:#1F2937}
   body.dark .feat-cta{background:#0B0F17;color:#F9FAFB;border:1px solid #374151;box-shadow:0 4px 14px rgba(0,0,0,.4)}
   body.dark .feat-cta:hover{background:#1F2937;border-color:#6B7280}
   body.dark .cred-logo,body.dark .ub,body.dark .contact-ico{background:#1A2234;border-color:#263042;color:#F9FAFB}
-  body.dark .cred-d,body.dark .ds,body.dark .feat-d,body.dark .proj-d,body.dark .contact-lead,body.dark .contact-d,body.dark footer{color:#9CA3AF}
+  body.dark .cred-d,body.dark .ds,body.dark .feat-d,body.dark .refl-d,body.dark .contact-lead,body.dark .contact-d,body.dark footer{color:#9CA3AF}
   body.dark .es,body.dark .co{color:#D1D5DB}
   body.dark .row,body.dark .row:last-child,body.dark footer{border-color:#1F2937}
   body.dark .tl:before{background:#1F2937}
@@ -225,8 +220,8 @@
       <a class="hide-m" href="#credentials">Credentials</a>
       <a class="hide-m" href="#experience">Experience</a>
       <a class="hide-m" href="about.html">About me</a>
-      <a class="hide-m" href="#featured">Featured</a>
-      <a class="hide-m" href="#projects">Projects</a>
+      <a class="hide-m" href="#featured">APSC169 Project</a>
+      <a class="hide-m" href="#reflection">Reflection</a>
       <a class="hide-m" href="#contact">Contact</a>
     </div>
     <div class="nav-actions">
@@ -393,11 +388,11 @@
     </div>
   </section>
 
-  <!-- 5. FEATURED PROJECT -->
+  <!-- 5. APSC169 DESIGN PROJECT -->
   <section id="featured">
     <div class="an">
       <div class="eyebrow">&mdash; Featured Work</div>
-      <h2 class="sec-title">Featured project</h2>
+      <h2 class="sec-title">APSC169 Design Project</h2>
     </div>
     <div class="feat-card an">
       <div class="feat-media" id="cad-stage">
@@ -423,7 +418,7 @@
       <div class="feat-body">
         <div>
           <div class="feat-top-row">
-            <span class="feat-badge">Featured Project</span>
+            <span class="feat-badge">UBCO APSC169</span>
             <span class="feat-year">2026 &middot; Sustainable Engineering &amp; Design</span>
           </div>
           <h3 class="feat-t"><a href="wellhead.html">Autonomous Floodproof Wellhead Extension</a></h3>
@@ -446,38 +441,26 @@
     </div>
   </section>
 
-  <!-- 6. REGULAR PROJECTS -->
-  <section id="projects" style="padding-top:16px">
+  <!-- 6. REFLECTION SECTION -->
+  <section id="reflection" style="padding-top:16px">
     <div class="an">
-      <div class="eyebrow">&mdash; Archive</div>
-      <h2 class="sec-title">Projects</h2>
+      <div class="eyebrow">&mdash; Course &amp; Design Takeaways</div>
+      <h2 class="sec-title">Reflection</h2>
     </div>
-    <div class="proj-grid">
-      <div class="proj-card an">
-        <a class="proj-thumb" href="abacus.html" aria-label="View Custom Firetruck Abacus case study">
-          <img src="./photos/abacus-hero.png" alt="Custom 30-counter firetruck abacus with wooden frame and storage case">
-        </a>
-        <div class="proj-body">
-          <div>
-            <div class="feat-top-row">
-              <span class="feat-year">2025 &middot; Human-Centered Product Design</span>
-            </div>
-            <h3 class="proj-t"><a href="abacus.html">Custom 30-Counter Firetruck Abacus</a></h3>
-            <p class="proj-d">Assistive tabletop math manipulative designed for a student with learning and fine motor disabilities&mdash;combining 30 clip-on 3D-printed ABS firetruck counters on an elevated copper rod, a dovetail laser-cut wooden base frame, and a hinged storage box.</p>
-            <div class="feat-tags">
-              <span class="feat-tag">CAD &amp; 3D Printing</span>
-              <span class="feat-tag">Laser Cutting</span>
-              <span class="feat-tag">Iterative Prototyping</span>
-            </div>
+    <div class="refl-card an">
+      <div class="refl-head">
+        <div>
+          <div class="feat-top-row">
+            <span class="feat-badge">Video Reflection</span>
+            <span class="feat-year">2026 &middot; Engineering Design Process</span>
           </div>
-          <div class="feat-footer">
-            <a class="feat-cta" href="abacus.html">
-              <span>Read Full Engineering Breakdown</span>
-              <span class="feat-cta-sub">What, How, Why &rarr;</span>
-            </a>
-          </div>
+          <h3 class="refl-t">Lessons from Iterative Prototyping, CFD &amp; Team Collaboration</h3>
         </div>
       </div>
+      <div class="refl-video">
+        <iframe src="https://www.youtube.com/embed/618QFyHGubk" title="APSC169 Engineering Design Reflection Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="refl-d">Reflecting on the progression from initial problem framing and O-ring seal calculations to full-assembly CAD modeling, SolidWorks Flow Simulation CFD validation, and leading team coordination across deadlines.</p>
     </div>
   </section>
 
@@ -649,7 +632,7 @@
 
   // Active Section Nav Underline (Scroll-Spy — skips right over 'About me')
   (function () {
-    const sectionIds = ["skills", "credentials", "experience", "featured", "projects", "contact"];
+    const sectionIds = ["skills", "credentials", "experience", "featured", "reflection", "contact"];
     const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
     const navLinks = sectionIds.map(id => document.querySelector(`.nav-links a[href="#${id}"]`));
 
