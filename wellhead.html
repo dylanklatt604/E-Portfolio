@@ -44,8 +44,12 @@
   .proj-title{font-family:'Lato',sans-serif;font-size:clamp(34px,5vw,50px);font-weight:700;color:#111827;margin:0 0 22px;letter-spacing:-0.02em;line-height:1.15}
 
   /* Hero Full Assembly Showcase (clips top artifact line cleanly) */
-  .hero-assembly{background:#FFF;border:1px solid #E5E7EB;border-radius:18px;padding:20px;margin:0 0 22px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.03)}
+  .hero-assembly{background:#FFF;border:1px solid #E5E7EB;border-radius:18px;padding:20px 20px 16px;margin:0 0 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.03)}
   .hero-assembly img{max-width:100%;max-height:440px;border-radius:12px;object-fit:contain;display:block;clip-path:inset(14px 0 0 0);margin-top:-14px}
+
+  /* Figure Captions */
+  .media-cap{font-size:13px;line-height:1.5;color:#6B7280;text-align:center;margin:0;max-width:680px}
+  .media-cap strong{color:#374151;font-weight:600}
 
   .hook-callout{background:#FFF;border:1px solid #E5E7EB;border-left:4px solid #206A94;border-radius:14px;padding:18px 22px;margin:20px 0 24px;box-shadow:0 4px 16px rgba(0,0,0,.03)}
   .hook-q{font-size:14.5px;font-weight:600;color:#4B5563;margin:0 0 4px}
@@ -77,7 +81,7 @@
   .state-card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;color:#374151;font-size:14.5px;line-height:1.55}
 
   /* Mechanism Repeating Video Showcase (clips top artifact line cleanly) */
-  .mech-media{background:#FFF;border:1px solid #E5E7EB;border-radius:18px;padding:18px;margin-top:24px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.03)}
+  .mech-media{background:#FFF;border:1px solid #E5E7EB;border-radius:18px;padding:18px 18px 16px;margin-top:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.03)}
   .mech-media video{width:100%;max-height:440px;border-radius:12px;object-fit:contain;display:block;background:#F3F4F6;clip-path:inset(16px 0 0 0);margin-top:-16px}
 
   /* Fabrication & 3 Prototypes */
@@ -87,7 +91,7 @@
   .proto-num{font-size:11px;font-weight:700;letter-spacing:.12em;color:#206A94;text-transform:uppercase;margin-bottom:6px}
   .proto-t{font-size:19px;font-weight:700;color:#111827;margin:0 0 10px}
   .proto-d{font-size:15px;line-height:1.65;color:#374151;margin:0}
-  .proto-media{background:#F3F4F6;border-top:1px solid #E5E7EB;padding:18px;display:flex;align-items:center;justify-content:center}
+  .proto-media{background:#F3F4F6;border-top:1px solid #E5E7EB;padding:18px 18px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
   .proto-media img{max-width:100%;max-height:420px;border-radius:12px;object-fit:contain;display:block}
 
   /* Outcome & Role Checklist */
@@ -120,7 +124,8 @@
   body.dark .hero-assembly,body.dark .hook-callout,body.dark .spec-item,body.dark .state-card,body.dark .mech-media,body.dark .proto-card{background:#111827;border-color:#1F2937}
   body.dark .hook-callout{border-left-color:#5BA4CF}
   body.dark .hook-q,body.dark .cs-p,body.dark .state-card ol,body.dark .proto-d,body.dark .outcome-list{color:#D1D5DB}
-  body.dark .bib-list,body.dark footer{color:#9CA3AF}
+  body.dark .media-cap strong{color:#E5E7EB}
+  body.dark .media-cap,body.dark .bib-list,body.dark footer{color:#9CA3AF}
   body.dark .mech-media video,body.dark .proto-media{background:#161F30;border-top-color:#1F2937}
   body.dark .proj-head,body.dark .cs-sec,body.dark footer{border-color:#1F2937}
   body.dark footer{background:#0B0F17}
@@ -158,9 +163,10 @@
     <div class="eyebrow">&mdash; UBCO APSC169 Design Project</div>
     <h1 class="proj-title">Floodproof Wellhead Extension</h1>
 
-    <div class="hero-assembly">
+    <figure class="hero-assembly">
       <img src="./photos/wellhead-full.png" alt="Full Floodproof Wellhead Extension CAD Assembly">
-    </div>
+      <figcaption class="media-cap"><strong>Figure 1.</strong> Exploded CAD assembly of the autonomous floodproof wellhead extension showing the J-pipe body, O-ring attachment seat, commercial float ball, and slotted valve chamber.</figcaption>
+    </figure>
 
     <div class="hook-callout">
       <p class="hook-q">What did the floodproof wellcap say to the flood?</p>
@@ -221,9 +227,10 @@
         </ol>
       </div>
     </div>
-    <div class="mech-media">
+    <figure class="mech-media" style="margin-left:0;margin-right:0;margin-bottom:0">
       <video src="./photos/mechanism.mov" autoplay loop muted playsinline aria-label="Autonomous float-check valve mechanism animation"></video>
-    </div>
+      <figcaption class="media-cap"><strong>Figure 2.</strong> Operating cycle animation demonstrating passive atmospheric venting in dry weather and buoyant O-ring seating during rising floodwater.</figcaption>
+    </figure>
   </section>
 
   <!-- FABRICATION -->
@@ -238,9 +245,10 @@
           <h3 class="proto-t">O-ring compression test</h3>
           <p class="proto-d">Evaluated gland dimensions, compression lip design, and O-ring squeeze (~21.4%) under a simulated hydrostatic head of 0.3&nbsp;m.</p>
         </div>
-        <div class="proto-media">
+        <figure class="proto-media" style="margin:0">
           <img src="./photos/proto1.png" alt="Prototype 1: O-ring compression test CAD model">
-        </div>
+          <figcaption class="media-cap"><strong>Figure 3.</strong> Prototype 1 CAD cross-section verifying O-ring gland geometry and ~21.4% elastomer compression squeeze.</figcaption>
+        </figure>
       </div>
 
       <div class="proto-card">
@@ -249,9 +257,10 @@
           <h3 class="proto-t">Virtual float ball housing model</h3>
           <p class="proto-d">Modeled the interior guide cage and vertical slot to ensure a possible geometry that allowed for two-way airflow while preventing float ball tilt or binding.</p>
         </div>
-        <div class="proto-media">
+        <figure class="proto-media" style="margin:0">
           <img src="./photos/proto2.png" alt="Prototype 2: Virtual float ball housing CAD model">
-        </div>
+          <figcaption class="media-cap"><strong>Figure 4.</strong> Prototype 2 CAD model of the slotted valve guide cage designed to maintain two-way venting without float-ball tilt or binding.</figcaption>
+        </figure>
       </div>
 
       <div class="proto-card">
@@ -260,9 +269,10 @@
           <h3 class="proto-t">CFD of the full product&rsquo;s assembly</h3>
           <p class="proto-d">Simulated fluid dynamics across multiple iterations, refining the seating to a flared 45&deg; chamfer that successfully reduced floodwater ingress to 0&nbsp;m/s.</p>
         </div>
-        <div class="proto-media">
+        <figure class="proto-media" style="margin:0">
           <img src="./photos/proto3.png" alt="Prototype 3: CFD simulation of the full wellhead assembly">
-        </div>
+          <figcaption class="media-cap"><strong>Figure 5.</strong> Prototype 3 SolidWorks Flow Simulation CFD velocity contour confirming 0&nbsp;m/s floodwater ingress across the flared 45&deg; valve seat.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
