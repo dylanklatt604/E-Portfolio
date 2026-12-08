@@ -21,7 +21,7 @@
   nav{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #EBECEF;transition:background .25s ease,border-color .25s ease}
   .nav-in{max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
   .brand{font-weight:700;font-size:17px;color:#111827;text-decoration:none;letter-spacing:-0.02em}
-  .nav-links{display:flex;gap:22px;align-items:center}
+  .nav-links{display:flex;gap:20px;align-items:center}
   .nav-links a{position:relative;font-size:14px;font-weight:500;color:#6B7280;text-decoration:none;padding:8px 0;transition:.2s;white-space:nowrap}
   .nav-links a:hover{color:#111827}
   .nav-links a.active{color:#111827;font-weight:600}
@@ -32,7 +32,7 @@
   .theme-btn:active{transform:scale(.94)}
   .nav-cta{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:999px;font-size:13.5px;font-weight:600;color:#FFF;background:#111827;text-decoration:none;transition:.2s}
   .nav-cta:hover{background:#374151;transform:translateY(-1px)}
-  @media(max-width:880px){.nav-links a.hide-m{display:none}}
+  @media(max-width:920px){.nav-links a.hide-m{display:none}}
 
   /* Layout Container */
   .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
@@ -431,7 +431,7 @@
           </a>
           <a class="feat-cta-sec" href="reflection.html">
             <span>Watch Personal Design Reflection</span>
-            <span>Reflection Page &rarr;</span>
+            <span>APSC169 Reflection &rarr;</span>
           </a>
         </div>
       </div>
@@ -604,7 +604,7 @@
     });
   })();
 
-  // Active Section Nav Underline (Scroll-Spy — skips right over 'About me' & 'Reflection')
+  // Active Section Nav Underline (Scroll-Spy — skips right over 'About me' & 'APSC169 Reflection')
   (function () {
     const sectionIds = ["skills", "credentials", "experience", "featured", "contact"];
     const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
@@ -636,28 +636,55 @@
   // All-Time Global Website Visit Counter (counts unique sessions across all users globally)
   (function () {
     const countEl = document.getElementById("visit-count");
-    const countedThisSession = sessionStorage.getItem("dk-counted-session");
-    const endpoint = countedThisSession
-      ? "https://api.counterapi.dev/v1/dylanklatt-site/all-time-visits"
-      : "https://api.counterapi.dev/v1/dylanklatt-site/all-time-visits/up";
+    if (!countEl) return;
 
-    fetch(endpoint)
+    const NS = "dylanklatt-portfolio-2026";
+    const KEY = "all-time-visits";
+    const counted = sessionStorage.getItem("dk-session-counted");
+
+    const primaryUrl = counted
+      ? `https://api.counterapi.dev/v1/${NS}/${KEY}`
+      : `https://api.counterapi.dev/v1/${NS}/${KEY}/up`;
+
+    const backupUrl = counted
+      ? `https://abacus.jasoncameron.dev/get/${NS}/${KEY}`
+      : `https://abacus.jasoncameron.dev/hit/${NS}/${KEY}`;
+
+    function renderCount(val) {
+      sessionStorage.setItem("dk-session-counted", "1");
+      localStorage.setItem("dk-cached-visits", val);
+      countEl.textContent = Number(val).toLocaleString();
+    }
+
+    fetch(primaryUrl, { cache: "no-store" })
       .then(res => {
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (!res.ok) throw new Error("Primary API error");
         return res.json();
       })
       .then(data => {
         if (data && typeof data.count === "number") {
-          sessionStorage.setItem("dk-counted-session", "1");
-          localStorage.setItem("dk-cached-visits", data.count);
-          countEl.textContent = data.count.toLocaleString();
+          renderCount(data.count);
         } else {
-          throw new Error("Invalid response");
+          throw new Error("Bad payload");
         }
       })
       .catch(() => {
-        const cached = localStorage.getItem("dk-cached-visits");
-        countEl.textContent = cached ? parseInt(cached, 10).toLocaleString() : "1";
+        fetch(backupUrl, { cache: "no-store" })
+          .then(res => {
+            if (!res.ok) throw new Error("Backup API error");
+            return res.json();
+          })
+          .then(data => {
+            if (data && typeof data.value === "number") {
+              renderCount(data.value);
+            } else {
+              throw new Error("Bad backup payload");
+            }
+          })
+          .catch(() => {
+            const cached = localStorage.getItem("dk-cached-visits");
+            countEl.textContent = cached ? Number(cached).toLocaleString() : "—";
+          });
       });
   })();
 
