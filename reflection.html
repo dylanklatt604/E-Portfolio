@@ -13,33 +13,35 @@
   html{scroll-behavior:smooth}
   body{margin:0;background:#FAFAFA;color:#111827;font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
 
-  /* Sticky Top Nav (synced across all pages) */
-  nav{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #EBECEF;transition:background .25s ease,border-color .25s ease}
-  .nav-in{max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
-  .brand{font-weight:700;font-size:17px;color:#111827;text-decoration:none;letter-spacing:-0.02em}
-  .nav-links{display:flex;gap:20px;align-items:center}
-  .nav-links a{position:relative;font-size:14px;font-weight:500;color:#6B7280;text-decoration:none;padding:8px 0;transition:.2s;white-space:nowrap}
-  .nav-links a:hover{color:#111827}
-  .nav-links a.active{color:#111827;font-weight:600}
-  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;border-radius:999px;background:#111827}
-  .nav-actions{display:flex;align-items:center;gap:12px}
-  .theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid #E5E7EB;background:#FFF;color:#4B5563;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s;padding:0}
-  .theme-btn:hover{background:#F3F4F6;border-color:#9CA3AF;color:#111827}
+  /* Minimal Top Identity Header */
+  .top-bar{border-bottom:1px solid #EBECEF;background:#FAFAFA;transition:background .25s ease,border-color .25s ease}
+  .top-bar-in{max-width:1120px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:#111827;text-decoration:none}
+  .brand-sq{width:10px;height:10px;border-radius:2px;background:#206A94;flex-shrink:0}
+  .top-meta{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9CA3AF}
+  @media(max-width:600px){.top-meta{display:none}}
+
+  /* Floating Bottom Pill Dock */
+  .float-dock{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:60;display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(14px);border:1.5px solid #D1D5DB;box-shadow:0 10px 30px rgba(0,0,0,.10);max-width:calc(100vw - 24px);transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .dock-link{padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:500;color:#4B5563;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+  .dock-link:hover{color:#111827;background:#F3F4F6}
+  .dock-link.active{background:#111827;color:#FFF;font-weight:600}
+  .dock-div{width:1px;height:20px;background:#E5E7EB;margin:0 4px;flex-shrink:0}
+  .theme-btn{width:36px;height:36px;border-radius:50%;border:none;background:transparent;color:#4B5563;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s,transform .15s;padding:0;flex-shrink:0}
+  .theme-btn:hover{background:#F3F4F6;color:#111827}
   .theme-btn:active{transform:scale(.94)}
-  .nav-cta{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:999px;font-size:13.5px;font-weight:600;color:#FFF;background:#111827;text-decoration:none;transition:.2s}
-  .nav-cta:hover{background:#374151;transform:translateY(-1px)}
-  @media(max-width:920px){.nav-links a.hide-m{display:none}}
+  @media(max-width:520px){
+    .float-dock{bottom:14px;padding:5px 6px;gap:2px}
+    .dock-link{padding:8px 11px;font-size:12.5px}
+  }
 
   /* Layout & Typography */
   .wrap{max-width:860px;margin:0 auto;padding:0 24px}
   .an{opacity:0;transform:translateY(20px);transition:opacity .6s ease-out,transform .6s ease-out}
   .an.v{opacity:1;transform:none}
 
-  .back-link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#6B7280;text-decoration:none;margin-top:36px;transition:.2s}
-  .back-link:hover{color:#111827;transform:translateX(-2px)}
-
   /* Page Header */
-  .refl-head{padding:28px 0 32px}
+  .refl-head{padding:44px 0 32px}
   .refl-title{font-family:'Lato',sans-serif;font-size:clamp(34px,5vw,50px);font-weight:700;color:#111827;margin:0 0 10px;letter-spacing:-0.02em;line-height:1.15}
   .refl-sub{font-size:15.5px;color:#6B7280;margin:0;line-height:1.6}
 
@@ -52,8 +54,8 @@
   .refl-bullets li{font-size:14px;line-height:1.5;color:#4B5563;display:flex;gap:8px;align-items:baseline}
   .refl-bullets strong{color:#111827;font-weight:700;white-space:nowrap}
 
-  /* Footer + All-Time Global Visit Counter */
-  footer{border-top:1px solid #E5E7EB;padding:36px 24px 44px;text-align:center;font-size:13px;color:#6B7280;background:#FFF;margin-top:40px}
+  /* Footer + Extra Bottom Padding for Floating Pill Dock */
+  footer{border-top:1px solid #E5E7EB;padding:36px 24px 96px;text-align:center;font-size:13px;color:#6B7280;background:#FFF;margin-top:40px}
   footer a{color:#111827;font-weight:600;text-decoration:none}
   .footer-visits{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 14px;border-radius:999px;background:#F9FAFB;border:1px solid #E5E7EB;font-size:12px;font-weight:600;color:#4B5563}
   .visit-dot{width:7px;height:7px;border-radius:50%;background:#10B981;flex-shrink:0}
@@ -61,15 +63,17 @@
 
   /* Dark Mode Theme */
   body.dark{background:#0B0F17;color:#F3F4F6}
-  body.dark nav{background:rgba(11,15,23,0.9);border-bottom-color:#1F2937}
+  body.dark .top-bar{background:#0B0F17;border-bottom-color:#1F2937}
   body.dark .brand,body.dark .refl-title,body.dark .refl-bullets strong,body.dark footer a,body.dark .footer-visits span#visit-count{color:#F9FAFB}
-  body.dark .nav-links a,body.dark .back-link,body.dark .refl-sub,body.dark .refl-bullets li,body.dark footer{color:#9CA3AF}
-  body.dark .nav-links a:hover,body.dark .nav-links a.active,body.dark .back-link:hover{color:#F9FAFB}
-  body.dark .nav-links a.active::after{background:#F9FAFB}
-  body.dark .theme-btn{background:#111827;border-color:#263042;color:#E5E7EB}
-  body.dark .theme-btn:hover{background:#1F2937;border-color:#4B5563}
-  body.dark .nav-cta{background:#F9FAFB;color:#111827}
-  body.dark .nav-cta:hover{background:#E5E7EB}
+  body.dark .brand-sq{background:#5BA4CF}
+  body.dark .float-dock{background:rgba(17,24,39,0.92);border-color:#374151;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+  body.dark .dock-link{color:#9CA3AF}
+  body.dark .dock-link:hover{color:#F9FAFB;background:#1F2937}
+  body.dark .dock-link.active{background:#F9FAFB;color:#111827}
+  body.dark .dock-div{background:#374151}
+  body.dark .theme-btn{color:#E5E7EB}
+  body.dark .theme-btn:hover{background:#1F2937;color:#F9FAFB}
+  body.dark .refl-sub,body.dark .refl-bullets li,body.dark footer{color:#9CA3AF}
   body.dark .refl-card{background:#111827;border-color:#1F2937}
   body.dark .refl-video,body.dark .refl-bullets,body.dark footer{border-color:#1F2937}
   body.dark footer{background:#0B0F17}
@@ -79,30 +83,27 @@
 <body>
 <script>if(localStorage.getItem("dk-theme")==="dark")document.body.classList.add("dark");</script>
 
-<nav>
-  <div class="nav-in">
-    <a class="brand" href="index.html">Dylan Klatt</a>
-    <div class="nav-links">
-      <a class="hide-m" href="index.html#skills">Skills</a>
-      <a class="hide-m" href="index.html#credentials">Credentials</a>
-      <a class="hide-m" href="index.html#experience">Experience</a>
-      <a class="hide-m" href="about.html">About me</a>
-      <a class="hide-m" href="wellhead.html">APSC169 Project</a>
-      <a class="active hide-m" href="reflection.html">APSC169 Reflection</a>
-      <a class="hide-m" href="index.html#contact">Contact</a>
-    </div>
-    <div class="nav-actions">
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-        <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
-      <a class="nav-cta" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">LinkedIn &rarr;</a>
-    </div>
+<!-- Minimal Top Identity Strip -->
+<header class="top-bar">
+  <div class="top-bar-in">
+    <a class="brand" href="index.html"><span class="brand-sq"></span>Dylan Klatt</a>
+    <span class="top-meta">Reflection // Learning &amp; Design Takeaways</span>
   </div>
+</header>
+
+<!-- Floating Bottom Pill Dock -->
+<nav class="float-dock" aria-label="Primary navigation">
+  <a class="dock-link" href="index.html">Home</a>
+  <a class="dock-link" href="about.html">About</a>
+  <a class="dock-link" href="wellhead.html">Project Page</a>
+  <a class="dock-link active" href="reflection.html">Reflection</a>
+  <span class="dock-div"></span>
+  <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
 </nav>
 
 <div class="wrap">
-  <a class="back-link" href="index.html">&larr; Back to Home</a>
-
   <header class="refl-head an">
     <h1 class="refl-title">Personal Reflection</h1>
     <p class="refl-sub">Video reflection on team leadership, technical problem-solving, and closing CAD/CFD skill gaps during the wellhead design project.</p>
@@ -122,7 +123,7 @@
 </div>
 
 <footer>
-  <div>Dylan Klatt &middot; <a href="index.html">Home</a> &middot; <a href="about.html">About Me</a> &middot; <a href="reflection.html">APSC169 Reflection</a> &middot; <a href="mailto:dylanklatt604@gmail.com">dylanklatt604@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">LinkedIn</a></div>
+  <div>Dylan Klatt &middot; <a href="index.html">Home</a> &middot; <a href="about.html">About Me</a> &middot; <a href="wellhead.html">APSC169 Project</a> &middot; <a href="reflection.html">APSC169 Reflection</a> &middot; <a href="mailto:dylanklatt604@gmail.com">dylanklatt604@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">LinkedIn</a></div>
   <div class="footer-visits" title="All-time global visits across all visitors">
     <span class="visit-dot"></span>
     <span>All-time site visits: <span id="visit-count">...</span></span>
@@ -156,28 +157,32 @@
 
   (function () {
     const countEl = document.getElementById("visit-count");
-    const countedThisSession = sessionStorage.getItem("dk-counted-session");
-    const endpoint = countedThisSession
-      ? "https://api.counterapi.dev/v1/dylanklatt-site/all-time-visits"
-      : "https://api.counterapi.dev/v1/dylanklatt-site/all-time-visits/up";
+    if (!countEl) return;
 
-    fetch(endpoint)
+    const NS = "dylanklatt-site-live";
+    const KEY = "visits";
+    const alreadyCounted = localStorage.getItem("dk-global-counted-v2");
+    const url = alreadyCounted
+      ? `https://api.counterapi.dev/v1/${NS}/${KEY}`
+      : `https://api.counterapi.dev/v1/${NS}/${KEY}/up`;
+
+    fetch(url, { mode: "cors", cache: "no-store" })
       .then(res => {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
       .then(data => {
         if (data && typeof data.count === "number") {
-          sessionStorage.setItem("dk-counted-session", "1");
-          localStorage.setItem("dk-cached-visits", data.count);
+          localStorage.setItem("dk-global-counted-v2", "1");
+          localStorage.setItem("dk-cached-visits-v2", String(data.count));
           countEl.textContent = data.count.toLocaleString();
         } else {
-          throw new Error("Invalid response");
+          throw new Error("Unexpected JSON");
         }
       })
       .catch(() => {
-        const cached = localStorage.getItem("dk-cached-visits");
-        countEl.textContent = cached ? parseInt(cached, 10).toLocaleString() : "1";
+        const cached = localStorage.getItem("dk-cached-visits-v2");
+        countEl.textContent = cached ? Number(cached).toLocaleString() : "1";
       });
   })();
 
