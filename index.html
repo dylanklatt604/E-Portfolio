@@ -17,7 +17,7 @@
   html{scroll-behavior:smooth}
   body{margin:0;background:#FAFAFA;color:#111827;font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
 
-  /* Minimal Top Identity Header (replaces bulky top nav) */
+  /* Minimal Top Identity Header */
   .top-bar{border-bottom:1px solid #EBECEF;background:#FAFAFA;transition:background .25s ease,border-color .25s ease}
   .top-bar-in{max-width:1120px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
   .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:#111827;text-decoration:none}
@@ -121,7 +121,7 @@
   .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid #D1D5DB;border-radius:999px;font-size:12.5px;font-weight:600;color:#111827;text-decoration:none;background:#FFF;transition:.2s}
   .btn:hover{border-color:#111827;background:#F9FAFB}
 
-  /* 4. Experience & Education (Natural Logo Frames) */
+  /* 4. Experience & Education (Natural Logo Frames + Collapsible Other Experience) */
   .edu-stack{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
   .edu{display:flex;align-items:center;gap:20px;border:1px solid #E5E7EB;border-radius:16px;padding:22px 26px;background:#FFF}
   .edu-logo-slot{width:84px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -132,7 +132,7 @@
   .et{font-size:19px;font-weight:700;margin:2px 0 4px}
   .es{font-size:13.5px;color:#4B5563}
   .row{display:flex;align-items:stretch;justify-content:space-between;gap:16px;padding:0 8px;border-top:1px solid #E5E7EB}
-  .row:last-child{border-bottom:1px solid #E5E7EB}
+  .row.primary-end{border-bottom:1px solid #E5E7EB}
   .dt{flex:0 0 135px;font-size:12.5px;color:#9CA3AF;padding:26px 0}
   .tl{position:relative;width:12px;display:flex;justify-content:center;flex-shrink:0}
   .tl:before{content:"";position:absolute;top:0;bottom:0;left:5.5px;width:1px;background:#E5E7EB}
@@ -143,6 +143,17 @@
   .ds{font-size:13.5px;color:#6B7280;line-height:1.55;max-width:520px}
   .pill{align-self:flex-start;margin-top:24px;flex-shrink:0;font-size:12px;font-weight:600;color:#4B5563;border:1px solid #E5E7EB;border-radius:999px;padding:6px 14px;background:#FFF}
   @media(max-width:640px){.row{flex-wrap:wrap}.dt{flex:0 0 100%;padding:20px 0 0}.tl{display:none}.mid{padding:8px 0 20px}.pill{margin-top:0;margin-bottom:20px}}
+
+  /* Collapsible Other Experience Toggle */
+  .other-exp-toggle{display:inline-flex;align-items:center;gap:6px;padding:16px 8px 8px;border:none;background:transparent;font-family:inherit;font-size:13.5px;font-weight:600;color:#4B5563;cursor:pointer;transition:color .2s}
+  .other-exp-toggle:hover{color:#111827}
+  .other-exp-toggle svg{transition:transform .25s ease}
+  .other-exp-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .other-exp-drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+  .other-exp-drawer.open{grid-template-rows:1fr}
+  .other-exp-inner{overflow:hidden}
+  .other-exp-inner .row:first-child{border-top:none}
+  .other-exp-inner .row:last-child{border-bottom:1px solid #E5E7EB}
 
   /* 5. APSC169 Featured Design Project Section */
   .feat-card{display:grid;grid-template-columns:1fr 1.15fr;background:#FFF;border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.04);transition:.25s}
@@ -236,8 +247,10 @@
   body.dark .cred-logo,body.dark .contact-ico{background:#1A2234;border-color:#263042;color:#F9FAFB}
   body.dark .ubc-frame{background:#FFF;border-color:#374151}
   body.dark .cred-d,body.dark .ds,body.dark .feat-d,body.dark .contact-lead,body.dark .contact-d,body.dark footer{color:#9CA3AF}
+  body.dark .other-exp-toggle{color:#9CA3AF}
+  body.dark .other-exp-toggle:hover{color:#F9FAFB}
   body.dark .es,body.dark .co{color:#D1D5DB}
-  body.dark .row,body.dark .row:last-child,body.dark footer{border-color:#1F2937}
+  body.dark .row,body.dark .row.primary-end,body.dark .other-exp-inner .row:last-child,body.dark footer{border-color:#1F2937}
   body.dark .tl:before{background:#1F2937}
   body.dark .dot{background:#F9FAFB}
   body.dark .contact-act.copied{color:#34D399}
@@ -433,7 +446,8 @@
           </div>
         </div>
 
-        <div class="row an">
+        <!-- Primary Engineering Experience -->
+        <div class="row primary-end an">
           <div class="dt">Oct 2026 &ndash; Present</div><div class="tl"><div class="dot"></div></div>
           <div class="mid">
             <div class="rt">Aerostructures &amp; Composites Team Member</div>
@@ -442,23 +456,35 @@
           </div>
           <div class="pill">Design team</div>
         </div>
-        <div class="row an">
-          <div class="dt">May 2026 &ndash; Sep 2026</div><div class="tl"><div class="dot"></div></div>
-          <div class="mid">
-            <div class="rt">Assistant Lifeguard</div>
-            <div class="co">Harrison Watersports &middot; Agassiz, BC</div>
-            <div class="ds">Delivered rapid first aid response and waterfront safety supervision for high-volume crowds of up to 250 guests per session.</div>
+
+        <!-- Collapsible Other Experience -->
+        <div class="an">
+          <button class="other-exp-toggle" id="other-exp-btn" type="button" aria-expanded="false" aria-controls="other-exp-drawer">
+            <span>Other experience</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="other-exp-drawer" id="other-exp-drawer">
+            <div class="other-exp-inner">
+              <div class="row">
+                <div class="dt">May 2026 &ndash; Sep 2026</div><div class="tl"><div class="dot"></div></div>
+                <div class="mid">
+                  <div class="rt">Assistant Lifeguard</div>
+                  <div class="co">Harrison Watersports &middot; Agassiz, BC</div>
+                  <div class="ds">Delivered rapid first aid response and waterfront safety supervision for high-volume crowds of up to 250 guests per session.</div>
+                </div>
+                <div class="pill">Seasonal</div>
+              </div>
+              <div class="row">
+                <div class="dt">Mar 2024 &ndash; Aug 2024</div><div class="tl"><div class="dot"></div></div>
+                <div class="mid">
+                  <div class="rt">Baseball Instructor</div>
+                  <div class="co">Nicholson Baseball &middot; Langley, BC</div>
+                  <div class="ds">Hired by former MLB player Kevin Nicholson to coach youth athletes, leveraging premier club and international tournament experience.</div>
+                </div>
+                <div class="pill">Coaching</div>
+              </div>
+            </div>
           </div>
-          <div class="pill">Seasonal</div>
-        </div>
-        <div class="row an">
-          <div class="dt">Mar 2024 &ndash; Aug 2024</div><div class="tl"><div class="dot"></div></div>
-          <div class="mid">
-            <div class="rt">Baseball Instructor</div>
-            <div class="co">Nicholson Baseball &middot; Langley, BC</div>
-            <div class="ds">Hired by former MLB player Kevin Nicholson to coach youth athletes, leveraging premier club and international tournament experience.</div>
-          </div>
-          <div class="pill">Coaching</div>
         </div>
       </section>
 
@@ -559,6 +585,19 @@
 </footer>
 
 <script>
+  // Collapsible "Other experience" Drawer Toggle
+  (function () {
+    const btn = document.getElementById("other-exp-btn");
+    const drawer = document.getElementById("other-exp-drawer");
+    if (!btn || !drawer) return;
+
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      drawer.classList.toggle("open", !expanded);
+    });
+  })();
+
   // Free-Range 3D Panning + Reset for CAD Viewer
   (function () {
     const stage = document.getElementById("cad-stage");
