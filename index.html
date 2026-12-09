@@ -121,12 +121,14 @@
   .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid #D1D5DB;border-radius:999px;font-size:12.5px;font-weight:600;color:#111827;text-decoration:none;background:#FFF;transition:.2s}
   .btn:hover{border-color:#111827;background:#F9FAFB}
 
-  /* 4. Experience & Education */
+  /* 4. Experience & Education (Natural Logo Frames) */
   .edu-stack{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
   .edu{display:flex;align-items:center;gap:20px;border:1px solid #E5E7EB;border-radius:16px;padding:22px 26px;background:#FFF}
-  .ub{width:56px;height:56px;border-radius:12px;background:#FFF;border:1px solid #E5E7EB;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;padding:6px}
-  .ub img{width:100%;height:100%;object-fit:contain;display:block}
-  .ub.sfu-box{background:#A6192E;border-color:#8F1426;padding:4px}
+  .edu-logo-slot{width:84px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .ubc-frame{width:54px;height:62px;border-radius:10px;background:#FFF;border:1px solid #E5E7EB;padding:5px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ubc-frame img{width:100%;height:100%;object-fit:contain;display:block}
+  .sfu-frame{width:84px;height:42px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+  .sfu-frame img{width:100%;height:100%;object-fit:cover;display:block}
   .et{font-size:19px;font-weight:700;margin:2px 0 4px}
   .es{font-size:13.5px;color:#4B5563}
   .row{display:flex;align-items:stretch;justify-content:space-between;gap:16px;padding:0 8px;border-top:1px solid #E5E7EB}
@@ -232,8 +234,7 @@
   body.dark .feat-cta{background:#0B0F17;color:#F9FAFB;border:1px solid #374151;box-shadow:0 4px 14px rgba(0,0,0,.4)}
   body.dark .feat-cta:hover{background:#1F2937;border-color:#6B7280}
   body.dark .cred-logo,body.dark .contact-ico{background:#1A2234;border-color:#263042;color:#F9FAFB}
-  body.dark .ub{background:#FFF;border-color:#374151}
-  body.dark .ub.sfu-box{background:#A6192E;border-color:#8F1426}
+  body.dark .ubc-frame{background:#FFF;border-color:#374151}
   body.dark .cred-d,body.dark .ds,body.dark .feat-d,body.dark .contact-lead,body.dark .contact-d,body.dark footer{color:#9CA3AF}
   body.dark .es,body.dark .co{color:#D1D5DB}
   body.dark .row,body.dark .row:last-child,body.dark footer{border-color:#1F2937}
@@ -406,8 +407,10 @@
         </div>
         <div class="edu-stack an">
           <div class="edu">
-            <div class="ub">
-              <img src="./photos/ubc-crest.png" alt="University of British Columbia Crest">
+            <div class="edu-logo-slot">
+              <div class="ubc-frame">
+                <img src="./photos/ubc-crest.png" alt="University of British Columbia Crest">
+              </div>
             </div>
             <div>
               <div class="eyebrow" style="margin-bottom:4px">&mdash; Education &middot; Sep 2026 &ndash; Apr 2031</div>
@@ -417,8 +420,10 @@
           </div>
 
           <div class="edu">
-            <div class="ub sfu-box">
-              <img src="./photos/SFU_block_colour_rgb.png" alt="Simon Fraser University Logo">
+            <div class="edu-logo-slot">
+              <div class="sfu-frame">
+                <img src="./photos/SFU_block_colour_rgb.png" alt="Simon Fraser University Logo">
+              </div>
             </div>
             <div>
               <div class="eyebrow" style="margin-bottom:4px">&mdash; Education &middot; Sep 2025 &ndash; Apr 2026</div>
