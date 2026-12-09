@@ -16,43 +16,55 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:#FAFAFA;color:#111827;font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
-  
-  /* Sticky Top Nav */
-  nav{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #EBECEF;transition:background .25s ease,border-color .25s ease}
-  .nav-in{max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
-  .brand{font-weight:700;font-size:17px;color:#111827;text-decoration:none;letter-spacing:-0.02em}
-  .nav-links{display:flex;gap:20px;align-items:center}
-  .nav-links a{position:relative;font-size:14px;font-weight:500;color:#6B7280;text-decoration:none;padding:8px 0;transition:.2s;white-space:nowrap}
-  .nav-links a:hover{color:#111827}
-  .nav-links a.active{color:#111827;font-weight:600}
-  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;border-radius:999px;background:#111827}
-  .nav-actions{display:flex;align-items:center;gap:12px}
-  .theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid #E5E7EB;background:#FFF;color:#4B5563;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s;padding:0}
-  .theme-btn:hover{background:#F3F4F6;border-color:#9CA3AF;color:#111827}
+
+  /* Minimal Top Identity Header (replaces bulky top nav) */
+  .top-bar{border-bottom:1px solid #EBECEF;background:#FAFAFA;transition:background .25s ease,border-color .25s ease}
+  .top-bar-in{max-width:1120px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:#111827;text-decoration:none}
+  .brand-sq{width:10px;height:10px;border-radius:2px;background:#206A94;flex-shrink:0}
+  .top-meta{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9CA3AF}
+  @media(max-width:600px){.top-meta{display:none}}
+
+  /* Floating Bottom Pill Dock */
+  .float-dock{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:60;display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(14px);border:1.5px solid #D1D5DB;box-shadow:0 10px 30px rgba(0,0,0,.10);max-width:calc(100vw - 24px);transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .dock-link{padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:500;color:#4B5563;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+  .dock-link:hover{color:#111827;background:#F3F4F6}
+  .dock-link.active{background:#111827;color:#FFF;font-weight:600}
+  .dock-div{width:1px;height:20px;background:#E5E7EB;margin:0 4px;flex-shrink:0}
+  .theme-btn{width:36px;height:36px;border-radius:50%;border:none;background:transparent;color:#4B5563;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s,transform .15s;padding:0;flex-shrink:0}
+  .theme-btn:hover{background:#F3F4F6;color:#111827}
   .theme-btn:active{transform:scale(.94)}
-  .nav-cta{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:999px;font-size:13.5px;font-weight:600;color:#FFF;background:#111827;text-decoration:none;transition:.2s}
-  .nav-cta:hover{background:#374151;transform:translateY(-1px)}
-  @media(max-width:920px){.nav-links a.hide-m{display:none}}
+  @media(max-width:520px){
+    .float-dock{bottom:14px;padding:5px 6px;gap:2px}
+    .dock-link{padding:8px 11px;font-size:12.5px}
+  }
 
   /* Layout Container */
-  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-  section{padding:72px 0}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{padding:64px 0}
   .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;color:#9CA3AF;margin-bottom:8px;text-transform:uppercase}
-  .sec-title{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:0 0 28px;color:#111827}
+  .sec-title{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:0 0 26px;color:#111827}
 
   /* Scroll Reveal Animation */
   .an{opacity:0;transform:translateY(22px);transition:opacity .65s ease-out,transform .65s ease-out}
   .an.v{opacity:1;transform:none}
 
   /* 1. Hero / Intro Section */
-  .hero{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:80px}
-  @media(max-width:860px){.hero{grid-template-columns:1fr;gap:40px;padding-top:44px}}
-  .headline{font-family:'Lato',sans-serif;font-size:clamp(44px,6vw,68px);font-weight:700;color:#206A94;margin:0 0 26px;letter-spacing:-0.5px;min-height:1.2em}
-  .bio{font-family:'Lato',sans-serif;font-size:clamp(18px,2.1vw,22px);font-weight:400;line-height:1.6;color:#1F1F1F}
-  .bio-line{display:block;margin-bottom:16px}
+  .hero{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;padding-top:56px;padding-bottom:68px;border-bottom:1px solid #EBECEF}
+  @media(max-width:860px){.hero{grid-template-columns:1fr;gap:40px;padding-top:40px}}
+  .headline{font-family:'Lato',sans-serif;font-size:clamp(44px,6vw,68px);font-weight:700;color:#206A94;margin:0 0 24px;letter-spacing:-0.5px;min-height:1.2em}
+  .bio{font-family:'Lato',sans-serif;font-size:clamp(18px,2vw,21px);font-weight:400;line-height:1.6;color:#1F1F1F}
+  .bio-line{display:block;margin-bottom:15px}
   .bio-line:last-child{margin-bottom:0}
   .cursor{display:inline-block;width:2px;margin-left:3px;background:#206A94;animation:blink .8s infinite}
   @keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+
+  /* Hero CTA Buttons (Explore Project + Read My Story) */
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .hero-btn-primary{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-size:14px;font-weight:600;color:#FFF;background:#111827;border:1px solid #111827;text-decoration:none;transition:.2s}
+  .hero-btn-primary:hover{background:#374151;border-color:#374151;transform:translateY(-1px)}
+  .hero-btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-size:14px;font-weight:600;color:#111827;background:#FFF;border:1px solid #D1D5DB;text-decoration:none;transition:.2s}
+  .hero-btn-secondary:hover{border-color:#111827;background:#F9FAFB;transform:translateY(-1px)}
 
   /* 3-Photo Bento Collage */
   .collage{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -60,6 +72,22 @@
   .collage img:hover{transform:translateY(-3px)}
   .collage .tall{grid-row:span 2;height:414px;object-position:center 20%}
   .collage .sq{height:200px;object-position:center 25%}
+
+  /* Directory + Main Content Split Layout */
+  .dir-shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:44px;align-items:start;padding-top:16px}
+  @media(max-width:940px){.dir-shell{grid-template-columns:1fr;gap:0}}
+
+  .dir-aside{position:sticky;top:28px;padding-top:48px}
+  @media(max-width:940px){.dir-aside{display:none}}
+  .dir-box{background:#FFF;border:1px solid #E5E7EB;border-radius:12px;padding:16px 14px;box-shadow:0 4px 16px rgba(0,0,0,.02)}
+  .dir-title{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#9CA3AF;text-transform:uppercase;padding:0 10px 10px;margin-bottom:6px;border-bottom:1px solid #F3F4F6}
+  .dir-list{display:flex;flex-direction:column;gap:4px}
+  .dir-link{display:block;padding:8px 10px;border-left:2.5px solid transparent;border-radius:0 6px 6px 0;font-size:13px;font-weight:500;color:#6B7280;text-decoration:none;transition:.18s}
+  .dir-link:hover{color:#111827;background:#F9FAFB}
+  .dir-link.active{color:#111827;font-weight:600;background:#F3F4F6;border-left-color:#206A94}
+
+  .dir-main{min-width:0}
+  .dir-main section:first-child{padding-top:48px}
 
   /* 2. Infinite Auto-Scrolling Technical Skills + Circular Arrow Controls */
   .tk-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
@@ -69,7 +97,7 @@
   .tk-btn:active{transform:scale(.94)}
   .marquee{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 16px;scrollbar-width:none}
   .marquee::-webkit-scrollbar{display:none}
-  .sk-card{flex:0 0 190px;background:#FFF;border:1.5px solid #EBECEF;border-radius:16px;padding:14px 14px 18px;text-align:center;transition:.2s}
+  .sk-card{flex:0 0 185px;background:#FFF;border:1.5px solid #EBECEF;border-radius:16px;padding:14px 14px 18px;text-align:center;transition:.2s}
   .sk-card:hover{border-color:#111827;transform:translateY(-2px)}
   .sk-box{height:70px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;overflow:hidden}
   .sk-box > img{width:38px;height:38px;object-fit:contain;border-radius:6px}
@@ -81,59 +109,60 @@
   .sk-g{font-size:10.5px;font-weight:600;letter-spacing:.12em;color:#9CA3AF;line-height:1.3}
 
   /* 3. Credentials Grid */
-  .cred-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
-  .cred-card{flex:0 1 calc(50% - 9px);min-width:320px;display:flex;align-items:center;gap:22px;background:#FFF;border:1px solid #E5E7EB;border-radius:16px;padding:24px 26px;transition:.2s}
+  .cred-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:680px){.cred-grid{grid-template-columns:1fr}}
+  .cred-card{display:flex;align-items:center;gap:18px;background:#FFF;border:1px solid #E5E7EB;border-radius:16px;padding:22px;transition:.2s}
   .cred-card:hover{border-color:#111827;box-shadow:0 6px 18px rgba(0,0,0,.04)}
-  .cred-logo{flex:0 0 84px;width:84px;height:84px;display:flex;align-items:center;justify-content:center;background:#F9FAFB;border-radius:12px;border:1px solid #F3F4F6}
-  .cred-logo img,.cred-logo svg{max-width:68px;max-height:58px;object-fit:contain;border-radius:4px}
+  .cred-logo{flex:0 0 74px;width:74px;height:74px;display:flex;align-items:center;justify-content:center;background:#F9FAFB;border-radius:12px;border:1px solid #F3F4F6}
+  .cred-logo img,.cred-logo svg{max-width:58px;max-height:50px;object-fit:contain;border-radius:4px}
   .cred-info{display:flex;flex-direction:column;align-items:flex-start}
-  .cred-t{font-size:17px;font-weight:700;color:#111827;line-height:1.3;margin-bottom:5px}
-  .cred-d{font-size:13.5px;color:#6B7280;line-height:1.45;margin-bottom:16px}
-  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid #D1D5DB;border-radius:999px;font-size:13px;font-weight:600;color:#111827;text-decoration:none;background:#FFF;transition:.2s}
+  .cred-t{font-size:16px;font-weight:700;color:#111827;line-height:1.3;margin-bottom:5px}
+  .cred-d{font-size:13px;color:#6B7280;line-height:1.45;margin-bottom:14px}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid #D1D5DB;border-radius:999px;font-size:12.5px;font-weight:600;color:#111827;text-decoration:none;background:#FFF;transition:.2s}
   .btn:hover{border-color:#111827;background:#F9FAFB}
 
   /* 4. Experience & Education */
-  .edu{display:flex;align-items:center;gap:20px;border:1px solid #E5E7EB;border-radius:16px;padding:22px 26px;background:#FFF;margin-bottom:24px}
+  .edu-stack{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
+  .edu{display:flex;align-items:center;gap:20px;border:1px solid #E5E7EB;border-radius:16px;padding:22px 26px;background:#FFF}
   .ub{width:56px;height:56px;border-radius:12px;background:#F9FAFB;border:1px solid #F3F4F6;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
   .ub img{width:42px;height:46px;object-fit:contain}
-  .et{font-size:20px;font-weight:700;margin:2px 0 4px}
+  .et{font-size:19px;font-weight:700;margin:2px 0 4px}
   .es{font-size:13.5px;color:#4B5563}
   .row{display:flex;align-items:stretch;justify-content:space-between;gap:16px;padding:0 8px;border-top:1px solid #E5E7EB}
   .row:last-child{border-bottom:1px solid #E5E7EB}
-  .dt{flex:0 0 140px;font-size:12.5px;color:#9CA3AF;padding:26px 0}
+  .dt{flex:0 0 135px;font-size:12.5px;color:#9CA3AF;padding:26px 0}
   .tl{position:relative;width:12px;display:flex;justify-content:center;flex-shrink:0}
   .tl:before{content:"";position:absolute;top:0;bottom:0;left:5.5px;width:1px;background:#E5E7EB}
   .dot{position:relative;z-index:1;width:8px;height:8px;border-radius:50%;background:#111827;margin-top:30px}
   .mid{flex:1;padding:24px 0}
   .rt{font-size:16px;font-weight:700;margin-bottom:4px}
   .co{font-size:13px;font-weight:600;color:#4B5563;margin-bottom:8px}
-  .ds{font-size:13.5px;color:#6B7280;line-height:1.55;max-width:560px}
+  .ds{font-size:13.5px;color:#6B7280;line-height:1.55;max-width:520px}
   .pill{align-self:flex-start;margin-top:24px;flex-shrink:0;font-size:12px;font-weight:600;color:#4B5563;border:1px solid #E5E7EB;border-radius:999px;padding:6px 14px;background:#FFF}
   @media(max-width:640px){.row{flex-wrap:wrap}.dt{flex:0 0 100%;padding:20px 0 0}.tl{display:none}.mid{padding:8px 0 20px}.pill{margin-top:0;margin-bottom:20px}}
 
   /* 5. APSC169 Featured Design Project Section */
-  .feat-card{display:grid;grid-template-columns:1.05fr 1.15fr;background:#FFF;border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.04);transition:.25s}
+  .feat-card{display:grid;grid-template-columns:1fr 1.15fr;background:#FFF;border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.04);transition:.25s}
   .feat-card:hover{border-color:#111827;box-shadow:0 12px 30px rgba(0,0,0,.07)}
-  @media(max-width:860px){.feat-card{grid-template-columns:1fr}}
+  @media(max-width:820px){.feat-card{grid-template-columns:1fr}}
   .feat-media{position:relative;background:#F3F4F6;min-height:420px;display:flex;align-items:center;justify-content:center;border-right:1px solid #E5E7EB;overflow:hidden}
-  @media(max-width:860px){.feat-media{border-right:none;border-bottom:1px solid #E5E7EB;min-height:360px}}
+  @media(max-width:820px){.feat-media{border-right:none;border-bottom:1px solid #E5E7EB;min-height:360px}}
   .feat-media model-viewer{width:100%;height:100%;min-height:420px;background:transparent;--poster-color:transparent;cursor:grab}
   .feat-media model-viewer:active{cursor:grabbing}
-  @media(max-width:860px){.feat-media model-viewer{min-height:360px}}
+  @media(max-width:820px){.feat-media model-viewer{min-height:360px}}
   .cad-controls-bar{position:absolute;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:5}
   .cad-hint{font-size:11px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(17,24,39,0.78);backdrop-filter:blur(6px);color:#FFF}
   .cad-reset{pointer-events:auto;font-size:11px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:rgba(17,24,39,0.85);color:#FFF;cursor:pointer;transition:.15s}
   .cad-reset:hover{background:#111827}
 
-  .feat-body{padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+  .feat-body{padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
   .feat-top-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .feat-badge{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#206A94;background:#E8F3FA;padding:4px 10px;border-radius:999px}
   .feat-year{font-size:12px;font-weight:600;color:#9CA3AF}
-  .feat-t{font-size:22px;font-weight:700;color:#111827;margin:10px 0 14px;letter-spacing:-.01em}
+  .feat-t{font-size:21px;font-weight:700;color:#111827;margin:10px 0 14px;letter-spacing:-.01em}
   .feat-t a{color:inherit;text-decoration:none;transition:color .2s}
   .feat-t a:hover{color:#206A94}
 
-  /* Responsive 16:9 YouTube Embed Under Project Title */
   .feat-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #E5E7EB;background:#0B0F17;margin-bottom:16px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
   .feat-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
@@ -143,26 +172,25 @@
   .feat-footer{margin-top:18px;padding-top:16px;border-top:1px solid #EBECEF;display:flex;flex-direction:column;gap:10px}
   .feat-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:700;color:#FFF;background:#111827;text-decoration:none;box-shadow:0 4px 12px rgba(17,24,39,.18);transition:background .2s,transform .15s,box-shadow .2s}
   .feat-cta:hover{background:#374151;transform:translateY(-2px);box-shadow:0 6px 18px rgba(17,24,39,.25)}
-  .feat-cta:active{transform:translateY(0)}
   .feat-cta-sub{font-size:12px;font-weight:500;opacity:.85;white-space:nowrap}
   .feat-cta-sec{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 22px;border-radius:999px;font-size:13.5px;font-weight:600;color:#111827;background:#FFF;border:1px solid #D1D5DB;text-decoration:none;transition:border-color .2s,background .2s,transform .15s}
   .feat-cta-sec:hover{border-color:#111827;background:#F9FAFB;transform:translateY(-1px)}
 
   /* 6. Contact / Connect Section */
-  .contact-lead{font-size:17px;line-height:1.65;color:#6B7280;max-width:560px;margin:-12px 0 32px}
+  .contact-lead{font-size:16.5px;line-height:1.65;color:#6B7280;max-width:560px;margin:-12px 0 28px}
   .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
   @media(max-width:680px){.contact-grid{grid-template-columns:1fr}}
-  .contact-card{background:#FFF;border:1px solid #E5E7EB;border-radius:20px;padding:28px 30px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;cursor:pointer;text-decoration:none;color:inherit;font-family:inherit;transition:border-color .2s,transform .2s,box-shadow .2s}
+  .contact-card{background:#FFF;border:1px solid #E5E7EB;border-radius:20px;padding:26px 28px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;cursor:pointer;text-decoration:none;color:inherit;font-family:inherit;transition:border-color .2s,transform .2s,box-shadow .2s}
   .contact-card:hover{border-color:#111827;transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.05)}
-  .contact-ico{width:46px;height:46px;border-radius:12px;background:#F3F4F6;color:#111827;display:inline-flex;align-items:center;justify-content:center;margin-bottom:20px}
-  .contact-t{font-size:20px;font-weight:700;color:#111827;margin:0 0 8px}
-  .contact-d{font-size:14.5px;line-height:1.55;color:#6B7280;margin:0 0 22px}
-  .contact-val{font-size:15px;font-weight:700;color:#111827;margin:0 0 8px;word-break:break-all}
+  .contact-ico{width:46px;height:46px;border-radius:12px;background:#F3F4F6;color:#111827;display:inline-flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .contact-t{font-size:19px;font-weight:700;color:#111827;margin:0 0 8px}
+  .contact-d{font-size:14px;line-height:1.55;color:#6B7280;margin:0 0 20px}
+  .contact-val{font-size:14.5px;font-weight:700;color:#111827;margin:0 0 8px;word-break:break-all}
   .contact-act{font-size:13.5px;font-weight:700;color:#111827;display:inline-flex;align-items:center;gap:5px}
   .contact-act.copied{color:#059669}
 
-  /* Footer + All-Time Global Visit Counter */
-  footer{border-top:1px solid #E5E7EB;padding:36px 24px 44px;text-align:center;font-size:13px;color:#6B7280;background:#FFF;margin-top:40px}
+  /* Footer + Extra Bottom Padding for Floating Pill Dock */
+  footer{border-top:1px solid #E5E7EB;padding:36px 24px 96px;text-align:center;font-size:13px;color:#6B7280;background:#FFF;margin-top:40px}
   footer a{color:#111827;font-weight:600;text-decoration:none}
   .footer-visits{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 14px;border-radius:999px;background:#F9FAFB;border:1px solid #E5E7EB;font-size:12px;font-weight:600;color:#4B5563}
   .visit-dot{width:7px;height:7px;border-radius:50%;background:#10B981;flex-shrink:0}
@@ -170,15 +198,26 @@
 
   /* Dark Mode Theme */
   body.dark{background:#0B0F17;color:#F3F4F6}
-  body.dark nav{background:rgba(11,15,23,0.9);border-bottom-color:#1F2937}
+  body.dark .top-bar{background:#0B0F17;border-bottom-color:#1F2937}
   body.dark .brand,body.dark .sec-title,body.dark .sk-n,body.dark .cred-t,body.dark .et,body.dark .rt,body.dark .feat-t,body.dark .contact-t,body.dark .contact-val,body.dark .contact-act,body.dark footer a,body.dark .footer-visits span#visit-count{color:#F9FAFB}
-  body.dark .nav-links a{color:#9CA3AF}
-  body.dark .nav-links a:hover,body.dark .nav-links a.active{color:#F9FAFB}
-  body.dark .nav-links a.active::after{background:#F9FAFB}
-  body.dark .theme-btn,body.dark .tk-btn{background:#111827;border-color:#263042;color:#E5E7EB}
-  body.dark .theme-btn:hover,body.dark .tk-btn:hover{background:#1F2937;border-color:#4B5563}
-  body.dark .nav-cta{background:#F9FAFB;color:#111827}
-  body.dark .nav-cta:hover{background:#E5E7EB}
+  body.dark .brand-sq{background:#5BA4CF}
+  body.dark .float-dock{background:rgba(17,24,39,0.92);border-color:#374151;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+  body.dark .dock-link{color:#9CA3AF}
+  body.dark .dock-link:hover{color:#F9FAFB;background:#1F2937}
+  body.dark .dock-link.active{background:#F9FAFB;color:#111827}
+  body.dark .dock-div{background:#374151}
+  body.dark .theme-btn{color:#E5E7EB}
+  body.dark .theme-btn:hover{background:#1F2937;color:#F9FAFB}
+  body.dark .hero{border-bottom-color:#1F2937}
+  body.dark .hero-btn-primary{background:#F9FAFB;color:#111827;border-color:#F9FAFB}
+  body.dark .hero-btn-primary:hover{background:#E5E7EB;border-color:#E5E7EB}
+  body.dark .hero-btn-secondary{background:#111827;color:#F9FAFB;border-color:#374151}
+  body.dark .hero-btn-secondary:hover{background:#1F2937;border-color:#6B7280}
+  body.dark .dir-box{background:#111827;border-color:#1F2937}
+  body.dark .dir-title{border-bottom-color:#1F2937}
+  body.dark .dir-link{color:#9CA3AF}
+  body.dark .dir-link:hover{color:#F9FAFB;background:#161F30}
+  body.dark .dir-link.active{color:#F9FAFB;background:#1A2234;border-left-color:#5BA4CF}
   body.dark .headline,body.dark .feat-t a:hover{color:#5BA4CF}
   body.dark .cursor{background:#5BA4CF}
   body.dark .bio{color:#D1D5DB}
@@ -205,36 +244,40 @@
 <body>
 <script>if(localStorage.getItem("dk-theme")==="dark")document.body.classList.add("dark");</script>
 
-<nav>
-  <div class="nav-in">
-    <a class="brand" href="index.html">Dylan Klatt</a>
-    <div class="nav-links">
-      <a class="hide-m" href="#skills">Skills</a>
-      <a class="hide-m" href="#credentials">Credentials</a>
-      <a class="hide-m" href="#experience">Experience</a>
-      <a class="hide-m" href="about.html">About me</a>
-      <a class="hide-m" href="#featured">APSC169 Project</a>
-      <a class="hide-m" href="reflection.html">APSC169 Reflection</a>
-      <a class="hide-m" href="#contact">Contact</a>
-    </div>
-    <div class="nav-actions">
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-        <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
-      <a class="nav-cta" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">LinkedIn &rarr;</a>
-    </div>
+<!-- Minimal Top Identity Strip -->
+<header class="top-bar">
+  <div class="top-bar-in">
+    <a class="brand" href="index.html"><span class="brand-sq"></span>Dylan Klatt</a>
+    <span class="top-meta">UBC Okanagan &middot; B.A.Sc. &middot; Portfolio // 2026</span>
   </div>
+</header>
+
+<!-- Floating Bottom Pill Dock -->
+<nav class="float-dock" aria-label="Primary navigation">
+  <a class="dock-link active" href="index.html">Home</a>
+  <a class="dock-link" href="about.html">About</a>
+  <a class="dock-link" href="wellhead.html">Project Page</a>
+  <a class="dock-link" href="reflection.html">Reflection</a>
+  <span class="dock-div"></span>
+  <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
 </nav>
 
 <div class="wrap">
   <!-- 1. INTRO / HERO -->
   <section class="hero">
     <div>
+      <div class="eyebrow">&mdash; Mechanical &amp; Aerospace Engineering @ UBC</div>
       <h1 class="headline"><span id="typed-headline"></span><span class="cursor" id="cursor-1">&nbsp;</span></h1>
       <div class="bio">
         <span class="bio-line">Mechanical engineering student @ UBC.</span>
         <span class="bio-line">Having experienced flight, I walk with my eyes turned skyward, for there I have been, and there I long to return.</span>
         <span class="bio-line">Currently interested in composites, aerostructures, and computational fluid dynamics.</span>
+      </div>
+      <div class="hero-actions">
+        <a class="hero-btn-primary" href="#featured">Explore Project &darr;</a>
+        <a class="hero-btn-secondary" href="about.html">Read My Story &rarr;</a>
       </div>
     </div>
     <div class="collage an">
@@ -244,231 +287,263 @@
     </div>
   </section>
 
-  <!-- 2. SKILLS -->
-  <section id="skills" class="an">
-    <div class="tk-head">
-      <div><div class="eyebrow">&mdash; Toolkit</div><h2 class="sec-title" style="margin-bottom:0">Technical skills</h2></div>
-      <div class="tk-ctrls">
-        <button class="tk-btn" id="tk-prev" type="button" aria-label="Scroll left">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <button class="tk-btn" id="tk-next" type="button" aria-label="Scroll right">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
+  <!-- STICKY DIRECTORY + CONTENT SECTIONS -->
+  <div class="dir-shell">
+    <aside class="dir-aside" aria-label="Page directory">
+      <div class="dir-box">
+        <div class="dir-title">Directory</div>
+        <div class="dir-list">
+          <a class="dir-link active" href="#skills">01. Technical Skills</a>
+          <a class="dir-link" href="#credentials">02. Credentials</a>
+          <a class="dir-link" href="#experience">03. Education &amp; Experience</a>
+          <a class="dir-link" href="#featured">04. APSC169 Project</a>
+          <a class="dir-link" href="#contact">05. Contact</a>
+        </div>
       </div>
-    </div>
-    <div class="marquee" id="r">
-      <div class="sk-card"><div class="sk-box i"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++"></div><div class="sk-n">C / C++</div><div class="sk-g">PROGRAMMING</div></div>
-      <div class="sk-card"><div class="sk-box o"><img src="https://img.icons8.com/color/96/solidworks.png" alt="SolidWorks"></div><div class="sk-n">SolidWorks</div><div class="sk-g">3D CAD</div></div>
-      <div class="sk-card"><div class="sk-box p"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fusion/fusion-original.svg" alt="Fusion"></div><div class="sk-n">Fusion</div><div class="sk-g">CAD / CAM</div></div>
-      <div class="sk-card"><div class="sk-box o"><img src="https://img.icons8.com/color/96/autocad.png" alt="AutoCAD"></div><div class="sk-n">AutoCAD</div><div class="sk-g">2D DRAFTING</div></div>
-      <div class="sk-card"><div class="sk-box a"><img src="https://cdn.simpleicons.org/ansys/FFB71B" alt="ANSYS"></div><div class="sk-n">ANSYS</div><div class="sk-g">FEA &amp; CFD</div></div>
-      <div class="sk-card"><div class="sk-box d"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub"></div><div class="sk-n">GitHub</div><div class="sk-g">VERSION CONTROL</div></div>
-      <div class="sk-card"><div class="sk-box g"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/bambu-lab.svg" alt="Bambu Lab"></div><div class="sk-n">3D Printing</div><div class="sk-g">BAMBU LAB</div></div>
-      <div class="sk-card"><div class="sk-box a"><img src="https://img.icons8.com/color/96/cnc-machine.png" alt="CNC"></div><div class="sk-n">CNC Machining</div><div class="sk-g">FABRICATION</div></div>
-      <div class="sk-card"><div class="sk-box o"><img class="flag" src="https://flagcdn.com/w160/ca.png" alt="Transport Canada"></div><div class="sk-n">Flight Operations</div><div class="sk-g">PPL &middot; TRANSPORT CANADA</div></div>
-      <div class="sk-card"><div class="sk-box k">
-        <svg class="nav-badge" viewBox="0 0 88 88" aria-label="NAV CANADA">
-          <rect width="88" height="88" rx="18" fill="#FFFFFF"/>
-          <text x="44" y="38" text-anchor="middle" fill="#0066B2" font-family="'Inter',sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.03em">NAV</text>
-          <text x="44" y="53" text-anchor="middle" fill="#0066B2" font-family="'Inter',sans-serif" font-weight="600" font-size="11.5" letter-spacing="0.05em">CANADA</text>
-          <path d="M16 64 Q44 56 72 64 Q44 60 16 64 Z" fill="#0066B2"/>
-        </svg>
-      </div><div class="sk-n">ATC Radio</div><div class="sk-g">ROC-A &middot; NAV CANADA</div></div>
-      <div class="sk-card"><div class="sk-box i">
-        <svg class="ff-lockup" viewBox="0 0 260 76" aria-label="ForeFlight A Boeing Company">
-          <g transform="translate(38,38)">
-            <circle cx="0" cy="0" r="15" fill="none" stroke="#1F2937" stroke-width="2.4"/>
-            <path d="M0-29 L3.5-16 L-3.5-16 Z M0 29 L3.5 16 L-3.5 16 Z M-29 0 L-16 3.5 L-16-3.5 Z M29 0 L16 3.5 L16-3.5 Z M-20.5-20.5 L-9-13.5 L-13.5-9 Z M20.5-20.5 L13.5-9 L9-13.5 Z M-20.5 20.5 L-13.5 9 L-9 13.5 Z M20.5 20.5 L9 13.5 L13.5 9 Z M-11-26.5 L-3-15.5 L-8.5-14 Z M11-26.5 L8.5-14 L3-15.5 Z M-11 26.5 L-8.5 14 L-3 15.5 Z M11 26.5 L3 15.5 L8.5 14 Z M-26.5-11 L-14-8.5 L-15.5-3 Z M26.5-11 L15.5-3 L14-8.5 Z M-26.5 11 L-15.5 3 L-14 8.5 Z M26.5 11 L14 8.5 L15.5 3 Z" fill="#1F2937"/>
-            <path d="M0-11 L1.6-3 L10 1.5 L10 3.5 L1.6 1.5 L1.6 7.5 L4.5 9.5 L4.5 11 L0 9.8 L-4.5 11 L-4.5 9.5 L-1.6 7.5 L-1.6 1.5 L-10 3.5 L-10 1.5 L-1.6-3 Z" fill="#1F2937"/>
-          </g>
-          <text x="80" y="37" fill="#1F2937" font-family="'Inter',sans-serif" font-weight="700" font-size="29" letter-spacing="-0.02em">ForeFlight</text>
-          <text x="82" y="57" fill="#374151" font-family="'Inter',sans-serif" font-weight="400" font-size="13.5" letter-spacing="0.01em">A Boeing Company</text>
-        </svg>
-      </div><div class="sk-n">Flight Planning</div><div class="sk-g">VFR &middot; FOREFLIGHT</div></div>
-      <div class="sk-card"><div class="sk-box k">
-        <svg class="nav-badge" viewBox="0 0 88 88" aria-label="NAV CANADA CFPS">
-          <rect width="88" height="88" rx="18" fill="#FFFFFF"/>
-          <text x="44" y="38" text-anchor="middle" fill="#0066B2" font-family="'Inter',sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.03em">NAV</text>
-          <text x="44" y="53" text-anchor="middle" fill="#0066B2" font-family="'Inter',sans-serif" font-weight="600" font-size="11.5" letter-spacing="0.05em">CANADA</text>
-          <path d="M16 64 Q44 56 72 64 Q44 60 16 64 Z" fill="#0066B2"/>
-        </svg>
-      </div><div class="sk-n">Meteorology</div><div class="sk-g">METAR / TAF &middot; CFPS</div></div>
-    </div>
-  </section>
+    </aside>
 
-  <!-- 3. CREDENTIALS -->
-  <section id="credentials">
-    <div class="an">
-      <div class="eyebrow">&mdash; Certifications</div>
-      <h2 class="sec-title">Licenses &amp; credentials</h2>
-    </div>
-    <div class="cred-grid">
-      <div class="cred-card an">
-        <div class="cred-logo"><img src="https://flagcdn.com/w160/ca.png" alt="Transport Canada"></div>
-        <div class="cred-info">
-          <div class="cred-t">Private Pilot License (PPL)</div>
-          <div class="cred-d">Transport Canada &middot; single-engine land VFR flight operations and navigation.</div>
-          <a class="btn" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">View credential &rarr;</a>
-        </div>
-      </div>
-      <div class="cred-card an">
-        <div class="cred-logo"><img src="https://flagcdn.com/w160/ca.png" alt="ISED Canada"></div>
-        <div class="cred-info">
-          <div class="cred-t">Restricted Operator Certificate &ndash; Aeronautical</div>
-          <div class="cred-d">ISED Canada &middot; ROC-A aeronautical radiotelephone and ATC communications.</div>
-          <a class="btn" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">View credential &rarr;</a>
-        </div>
-      </div>
-      <div class="cred-card an">
-        <div class="cred-logo">
-          <svg viewBox="0 0 64 64" width="52" height="52" aria-label="Canadian Red Cross">
-            <rect width="64" height="64" rx="10" fill="#FFF"/>
-            <path d="M26 12h12v14h14v12H38v14H26V38H12V26h14V12z" fill="#ED1C24"/>
-          </svg>
-        </div>
-        <div class="cred-info">
-          <div class="cred-t">Standard First Aid with CPR/AED Level C</div>
-          <div class="cred-d">Canadian Red Cross &middot; WorkSafeBC Intermediate / OFA Level 2 certified.</div>
-          <a class="btn" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">View credential &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. EXPERIENCE -->
-  <section id="experience">
-    <div class="an">
-      <div class="eyebrow">&mdash; Experience</div>
-      <h2 class="sec-title">What I've been up to</h2>
-    </div>
-    <div class="edu an">
-      <div class="ub">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/University_of_British_Columbia_coat_of_arms.svg/240px-University_of_British_Columbia_coat_of_arms.svg.png" alt="University of British Columbia Crest" onerror="this.style.display='none';this.parentElement.style.background='#002145';this.parentElement.style.color='#FFF';this.parentElement.style.fontWeight='700';this.parentElement.style.fontSize='15px';this.parentElement.textContent='UBC';">
-      </div>
-      <div>
-        <div class="eyebrow" style="margin-bottom:4px">&mdash; Education</div>
-        <div class="et">B.A.Sc. Mechanical Engineering</div>
-        <div class="es"><span id="year-standing">1st Year</span> &middot; Aerospace concentration &middot; <u>University of British Columbia</u></div>
-      </div>
-    </div>
-    <div class="row an">
-      <div class="dt">Oct 2026 &ndash; Present</div><div class="tl"><div class="dot"></div></div>
-      <div class="mid">
-        <div class="rt">Aerostructures &amp; Composites Team Member</div>
-        <div class="co">UBCO Aerospace &middot; Kelowna, BC</div>
-        <div class="ds">Member of the Aerostructures and Composites subteam designing and fabricating composite structures for UBCO's first SRAD liquid rocket.</div>
-      </div>
-      <div class="pill">Design team</div>
-    </div>
-    <div class="row an">
-      <div class="dt">May 2026 &ndash; Sep 2026</div><div class="tl"><div class="dot"></div></div>
-      <div class="mid">
-        <div class="rt">Assistant Lifeguard</div>
-        <div class="co">Harrison Watersports &middot; Agassiz, BC</div>
-        <div class="ds">Delivered rapid first aid response and waterfront safety supervision for high-volume crowds of up to 250 guests per session.</div>
-      </div>
-      <div class="pill">Seasonal</div>
-    </div>
-    <div class="row an">
-      <div class="dt">Mar 2024 &ndash; Aug 2024</div><div class="tl"><div class="dot"></div></div>
-      <div class="mid">
-        <div class="rt">Baseball Instructor</div>
-        <div class="co">Nicholson Baseball &middot; Langley, BC</div>
-        <div class="ds">Hired by former MLB player Kevin Nicholson to coach youth athletes, leveraging premier club and international tournament experience.</div>
-      </div>
-      <div class="pill">Coaching</div>
-    </div>
-  </section>
-
-  <!-- 5. APSC169 DESIGN PROJECT -->
-  <section id="featured">
-    <div class="an">
-      <div class="eyebrow">&mdash; Featured Work</div>
-      <h2 class="sec-title">APSC169 Design Project</h2>
-    </div>
-    <div class="feat-card an">
-      <div class="feat-media" id="cad-stage">
-        <model-viewer
-          id="wellhead-viewer"
-          src="./photos/wellhead.glb"
-          alt="Interactive 3D Floodproof Wellhead Extension Assembly"
-          camera-controls
-          min-camera-orbit="auto auto 0.05m"
-          max-camera-orbit="auto auto 50m"
-          min-field-of-view="5deg"
-          max-field-of-view="90deg"
-          orbit-sensitivity="1.2"
-          shadow-intensity="0.8"
-          exposure="1.05"
-          interaction-prompt="none">
-        </model-viewer>
-        <div class="cad-controls-bar">
-          <span class="cad-hint">Scroll to zoom &middot; Drag to orbit &middot; Right-click to pan</span>
-          <button class="cad-reset" id="cad-reset" type="button">Reset view</button>
-        </div>
-      </div>
-      <div class="feat-body">
-        <div>
-          <div class="feat-top-row">
-            <span class="feat-badge">UBCO APSC169</span>
-            <span class="feat-year">2026 &middot; Sustainable Engineering &amp; Design</span>
-          </div>
-          <h3 class="feat-t"><a href="wellhead.html">Autonomous Floodproof Wellhead Extension</a></h3>
-          <div class="feat-video">
-            <iframe src="https://www.youtube.com/embed/Jl65cZNoGf8" title="Autonomous Floodproof Wellhead Extension Pitch Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <p class="feat-d">Low-cost polypropylene extension for standard 6.625&Prime; well caps that allows unrestricted atmospheric venting in dry conditions while autonomously sealing out floodwater contaminants using a float-ball O-ring valve.</p>
-          <div class="feat-tags">
-            <span class="feat-tag">SolidWorks CAD</span>
-            <span class="feat-tag">Onshape CAD</span>
+    <div class="dir-main">
+      <!-- 2. SKILLS -->
+      <section id="skills" class="an">
+        <div class="tk-head">
+          <div><div class="eyebrow">01 // Toolkit</div><h2 class="sec-title" style="margin-bottom:0">Technical skills</h2></div>
+          <div class="tk-ctrls">
+            <button class="tk-btn" id="tk-prev" type="button" aria-label="Scroll left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="tk-btn" id="tk-next" type="button" aria-label="Scroll right">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
           </div>
         </div>
-        <div class="feat-footer">
-          <a class="feat-cta" href="wellhead.html">
-            <span>Read Full Engineering Breakdown</span>
-            <span class="feat-cta-sub">What, How, Why &rarr;</span>
+        <div class="marquee" id="r">
+          <div class="sk-card"><div class="sk-box i"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++"></div><div class="sk-n">C / C++</div><div class="sk-g">PROGRAMMING</div></div>
+          <div class="sk-card"><div class="sk-box o"><img src="https://img.icons8.com/color/96/solidworks.png" alt="SolidWorks"></div><div class="sk-n">SolidWorks</div><div class="sk-g">3D CAD</div></div>
+          <div class="sk-card"><div class="sk-box p"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fusion/fusion-original.svg" alt="Fusion"></div><div class="sk-n">Fusion</div><div class="sk-g">CAD / CAM</div></div>
+          <div class="sk-card"><div class="sk-box o"><img src="https://img.icons8.com/color/96/autocad.png" alt="AutoCAD"></div><div class="sk-n">AutoCAD</div><div class="sk-g">2D DRAFTING</div></div>
+          <div class="sk-card"><div class="sk-box a"><img src="https://cdn.simpleicons.org/ansys/FFB71B" alt="ANSYS"></div><div class="sk-n">ANSYS</div><div class="sk-g">FEA &amp; CFD</div></div>
+          <div class="sk-card"><div class="sk-box d"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub"></div><div class="sk-n">GitHub</div><div class="sk-g">VERSION CONTROL</div></div>
+          <div class="sk-card"><div class="sk-box g"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/bambu-lab.svg" alt="Bambu Lab"></div><div class="sk-n">3D Printing</div><div class="sk-g">BAMBU LAB</div></div>
+          <div class="sk-card"><div class="sk-box a"><img src="https://img.icons8.com/color/96/cnc-machine.png" alt="CNC"></div><div class="sk-n">CNC Machining</div><div class="sk-g">FABRICATION</div></div>
+          <div class="sk-card"><div class="sk-box o"><img class="flag" src="https://flagcdn.com/w160/ca.png" alt="Transport Canada"></div><div class="sk-n">Flight Operations</div><div class="sk-g">PPL &middot; TRANSPORT CANADA</div></div>
+          <div class="sk-card"><div class="sk-box k">
+            <svg class="nav-badge" viewBox="0 0 88 88" aria-label="NAV CANADA">
+              <rect width="88" height="88" rx="18" fill="#FFFFFF"/>
+              <text x="44" y="38" text-anchor="middle" fill="#0066B2" font-family="'Inter',sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.03em">NAV</text>
+              <text x="44" y="53" text-anchor="middle" fill="#0066B2" font-family="'Inter',sans-serif" font-weight="600" font-size="11.5" letter-spacing="0.05em">CANADA</text>
+              <path d="M16 64 Q44 56 72 64 Q44 60 16 64 Z" fill="#0066B2"/>
+            </svg>
+          </div><div class="sk-n">ATC Radio</div><div class="sk-g">ROC-A &middot; NAV CANADA</div></div>
+          <div class="sk-card"><div class="sk-box i">
+            <svg class="ff-lockup" viewBox="0 0 260 76" aria-label="ForeFlight A Boeing Company">
+              <g transform="translate(38,38)">
+                <circle cx="0" cy="0" r="15" fill="none" stroke="#1F2937" stroke-width="2.4"/>
+                <path d="M0-29 L3.5-16 L-3.5-16 Z M0 29 L3.5 16 L-3.5 16 Z M-29 0 L-16 3.5 L-16-3.5 Z M29 0 L16 3.5 L16-3.5 Z M-20.5-20.5 L-9-13.5 L-13.5-9 Z M20.5-20.5 L13.5-9 L9-13.5 Z M-20.5 20.5 L-13.5 9 L-9 13.5 Z M20.5 20.5 L9 13.5 L13.5 9 Z M-11-26.5 L-3-15.5 L-8.5-14 Z M11-26.5 L8.5-14 L3-15.5 Z M-11 26.5 L-8.5 14 L-3 15.5 Z M11 26.5 L3 15.5 L8.5 14 Z M-26.5-11 L-14-8.5 L-15.5-3 Z M26.5-11 L15.5-3 L14-8.5 Z M-26.5 11 L-15.5 3 L-14 8.5 Z M26.5 11 L14 8.5 L15.5 3 Z" fill="#1F2937"/>
+                <path d="M0-11 L1.6-3 L10 1.5 L10 3.5 L1.6 1.5 L1.6 7.5 L4.5 9.5 L4.5 11 L0 9.8 L-4.5 11 L-4.5 9.5 L-1.6 7.5 L-1.6 1.5 L-10 3.5 L-10 1.5 L-1.6-3 Z" fill="#1F2937"/>
+              </g>
+              <text x="80" y="37" fill="#1F2937" font-family="'Inter',sans-serif" font-weight="700" font-size="29" letter-spacing="-0.02em">ForeFlight</text>
+              <text x="82" y="57" fill="#374151" font-family="'Inter',sans-serif" font-weight="400" font-size="13.5" letter-spacing="0.01em">A Boeing Company</text>
+            </svg>
+          </div><div class="sk-n">Flight Planning</div><div class="sk-g">VFR &middot; FOREFLIGHT</div></div>
+          <div class="sk-card"><div class="sk-box k">
+            <svg class="nav-badge" viewBox="0 0 88 88" aria-label="NAV CANADA CFPS">
+              <rect width="88" height="88" rx="18" fill="#FFFFFF"/>
+              <text x="44" y="38" text-anchor="middle" fill="#0066B2" font-family="'Inter',sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.03em">NAV</text>
+              <text x="44" y="53" text-anchor="middle" fill="#0066B2" font-family="'Inter',sans-serif" font-weight="600" font-size="11.5" letter-spacing="0.05em">CANADA</text>
+              <path d="M16 64 Q44 56 72 64 Q44 60 16 64 Z" fill="#0066B2"/>
+            </svg>
+          </div><div class="sk-n">Meteorology</div><div class="sk-g">METAR / TAF &middot; CFPS</div></div>
+        </div>
+      </section>
+
+      <!-- 3. CREDENTIALS -->
+      <section id="credentials">
+        <div class="an">
+          <div class="eyebrow">02 // Certifications</div>
+          <h2 class="sec-title">Licenses &amp; credentials</h2>
+        </div>
+        <div class="cred-grid">
+          <div class="cred-card an">
+            <div class="cred-logo"><img src="https://flagcdn.com/w160/ca.png" alt="Transport Canada"></div>
+            <div class="cred-info">
+              <div class="cred-t">Private Pilot License (PPL)</div>
+              <div class="cred-d">Transport Canada &middot; single-engine land VFR flight operations and navigation.</div>
+              <a class="btn" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">View credential &rarr;</a>
+            </div>
+          </div>
+          <div class="cred-card an">
+            <div class="cred-logo"><img src="https://flagcdn.com/w160/ca.png" alt="ISED Canada"></div>
+            <div class="cred-info">
+              <div class="cred-t">Restricted Operator Certificate &ndash; Aeronautical</div>
+              <div class="cred-d">ISED Canada &middot; ROC-A aeronautical radiotelephone and ATC communications.</div>
+              <a class="btn" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">View credential &rarr;</a>
+            </div>
+          </div>
+          <div class="cred-card an">
+            <div class="cred-logo">
+              <svg viewBox="0 0 64 64" width="52" height="52" aria-label="Canadian Red Cross">
+                <rect width="64" height="64" rx="10" fill="#FFF"/>
+                <path d="M26 12h12v14h14v12H38v14H26V38H12V26h14V12z" fill="#ED1C24"/>
+              </svg>
+            </div>
+            <div class="cred-info">
+              <div class="cred-t">Standard First Aid with CPR/AED Level C</div>
+              <div class="cred-d">Canadian Red Cross &middot; WorkSafeBC Intermediate / OFA Level 2 certified.</div>
+              <a class="btn" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">View credential &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. EXPERIENCE & EDUCATION -->
+      <section id="experience">
+        <div class="an">
+          <div class="eyebrow">03 // Background</div>
+          <h2 class="sec-title">What I've been up to</h2>
+        </div>
+        <div class="edu-stack an">
+          <div class="edu">
+            <div class="ub">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/University_of_British_Columbia_coat_of_arms.svg/240px-University_of_British_Columbia_coat_of_arms.svg.png" alt="University of British Columbia Crest" onerror="this.style.display='none';this.parentElement.style.background='#002145';this.parentElement.style.color='#FFF';this.parentElement.style.fontWeight='700';this.parentElement.style.fontSize='15px';this.parentElement.textContent='UBC';">
+            </div>
+            <div>
+              <div class="eyebrow" style="margin-bottom:4px">&mdash; Education &middot; Sep 2026 &ndash; Apr 2031</div>
+              <div class="et">B.A.Sc. Mechanical Engineering</div>
+              <div class="es"><span id="year-standing">1st Year</span> &middot; Aerospace concentration &middot; <u>UBC Okanagan School of Engineering</u></div>
+            </div>
+          </div>
+
+          <div class="edu">
+            <div class="ub">
+              <img src="./photos/SFU_block_colour_rgb.svg" alt="Simon Fraser University Logo" onerror="this.style.display='none';this.parentElement.style.background='#CC0633';this.parentElement.style.color='#FFF';this.parentElement.style.fontWeight='700';this.parentElement.style.fontSize='15px';this.parentElement.textContent='SFU';">
+            </div>
+            <div>
+              <div class="eyebrow" style="margin-bottom:4px">&mdash; Education &middot; Sep 2025 &ndash; Apr 2026</div>
+              <div class="et">Concurrent Studies &ndash; Computer Science</div>
+              <div class="es">Grade 12 Concurrent Student (GPA: 4.0/4.33) &middot; <u>Simon Fraser University</u></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row an">
+          <div class="dt">Oct 2026 &ndash; Present</div><div class="tl"><div class="dot"></div></div>
+          <div class="mid">
+            <div class="rt">Aerostructures &amp; Composites Team Member</div>
+            <div class="co">UBCO Aerospace &middot; Kelowna, BC</div>
+            <div class="ds">Member of the Aerostructures and Composites subteam designing and fabricating composite structures for UBCO's first SRAD liquid rocket.</div>
+          </div>
+          <div class="pill">Design team</div>
+        </div>
+        <div class="row an">
+          <div class="dt">May 2026 &ndash; Sep 2026</div><div class="tl"><div class="dot"></div></div>
+          <div class="mid">
+            <div class="rt">Assistant Lifeguard</div>
+            <div class="co">Harrison Watersports &middot; Agassiz, BC</div>
+            <div class="ds">Delivered rapid first aid response and waterfront safety supervision for high-volume crowds of up to 250 guests per session.</div>
+          </div>
+          <div class="pill">Seasonal</div>
+        </div>
+        <div class="row an">
+          <div class="dt">Mar 2024 &ndash; Aug 2024</div><div class="tl"><div class="dot"></div></div>
+          <div class="mid">
+            <div class="rt">Baseball Instructor</div>
+            <div class="co">Nicholson Baseball &middot; Langley, BC</div>
+            <div class="ds">Hired by former MLB player Kevin Nicholson to coach youth athletes, leveraging premier club and international tournament experience.</div>
+          </div>
+          <div class="pill">Coaching</div>
+        </div>
+      </section>
+
+      <!-- 5. APSC169 DESIGN PROJECT -->
+      <section id="featured">
+        <div class="an">
+          <div class="eyebrow">04 // Featured Work</div>
+          <h2 class="sec-title">APSC169 Design Project</h2>
+        </div>
+        <div class="feat-card an">
+          <div class="feat-media" id="cad-stage">
+            <model-viewer
+              id="wellhead-viewer"
+              src="./photos/wellhead.glb"
+              alt="Interactive 3D Floodproof Wellhead Extension Assembly"
+              camera-controls
+              min-camera-orbit="auto auto 0.05m"
+              max-camera-orbit="auto auto 50m"
+              min-field-of-view="5deg"
+              max-field-of-view="90deg"
+              orbit-sensitivity="1.2"
+              shadow-intensity="0.8"
+              exposure="1.05"
+              interaction-prompt="none">
+            </model-viewer>
+            <div class="cad-controls-bar">
+              <span class="cad-hint">Scroll to zoom &middot; Drag to orbit &middot; Right-click to pan</span>
+              <button class="cad-reset" id="cad-reset" type="button">Reset view</button>
+            </div>
+          </div>
+          <div class="feat-body">
+            <div>
+              <div class="feat-top-row">
+                <span class="feat-badge">UBCO APSC169</span>
+                <span class="feat-year">2026 &middot; Sustainable Engineering &amp; Design</span>
+              </div>
+              <h3 class="feat-t"><a href="wellhead.html">Autonomous Floodproof Wellhead Extension</a></h3>
+              <div class="feat-video">
+                <iframe src="https://www.youtube.com/embed/Jl65cZNoGf8" title="Autonomous Floodproof Wellhead Extension Pitch Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+              </div>
+              <p class="feat-d">Low-cost polypropylene extension for standard 6.625&Prime; well caps that allows unrestricted atmospheric venting in dry conditions while autonomously sealing out floodwater contaminants using a float-ball O-ring valve.</p>
+              <div class="feat-tags">
+                <span class="feat-tag">SolidWorks CAD</span>
+                <span class="feat-tag">Onshape CAD</span>
+              </div>
+            </div>
+            <div class="feat-footer">
+              <a class="feat-cta" href="wellhead.html">
+                <span>Read Full Engineering Breakdown</span>
+                <span class="feat-cta-sub">What, How, Why &rarr;</span>
+              </a>
+              <a class="feat-cta-sec" href="reflection.html">
+                <span>Watch Personal Design Reflection</span>
+                <span>APSC169 Reflection &rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CONTACT / CONNECT -->
+      <section id="contact" class="an">
+        <div class="eyebrow">05 // Connect</div>
+        <h2 class="sec-title" style="margin-bottom:14px">Let&rsquo;s build something</h2>
+        <p class="contact-lead">Want to talk about aerospace, composites, new engineering projects, or literally anything else? I&rsquo;m always up for it.</p>
+        <div class="contact-grid">
+          <button class="contact-card" id="copy-email-card" type="button" aria-label="Copy email address dylanklatt604@gmail.com">
+            <div class="contact-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div class="contact-t">Email</div>
+            <p class="contact-d">Best for internships, co-op roles, sponsorships, or anything you want to build.</p>
+            <div class="contact-val">dylanklatt604@gmail.com</div>
+            <div class="contact-act" id="copy-email-status">Click to copy</div>
+          </button>
+
+          <a class="contact-card" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">
+            <div class="contact-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+            </div>
+            <div class="contact-t">LinkedIn</div>
+            <p class="contact-d">Best for staying connected and seeing what I&rsquo;m currently working on.</p>
+            <div class="contact-val">linkedin.com/in/dylan-klatt-499aa4345</div>
+            <div class="contact-act">Open profile &rarr;</div>
           </a>
-          <a class="feat-cta-sec" href="reflection.html">
-            <span>Watch Personal Design Reflection</span>
-            <span>APSC169 Reflection &rarr;</span>
-          </a>
         </div>
-      </div>
+      </section>
     </div>
-  </section>
-
-  <!-- 6. CONTACT / CONNECT -->
-  <section id="contact" class="an">
-    <div class="eyebrow">&mdash; Contact</div>
-    <h2 class="sec-title" style="margin-bottom:14px">Let&rsquo;s build something</h2>
-    <p class="contact-lead">Want to talk about aerospace, composites, new engineering projects, or literally anything else? I&rsquo;m always up for it.</p>
-    <div class="contact-grid">
-      <button class="contact-card" id="copy-email-card" type="button" aria-label="Copy email address dylanklatt604@gmail.com">
-        <div class="contact-ico">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        </div>
-        <div class="contact-t">Email</div>
-        <p class="contact-d">Best for internships, co-op roles, sponsorships, or anything you want to build.</p>
-        <div class="contact-val">dylanklatt604@gmail.com</div>
-        <div class="contact-act" id="copy-email-status">Click to copy</div>
-      </button>
-
-      <a class="contact-card" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">
-        <div class="contact-ico">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
-        </div>
-        <div class="contact-t">LinkedIn</div>
-        <p class="contact-d">Best for staying connected and seeing what I&rsquo;m currently working on.</p>
-        <div class="contact-val">linkedin.com/in/dylan-klatt-499aa4345</div>
-        <div class="contact-act">Open profile &rarr;</div>
-      </a>
-    </div>
-  </section>
+  </div>
 </div>
 
 <footer>
-  <div>Dylan Klatt &middot; <a href="about.html">About Me</a> &middot; <a href="reflection.html">APSC169 Reflection</a> &middot; <a href="mailto:dylanklatt604@gmail.com">dylanklatt604@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">LinkedIn</a></div>
+  <div>Dylan Klatt &middot; <a href="about.html">About Me</a> &middot; <a href="wellhead.html">APSC169 Project</a> &middot; <a href="reflection.html">APSC169 Reflection</a> &middot; <a href="mailto:dylanklatt604@gmail.com">dylanklatt604@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">LinkedIn</a></div>
   <div class="footer-visits" title="All-time global visits across all visitors">
     <span class="visit-dot"></span>
     <span>All-time site visits: <span id="visit-count">...</span></span>
@@ -569,7 +644,7 @@
     });
   })();
 
-  // Dynamic Academic Year Standing (advances each September starting Sept 2026)
+  // Dynamic Academic Year Standing
   (function () {
     const now = new Date();
     const yr = now.getFullYear() - 2026 + (now.getMonth() >= 8 ? 1 : 0);
@@ -579,7 +654,7 @@
     if (el) el.textContent = standing;
   })();
 
-  // Dark Mode Toggle (persists & syncs across reloads & pages)
+  // Dark Mode Toggle
   (function () {
     const btn = document.getElementById("theme-toggle");
     const icon = document.getElementById("theme-icon");
@@ -604,15 +679,15 @@
     });
   })();
 
-  // Active Section Nav Underline (Scroll-Spy — skips right over 'About me' & 'APSC169 Reflection')
+  // Sidebar Directory Scroll-Spy
   (function () {
     const sectionIds = ["skills", "credentials", "experience", "featured", "contact"];
     const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
-    const navLinks = sectionIds.map(id => document.querySelector(`.nav-links a[href="#${id}"]`));
+    const dirLinks = sectionIds.map(id => document.querySelector(`.dir-link[href="#${id}"]`));
 
-    function updateActiveNav() {
+    function updateDirectory() {
       const scrollPos = window.scrollY + 180;
-      let currentIdx = -1;
+      let currentIdx = 0;
 
       sections.forEach((sec, idx) => {
         if (scrollPos >= sec.offsetTop) {
@@ -620,75 +695,52 @@
         }
       });
 
-      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 20) {
+      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 24) {
         currentIdx = sections.length - 1;
       }
 
-      navLinks.forEach((link, idx) => {
+      dirLinks.forEach((link, idx) => {
         if (link) link.classList.toggle("active", idx === currentIdx);
       });
     }
 
-    window.addEventListener("scroll", updateActiveNav, { passive: true });
-    updateActiveNav();
+    window.addEventListener("scroll", updateDirectory, { passive: true });
+    updateDirectory();
   })();
 
-  // All-Time Global Website Visit Counter (counts unique sessions across all users globally)
+  // All-Time Global Website Visit Counter
   (function () {
     const countEl = document.getElementById("visit-count");
     if (!countEl) return;
 
-    const NS = "dylanklatt-portfolio-2026";
-    const KEY = "all-time-visits";
-    const counted = sessionStorage.getItem("dk-session-counted");
-
-    const primaryUrl = counted
+    const NS = "dylanklatt-site-live";
+    const KEY = "visits";
+    const alreadyCounted = localStorage.getItem("dk-global-counted-v2");
+    const url = alreadyCounted
       ? `https://api.counterapi.dev/v1/${NS}/${KEY}`
       : `https://api.counterapi.dev/v1/${NS}/${KEY}/up`;
 
-    const backupUrl = counted
-      ? `https://abacus.jasoncameron.dev/get/${NS}/${KEY}`
-      : `https://abacus.jasoncameron.dev/hit/${NS}/${KEY}`;
-
-    function renderCount(val) {
-      sessionStorage.setItem("dk-session-counted", "1");
-      localStorage.setItem("dk-cached-visits", val);
-      countEl.textContent = Number(val).toLocaleString();
-    }
-
-    fetch(primaryUrl, { cache: "no-store" })
+    fetch(url, { mode: "cors", cache: "no-store" })
       .then(res => {
-        if (!res.ok) throw new Error("Primary API error");
+        if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
       .then(data => {
         if (data && typeof data.count === "number") {
-          renderCount(data.count);
+          localStorage.setItem("dk-global-counted-v2", "1");
+          localStorage.setItem("dk-cached-visits-v2", String(data.count));
+          countEl.textContent = data.count.toLocaleString();
         } else {
-          throw new Error("Bad payload");
+          throw new Error("Unexpected JSON");
         }
       })
       .catch(() => {
-        fetch(backupUrl, { cache: "no-store" })
-          .then(res => {
-            if (!res.ok) throw new Error("Backup API error");
-            return res.json();
-          })
-          .then(data => {
-            if (data && typeof data.value === "number") {
-              renderCount(data.value);
-            } else {
-              throw new Error("Bad backup payload");
-            }
-          })
-          .catch(() => {
-            const cached = localStorage.getItem("dk-cached-visits");
-            countEl.textContent = cached ? Number(cached).toLocaleString() : "—";
-          });
+        const cached = localStorage.getItem("dk-cached-visits-v2");
+        countEl.textContent = cached ? Number(cached).toLocaleString() : "1";
       });
   })();
 
-  // 1. Typewriter Headline Animation ("Hello" -> backspace -> "I'm Dylan")
+  // Typewriter Headline Animation ("Hello" -> backspace -> "I'm Dylan")
   window.addEventListener("DOMContentLoaded", function () {
     const el = document.getElementById("typed-headline");
     const firstWord = "Hello";
@@ -724,7 +776,7 @@
     typeFirst();
   });
 
-  // 2. Infinite Auto-Scroll Marquee + Left/Right Arrow Buttons
+  // Infinite Auto-Scroll Marquee + Left/Right Arrow Buttons
   const r = document.getElementById("r");
   r.innerHTML += r.innerHTML;
   let paused = false, pos = 0, resumeTimer;
@@ -757,7 +809,7 @@
     requestAnimationFrame(loop);
   })();
 
-  // 3. Full-Page Scroll Reveal
+  // Full-Page Scroll Reveal
   const obs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) entry.target.classList.add("v");
